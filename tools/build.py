@@ -1,0 +1,1100 @@
+#!/usr/bin/env python3
+"""生成东京亲子行程网站的静态页面。
+用法：python3 tools/build.py  （在仓库根目录运行）
+修改行程内容请编辑本文件中的 NAMES / SPOTS / DAYS，然后重新运行。
+"""
+import html
+import os
+import re
+from urllib.parse import quote
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GA_ID = "G-LVJJ4GY9FC"
+
+# ---------------------------------------------------------------------------
+# 名称表：key -> (中文名, 日文名或None, 平假名读音或None)
+# 规则：中文名（日文名・平假名）；日文与中文相同则只附平假名；无汉字则不附读音。
+# ---------------------------------------------------------------------------
+NAMES = {
+    "narita": ("成田机场", "成田空港", "なりたくうこう"),
+    "t1": ("第1航站楼", "第1ターミナル", "だいいちターミナル"),
+    "limo": ("利木津巴士", "リムジンバス", None),
+    "tcat": ("T-CAT", "東京シティエアターミナル", "とうきょうシティエアターミナル"),
+    "hakozaki": ("箱崎", None, "はこざき"),
+    "keycorpo": ("公寓", None, None),
+    "morishita": ("森下站", "森下駅", "もりしたえき"),
+    "oedo": ("都营大江户线", "都営大江戸線", "とえいおおえどせん"),
+    "shinjukuline": ("都营新宿线", "都営新宿線", "とえいしんじゅくせん"),
+    "hanzomon": ("半藏门线", "半蔵門線", "はんぞうもんせん"),
+    "kiyosumi": ("清澄白河", None, "きよすみしらかわ"),
+    "kiyosumist": ("清澄白河站", "清澄白河駅", "きよすみしらかわえき"),
+    "kiyosumigarden": ("清澄庭园", "清澄庭園", "きよすみていえん"),
+    "ryotei": ("凉亭", "涼亭", "りょうてい"),
+    "oshiage": ("押上站", "押上駅", "おしあげえき"),
+    "skytree": ("东京晴空塔", "東京スカイツリー", "とうきょうスカイツリー"),
+    "tembo": ("天望甲板", "天望デッキ", "てんぼうデッキ"),
+    "solamachi": ("东京晴空街道", "東京ソラマチ", "とうきょうソラマチ"),
+    "sumidaaq": ("墨田水族馆", "すみだ水族館", "すみだすいぞくかん"),
+    "asakusa": ("浅草", None, "あさくさ"),
+    "asakusast": ("浅草站", "浅草駅", "あさくさえき"),
+    "sensoji": ("浅草寺", None, "せんそうじ"),
+    "kaminarimon": ("雷门", "雷門", "かみなりもん"),
+    "nakamise": ("仲见世商店街", "仲見世通り", "なかみせどおり"),
+    "kuramae": ("藏前站", "蔵前駅", "くらまええき"),
+    "azumabashi": ("吾妻桥", "吾妻橋", "あづまばし"),
+    "asakusapier": ("浅草码头", "浅草乗船場", "あさくさじょうせんじょう"),
+    "tokyocruise": ("东京都观光汽船", "東京都観光汽船", "とうきょうとかんこうきせん"),
+    "hotaluna": ("Hotaluna号", "ホタルナ", None),
+    "emeraldas": ("Emeraldas号", "エメラルダス", None),
+    "mizube": ("东京水边线", "東京水辺ライン", "とうきょうみずべライン"),
+    "odaiba": ("台场", "お台場", "おだいば"),
+    "odaibapark": ("台场海滨公园", "お台場海浜公園", "おだいばかいひんこうえん"),
+    "gundam": ("独角兽高达立像", "実物大ユニコーンガンダム立像", "じつぶつだいユニコーンガンダムりつぞう"),
+    "yurikamome": ("百合海鸥线", "ゆりかもめ", None),
+    "daibast": ("台场站", "台場駅", "だいばえき"),
+    "shiodome": ("汐留", None, "しおどめ"),
+    "shiodomest": ("汐留站", "汐留駅", "しおどめえき"),
+    "caretta": ("汐留Caretta", "カレッタ汐留", "カレッタしおどめ"),
+    "shinbashi": ("新桥", "新橋", "しんばし"),
+    "slplaza": ("新桥站SL广场", "新橋駅前SL広場", "しんばしえきまえエスエルひろば"),
+    "nakadori": ("丸之内仲通", "丸の内仲通り", "まるのうちなかどおり"),
+    "midtown": ("东京中城", "東京ミッドタウン", "とうきょうミッドタウン"),
+    "meijijingu": ("明治神宫", "明治神宮", "めいじじんぐう"),
+    "harajuku": ("原宿", None, "はらじゅく"),
+    "harajukust": ("原宿站", "原宿駅", "はらじゅくえき"),
+    "meijijingumaest": ("明治神宫前站", "明治神宮前〈原宿〉駅", "めいじじんぐうまえ〈はらじゅく〉えき"),
+    "nishisando": ("西参道", None, "にしさんどう"),
+    "minamisando": ("南参道", None, "みなみさんどう"),
+    "jingubashi": ("神宫桥", "神宮橋", "じんぐうばし"),
+    "takeshita": ("竹下通", "竹下通り", "たけしたどおり"),
+    "yoyogi": ("代代木公园", "代々木公園", "よよぎこうえん"),
+    "omotesando": ("表参道", None, "おもてさんどう"),
+    "roppongi": ("六本木", None, "ろっぽんぎ"),
+    "roppongist": ("六本木站", "六本木駅", "ろっぽんぎえき"),
+    "hills": ("六本木新城", "六本木ヒルズ", "ろっぽんぎヒルズ"),
+    "keyakizaka": ("榉树坂", "けやき坂", "けやきざか"),
+    "cityview": ("东京城市观景台", "東京シティビュー", "とうきょうシティビュー"),
+    "eastgarden": ("皇居东御苑", "皇居東御苑", "こうきょひがしぎょえん"),
+    "otemon": ("大手门", "大手門", "おおてもん"),
+    "otemachi": ("大手町站", "大手町駅", "おおてまちえき"),
+    "tokyost": ("东京站", "東京駅", "とうきょうえき"),
+    "yaesu": ("八重洲口", None, "やえすぐち"),
+    "ichibangai": ("东京站一番街", "東京駅一番街", "とうきょうえきいちばんがい"),
+    "charastreet": ("东京动漫人物街", "東京キャラクターストリート", "とうきょうキャラクターストリート"),
+    "nihonbashi": ("日本桥", "日本橋", "にほんばし"),
+    "mitsukoshi": ("日本桥三越本店", "日本橋三越本店", "にほんばしみつこしほんてん"),
+    "mitsukoshimae": ("三越前站", "三越前駅", "みつこしまええき"),
+    "ginza": ("银座", "銀座", "ぎんざ"),
+    "hokoten": ("步行者天国", "歩行者天国", "ほこうしゃてんごく"),
+    "chuodori": ("中央通", "中央通り", "ちゅうおうどおり"),
+    "harumidori": ("晴海通", "晴海通り", "はるみどおり"),
+    "hakuhinkan": ("博品馆玩具店", "博品館TOY PARK", "はくひんかんトイパーク"),
+    "disney": ("东京迪士尼乐园", "東京ディズニーランド", "とうきょうディズニーランド"),
+    "maihama": ("舞滨站", "舞浜駅", "まいはまえき"),
+    "tsukishima": ("月岛站", "月島駅", "つきしまえき"),
+    "yurakucho": ("有乐町线", "有楽町線", "ゆうらくちょうせん"),
+    "shinkiba": ("新木场站", "新木場駅", "しんきばえき"),
+    "keiyo": ("JR京叶线", "JR京葉線", "ジェイアールけいようせん"),
+    "puroland": ("三丽鸥彩虹乐园", "サンリオピューロランド", None),
+    "tamacenter": ("京王多摩中心站", "京王多摩センター駅", "けいおうたまセンターえき"),
+    "sagamihara": ("京王相模原线", "京王相模原線", "けいおうさがみはらせん"),
+    "chofu": ("调布站", "調布駅", "ちょうふえき"),
+    "hashimoto": ("桥本", "橋本", "はしもと"),
+    "shinjuku": ("新宿", None, "しんじゅく"),
+    "shinjukust": ("新宿站", "新宿駅", "しんじゅくえき"),
+    "tocho": ("东京都厅展望室", "東京都庁展望室", "とうきょうとちょうてんぼうしつ"),
+    "ueno": ("上野", None, "うえの"),
+    "uenopark": ("上野恩赐公园", "上野恩賜公園", "うえのおんしこうえん"),
+    "uenozoo": ("上野动物园", "恩賜上野動物園", "おんしうえのどうぶつえん"),
+    "omotemon": ("表门", "表門", "おもてもん"),
+    "kahaku": ("国立科学博物馆", "国立科学博物館", "こくりつかがくはくぶつかん"),
+    "ameyoko": ("阿美横町", "アメ横", "アメよこ"),
+    "uenookachimachi": ("上野御徒町站", "上野御徒町駅", "うえのおかちまちえき"),
+    "monzen": ("门前仲町", "門前仲町", "もんぜんなかちょう"),
+    "monzenst": ("门前仲町站", "門前仲町駅", "もんぜんなかちょうえき"),
+    "fudodo": ("深川不动堂", "深川不動堂", "ふかがわふどうどう"),
+    "tomioka": ("富冈八幡宫", "富岡八幡宮", "とみおかはちまんぐう"),
+    "goma": ("护摩祈祷", "護摩祈祷", "ごまきとう"),
+    "fukagawameshi": ("深川饭", "深川めし", "ふかがわめし"),
+    "kiyosumidori": ("清澄通", "清澄通り", "きよすみどおり"),
+    "kaminarimondori": ("雷门通", "雷門通り", "かみなりもんどおり"),
+    "uchibori": ("内堀通", "内堀通り", "うちぼりどおり"),
+    "meijidori": ("明治通", "明治通り", "めいじどおり"),
+    "kasugadori": ("春日通", "春日通り", "かすがどおり"),
+    "eitaidori": ("永代通", "永代通り", "えいたいどおり"),
+    "shibuyakoendori": ("涩谷公园通", "渋谷公園通り", "しぶやこうえんどおり"),
+    "uenozoomae": ("上野动物园前", "上野動物園前", "うえのどうぶつえんまえ"),
+    "nishisandoguchi": ("明治神宫西参道口", "明治神宮 西参道口", "めいじじんぐう にしさんどうぐち"),
+    "chiyoda": ("千代田线", "千代田線", "ちよだせん"),
+    "nogizaka": ("乃木坂站", "乃木坂駅", "のぎざかえき"),
+    "yamanote": ("JR山手线", "JR山手線", "ジェイアールやまのてせん"),
+    "ginzaline": ("银座线", "銀座線", "ぎんざせん"),
+    "hibiya": ("日比谷线", "日比谷線", "ひびやせん"),
+    "iwamotocho": ("岩本町站", "岩本町駅", "いわもとちょうえき"),
+    "ningyocho": ("人形町站", "人形町駅", "にんぎょうちょうえき"),
+    "tochomae": ("都厅前站", "都庁前駅", "とちょうまええき"),
+    "sumidagawa": ("隅田川", None, "すみだがわ"),
+    "rainbow": ("彩虹桥", "レインボーブリッジ", None),
+    "liberty": ("自由女神像", "自由の女神像", "じゆうのめがみぞう"),
+    "hinode": ("日之出栈桥", "日の出桟橋", "ひのでさんばし"),
+    "sumidaline": ("隅田川线", "隅田川ライン", "すみだがわライン"),
+    "marunouchi": ("丸之内", "丸の内", "まるのうち"),
+    "edojo": ("江户城", "江戸城", "えどじょう"),
+    "tenshudai": ("天守台", None, "てんしゅだい"),
+    "ninomaru": ("二之丸庭园", "二の丸庭園", "にのまるていえん"),
+    "tokyotower": ("东京塔", "東京タワー", "とうきょうタワー"),
+    "uenost": ("上野站", "上野駅", "うえのえき"),
+    "uenokoenguchi": ("上野站公园口", "上野駅公園口", "うえのえきこうえんぐち"),
+    "chikyukan": ("地球馆", "地球館", "ちきゅうかん"),
+    "nihonkan": ("日本馆", "日本館", "にほんかん"),
+    "hachiko": ("忠犬八公", "忠犬ハチ公", "ちゅうけんハチこう"),
+    "isopbashi": ("伊索桥", "いそっぷ橋", "いそっぷばし"),
+    "yaesuchuo": ("八重洲中央口", None, "やえすちゅうおうぐち"),
+    "tennyo": ("天女像", "天女（まごころ）像", "てんにょ（まごころ）ぞう"),
+    "ginza4": ("银座四丁目", "銀座四丁目", "ぎんざよんちょうめ"),
+    "ginza8": ("银座八丁目", "銀座八丁目", "ぎんざはっちょうめ"),
+    "hirokoji": ("上野广小路", "上野広小路", "うえのひろこうじ"),
+    "puroroad": ("Puro大道", "ピューロード", None),
+    "daimon": ("大门", "大門", "だいもん"),
+    "ryogoku": ("两国", "両国", "りょうごく"),
+    "skytreetown": ("东京晴空塔城", "東京スカイツリータウン", "とうきょうスカイツリータウン"),
+    "odakyu": ("小田急百货", "小田急百貨店", "おだきゅうひゃっかてん"),
+    "keiodept": ("京王百货", "京王百貨店", "けいおうひゃっかてん"),
+    "keioline": ("京王线", "京王線", "けいおうせん"),
+    "busterminal": ("东京迪士尼乐园巴士总站", "東京ディズニーランド・バスターミナル", "とうきょうディズニーランド・バスターミナル"),
+    "tokyobay": ("东京湾", "東京湾", "とうきょうわん"),
+    "odaibaparkst": ("台场海滨公园站", "お台場海浜公園駅", "おだいばかいひんこうえんえき"),
+    "metrohat": ("Metro Hat", "メトロハット", None),
+    "sankaku": ("参拜者停车场", "参拝者駐車場", "さんぱいしゃちゅうしゃじょう"),
+    "honden": ("本殿", None, "ほんでん"),
+    "keiseiueno": ("京成上野站", "京成上野駅", "けいせいうえのえき"),
+    "itoya": ("伊东屋", "伊東屋", "いとうや"),
+    "ginza4cross": ("银座四丁目路口", "銀座四丁目交差点", "ぎんざよんちょうめこうさてん"),
+    "norakuro": ("高桥のらくろード商店街", "高橋のらくろード", "たかばしのらくろード"),
+    "takabashi": ("高桥", "高橋", "たかばし"),
+    "onagigawa": ("小名木川", None, "おなぎがわ"),
+    "fukagawaedo": ("深川江户资料馆", "深川江戸資料館", "ふかがわえどしりょうかん"),
+    "shiryokandori": ("深川资料馆通商店街", "深川資料館通り商店街", "ふかがわしりょうかんどおりしょうてんがい"),
+    "kiyosubashi": ("清洲桥", "清洲橋", "きよすばし"),
+    "sumidaterrace": ("隅田川步道", "隅田川テラス", "すみだがわテラス"),
+    "kiyosumipark": ("清澄公园", "清澄公園", "きよすみこうえん"),
+    "kamehiroba": ("乌龟广场", "カメの広場", "カメのひろば"),
+    "mohri": ("毛利庭园", "毛利庭園", "もうりていえん"),
+    "plaza66": ("66广场", "66プラザ", None),
+    "ooyane": ("大屋顶广场", "大屋根プラザ", "おおやねプラザ"),
+    "aocruise": ("浅草・台场游船", "浅草・お台場クルーズ", "あさくさ・おだいばクルーズ"),
+    "edo": ("江户", "江戸", "えど"),
+    "hondo": ("本堂", None, "ほんどう"),
+    "sanrio": ("三丽鸥", "サンリオ", None),
+    "pokemon": ("宝可梦", "ポケモン", None),
+    "ghibli": ("吉卜力", "スタジオジブリ", None),
+    "tokyo": ("东京", "東京", "とうきょう"),
+    "omotesandoguchi": ("表参道口", None, "おもてさんどうぐち"),
+}
+
+
+KANJI_ONLY = re.compile(r"^[\u3005\u4e00-\u9fff\uf900-\ufaff ]+$")
+
+
+def is_kanji_only(key):
+    zh, ja, kana = NAMES[key]
+    word = ja or zh
+    return bool(kana) and bool(KANJI_ONLY.match(word))
+
+
+KANJI_RUN = re.compile(r"[\u3005\u4e00-\u9fff\uf900-\ufaff]+")
+
+# 含英文字母/数字、无法自动对齐读音的名称，手动指定 (文字, 读音或None)
+RUBY_OVERRIDE = {
+    "t1": [("第1", "だいいち"), ("ターミナル", None)],
+    "keiyo": [("JR", None), ("京葉線", "けいようせん")],
+    "yamanote": [("JR", None), ("山手線", "やまのてせん")],
+    "slplaza": [("新橋駅前", "しんばしえきまえ"), ("SL", None), ("広場", "ひろば")],
+    "hakuhinkan": [("博品館", "はくひんかん"), ("TOY PARK", None)],
+}
+
+
+def ruby_segments(key):
+    """把日文名拆成 (文字, 读音) 段：汉字段配读音，其余为 None。"""
+    if key in RUBY_OVERRIDE:
+        return RUBY_OVERRIDE[key]
+    zh, ja, kana = NAMES[key]
+    if not ja or not kana:
+        return None
+    parts = re.split(r"([\u3005\u4e00-\u9fff\uf900-\ufaff]+)", ja)
+    parts = [p for p in parts if p]
+    pattern = ""
+    for p in parts:
+        pattern += "(.+?)" if KANJI_RUN.fullmatch(p) else "(" + re.escape(p) + ")"
+    m = re.fullmatch(pattern, kana)
+    if not m:
+        print("⚠️ 读音无法对齐：", key, ja, kana)
+        return None
+    return [(p, m.group(i + 1) if KANJI_RUN.fullmatch(p) else None) for i, p in enumerate(parts)]
+
+
+def ruby_html(segs):
+    out = ""
+    for text, rt in segs:
+        out += f'<ruby class="nm">{text}<rt>{rt}</rt></ruby>' if rt else text
+    return out
+
+
+def fmt_name(key):
+    zh, ja, kana = NAMES[key]
+    if is_kanji_only(key):
+        # 纯汉字：用日文汉字，平假名作为振り仮名标在上方
+        word = ja or zh
+        return f'<ruby class="nm">{word}<rt>{kana}</rt></ruby>'
+    if ja and ja != zh:
+        has_kanji = bool(KANJI_RUN.search(ja))
+        if has_kanji:
+            segs = ruby_segments(key)
+            if segs:
+                return f'<span class="zh">{zh}</span><span class="jp">（{ruby_html(segs)}）</span>'
+            return f'<span class="zh">{zh}</span><span class="jp">（{ja}・{kana}）</span>'
+        return f'<span class="zh">{zh}</span><span class="jp">（{ja}）</span>'
+    return f'<span class="zh">{zh}</span>'
+
+
+def render(text):
+    """把 [[key]] 替换成带日文/假名的名称。"""
+    return re.sub(r"\[\[(\w+)\]\]", lambda m: fmt_name(m.group(1)), text)
+
+
+def plain(text):
+    """标题等纯文本场合：纯汉字名用日文汉字，其余用中文名。"""
+    def one(m):
+        k = m.group(1)
+        zh, ja, _ = NAMES[k]
+        return (ja or zh) if is_kanji_only(k) else zh
+    return re.sub(r"\[\[(\w+)\]\]", one, text)
+
+
+# ---------------------------------------------------------------------------
+# 行程详情数据
+# map: Google 地图搜索词（日文更准）
+# transit: 换乘指引（列表）  taxi: 出租车上下车点（列表）
+# open: 开放时间/休息日（列表） check: 本次日期是否开放
+# ticket: (是否需要买票, 说明列表)  links: [(名称, URL)]
+# tips: 体力/饮食提示  alt: 替代方案（可选）
+# ---------------------------------------------------------------------------
+SPOTS = {
+    "arrival": {
+        "title": "抵达[[narita]]，坐专车去公寓",
+        "when": "12月2日（周三）14:30 抵达",
+        "map": "成田空港 第1ターミナル",
+        "summary": "NH802 计划 14:30 抵达[[narita]][[t1]]（ANA 在南翼）。入境、取行李约 1 小时，之后坐已在 Booking.com 预订的专车直接到[[keycorpo]]，车程约 57 分钟（视路况）。",
+        "transit": [
+            "专车 15:30 在[[t1]]接机（如预订可填航班号，请填 NH802，航班提前或延误时司机会跟着调整）。",
+            "入境取完行李后，按 Booking.com 预订里“Pick-up details”的说明，到约定地点和司机会合（通常在[[t1]]到达大厅，司机举牌等候）。",
+            "航班若提前或延误，请及时用预订时留的联络方式通知专车公司。",
+            "目的地已登记为公寓（名称和地址在下方“地点”里，需输入密码查看）。",
+        ],
+        "taxi": [
+            "上车点：按专车公司指定的[[t1]]会合点或停车场。",
+            "下车点：公寓门口（地址需输入密码查看）。",
+        ],
+        "open": ["Booking.com 专车：12/2 15:30 接机。"],
+        "check": "✅ 专车已预订（15:30 接机）",
+        "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
+        "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
+        "tips": ["机舱里多走动、多喝水，痛风患者避免脱水。", "抵达当晚别排行程，附近吃饭、早点休息。", "三张交通卡（ICOCA、Suica、PASMO）在东京任何车站的售票机都能充值（现金）。"],
+    },
+    "hotel": {
+        "title": "入住公寓",
+        "when": "12月2日（周三）傍晚",
+        "summary": "住的是公寓，在[[morishita]]附近。[[morishita]]有[[oedo]]和[[shinjukuline]]两条线，去[[kiyosumi]]、[[roppongi]]、[[ueno]]、[[shinjuku]]都可以一趟直达。",
+        "transit": [
+            "[[oedo]]：[[kiyosumist]] 1 站、[[monzenst]] 2 站、[[uenookachimachi]]约 10 分钟、[[roppongist]]约 20 分钟。",
+            "[[shinjukuline]]：[[shinjukust]]约 20 分钟，并可直通京王线去[[puroland]]。",
+            "车站电梯位置请用 Google 地图或站内“エレベーター”标志确认。",
+        ],
+        "taxi": ["公寓门口可用 GO / Uber 应用叫车。四人一辆普通出租车刚好。"],
+        "open": ["入住/退房时间请看预订确认信。"],
+        "check": "—",
+        "ticket": (False, ["无需购票。"]),
+        "links": [],
+        "tips": ["附近有便利店、超市，可以多买瓶装水和清淡食物备用。"],
+    },
+    "kiyosumi": {
+        "title": "散步到[[kiyosumi]]：[[kiyosumigarden]]、[[fukagawaedo]]、Blue Bottle Coffee",
+        "when": "12月3日（周四）09:15–13:30",
+        "map": "清澄庭園",
+        "summary": "从公寓出发，经过[[norakuro]]，过[[onagigawa]]上的[[takabashi]]，一路走到[[kiyosumigarden]]，约 1 公里，全是平路。游完庭园，去旁边的[[fukagawaedo]]，看按实物大小重现的江户时代街景（室内、平地，可以走进房子里看）。之后沿[[shiryokandori]]逛到 Blue Bottle Coffee 喝咖啡、吃午饭，下午从[[kiyosumist]]坐地铁去晴空塔。",
+        "transit": [
+            "🚶 散步路线（约 1 公里，慢走 15–20 分钟）：公寓 → [[norakuro]]（往南，以昭和漫画小狗“のらくろ”为主题的老商店街）→ 过[[takabashi]] → 沿清澄通（[[kiyosumidori]]）往南 → [[kiyosumigarden]]正门。",
+            "膝盖不舒服时：从[[morishita]]坐[[oedo]] 1 站到[[kiyosumist]]，走 A3 出口，步行约 3 分钟就到庭园；或打车约 5 分钟。",
+            "[[kiyosumigarden]] → [[fukagawaedo]]：步行约 5 分钟。",
+            "[[fukagawaedo]] → Blue Bottle Coffee（地址：江東区平野1-4-8）：沿[[shiryokandori]]步行约 8 分钟。",
+            "下午去晴空塔：从 Blue Bottle 步行约 8 分钟到[[kiyosumist]]，坐[[hanzomon]]往押上方向，3 站到[[oshiage]]。",
+            "可选：庭园西侧走 5 分钟到[[sumidaterrace]]，可以看蓝色的[[kiyosubashi]]，河边有长椅。",
+        ],
+        "taxi": ["下车点：[[kiyosumigarden]]正门（[[kiyosumidori]]旁）。", "上车点：[[kiyosumidori]]或 Blue Bottle 门前的道路，都可以直接拦车。"],
+        "open": [
+            "[[kiyosumigarden]]：9:00–17:00（16:30 停止入园），休园日为 12/29–1/1。",
+            "[[fukagawaedo]]：9:30–17:00，每月有固定休馆日（以官网为准）。",
+            "Blue Bottle Coffee：大约 8:00–19:00（以官网为准）。",
+        ],
+        "check": "✅ 12/3（周四）开放（[[fukagawaedo]]请出发前看官网休馆日）",
+        "ticket": (True, [
+            "[[kiyosumigarden]]：成人 150 日元、65 岁以上 70 日元、小学生及以下免费；现场买票。",
+            "[[fukagawaedo]]：门票很便宜（成人约数百日元，儿童更低），现场买票（以官网为准）。",
+        ]),
+        "links": [("清澄庭园（东京都公园协会）", "https://www.tokyo-park.or.jp/park/kiyosumi/"), ("深川江户资料馆（GO TOKYO 介绍）", "https://www.gotokyo.org/jp/spot/631/index.html"), ("Blue Bottle Coffee Japan", "https://bluebottlecoffee.jp/")],
+        "tips": [
+            "[[fukagawaedo]]里有志愿者讲解，可以请他们带着看。",
+            "这一区的名物[[fukagawameshi]]用的是蛤蜊，嘌呤中等，痛风患者少吃一点就好。",
+            "庭园里有石矶（跳石）路段，膝盖不好的家人走旁边的平路。",
+            "孩子想跑跑的话，庭园旁边就是免费的[[kiyosumipark]]草坪。",
+        ],
+    },
+    "skytree": {
+        "title": "[[skytree]]、[[sumidaaq]]、[[solamachi]]",
+        "when": "12月3日（周四）13:30–19:00",
+        "map": "東京スカイツリー",
+        "summary": "下午先逛[[sumidaaq]]（企鹅和水母，小孩很喜欢）和[[solamachi]]（有[[sanrio]]、[[pokemon]]等商店），16:00 左右登[[tembo]]，日落约 16:30，白天和夜景都能看到。",
+        "transit": [
+            "[[kiyosumist]] → [[hanzomon]]（往押上方向）3 站 → [[oshiage]]，B3 出口直通商场。",
+            "回程：[[oshiage]] → [[hanzomon]] → [[kiyosumist]]，换[[oedo]] 1 站回[[morishita]]；或直接打车约 15–20 分钟。",
+        ],
+        "taxi": ["上下车点：[[skytreetown]] 1 楼的出租车乘车处（南侧，靠近团体入口）。"],
+        "open": ["[[tembo]]：10:00–22:00（最晚入场 21:00），全年无休。", "[[sumidaaq]]：大约 10:00–20:00。", "[[solamachi]]：商店 10:00–21:00，餐厅约到 23:00。"],
+        "check": "✅ 12/3（周四）开放",
+        "ticket": (True, ["[[tembo]]需要买票，官网可提前买指定时段的门票（价格随日期浮动，约 2,000–3,000 日元起）。", "[[sumidaaq]]需要买票，官网有电子票。"]),
+        "links": [("东京晴空塔官网", "https://www.tokyo-skytree.jp/"), ("墨田水族馆", "https://www.sumida-aquarium.com/"), ("东京晴空街道", "https://www.tokyo-solamachi.jp/")],
+        "tips": ["商场里有很多电梯和扶梯，不用走楼梯。", "晚饭可以在[[solamachi]] 6–7 楼吃，选清淡的定食或寿司（避开海胆、鱼子、鮟鱇鱼肝）。"],
+    },
+    "asakusa": {
+        "title": "[[sensoji]]与[[nakamise]]",
+        "when": "12月4日（周五）09:00–12:30",
+        "map": "浅草寺",
+        "summary": "早上 9 点前到[[kaminarimon]]，人少，拍照也方便。沿[[nakamise]]走到[[hondo]]，全程平路，约 250 米。午饭在[[asakusa]]吃。",
+        "transit": [
+            "[[morishita]] → [[oedo]] 2 站到[[kuramae]]，步行约 10 分钟到[[kaminarimon]]。",
+            "更省力：从公寓打车约 15 分钟（约 1,500–2,000 日元）。",
+            "午饭后步行约 5 分钟，到[[azumabashi]]旁边的[[asakusapier]]坐船。",
+        ],
+        "taxi": ["下车点：[[kaminarimon]]前的[[kaminarimondori]]。", "离开时在[[asakusapier]]坐船，不需要打车。"],
+        "open": ["[[sensoji]][[hondo]]：10 月到 3 月 6:30–17:00，寺院范围全天开放。", "[[nakamise]]商店大约 9:00/10:00–19:00。"],
+        "check": "✅ 12/4（周五）开放",
+        "ticket": (False, ["免费参观。"]),
+        "links": [("浅草寺官网", "https://www.senso-ji.jp/")],
+        "tips": ["[[hondo]]前有台阶，旁边设有无障碍坡道。", "天妇罗、荞麦面可以吃，但别点内脏类或大碗啤酒。"],
+    },
+    "cruise": {
+        "title": "坐船：[[asakusa]] → [[odaiba]]",
+        "when": "12月4日（周五）约 13:00 开船",
+        "map": "浅草 水上バス乗り場",
+        "summary": "从[[asakusapier]]坐水上巴士到[[odaiba]]，约 55 分钟。沿[[sumidagawa]]穿过十几座桥，最后经过[[rainbow]]，全程坐着就能看风景。",
+        "transit": [
+            "乘船处：[[azumabashi]]下游侧的[[asakusapier]]（台東区花川戸1-1-1），从[[asakusast]]（[[ginzaline]]）步行约 1 分钟。",
+            "选项 A：[[tokyocruise]]（TOKYO CRUISE）的[[hotaluna]]或[[emeraldas]]，直达[[odaibapark]]。每天只有 1–2 班，船也有定期检修日，请先在官网查班次并预约。",
+            "选项 B：[[mizube]]的[[aocruise]]，2026 年 10 月 17 日起复航，主要在周三到周日运营，周五可以坐。",
+            "如果两家都没有合适的班次：坐[[tokyocruise]]的[[sumidaline]]到[[hinode]]，再转往[[odaiba]]的船。",
+        ],
+        "taxi": ["在[[odaibapark]]码头下船，台场景点之间步行或坐[[yurikamome]]即可。"],
+        "open": ["[[tokyocruise]]：每天运营，但各船有检修日，以官网“本日运航状况”为准。", "[[mizube]]：主要周三到周日运营。"],
+        "check": "⚠️ 周五有船，但班次少，务必提前预约",
+        "ticket": (True, ["需要买票，建议官网预约。参考价：[[asakusa]]→[[odaibapark]]成人约 2,000 日元，儿童半价（以官网为准）。"]),
+        "links": [("TOKYO CRUISE（东京都观光汽船）", "https://www.suijobus.co.jp/"), ("东京水边线", "https://www.tokyo-park.or.jp/water/waterbus/")],
+        "tips": ["12 月河上风很大，上甲板请穿厚外套、戴帽子。", "船上有座位和洗手间。"],
+    },
+    "odaiba": {
+        "title": "[[odaiba]]：海滨公园与[[gundam]]",
+        "when": "12月4日（周五）14:00–16:45",
+        "map": "ダイバーシティ東京 プラザ",
+        "summary": "下船后在[[odaibapark]]看看[[liberty]]和[[rainbow]]。再坐[[yurikamome]] 1 站（或打车）到 DiverCity Tokyo Plaza，看[[gundam]]，商场里可以休息。",
+        "transit": [
+            "[[odaibapark]] → DiverCity Tokyo Plaza：步行约 15 分钟；膝盖不舒服就坐[[yurikamome]]从[[odaibaparkst]]到[[daibast]]，1 站。",
+            "去下一站：在[[daibast]]坐[[yurikamome]]往[[shinbashi]]方向，到[[shiodomest]]下车（约 15 分钟），直通[[caretta]]。",
+        ],
+        "taxi": ["上车点：DiverCity Tokyo Plaza 2 楼巴士/出租车乘车处。"],
+        "open": ["DiverCity Tokyo Plaza：商店 10:00–21:00。", "[[gundam]]：免费观看，白天与晚上有变身/灯光演出，场次以官网为准。"],
+        "check": "✅ 12/4（周五）开放",
+        "ticket": (False, ["免费参观；[[yurikamome]]用交通卡刷卡乘车。"]),
+        "links": [("DiverCity Tokyo Plaza", "https://mitsui-shopping-park.com/divercity-tokyo/")],
+        "tips": ["这一带海鲜餐厅多，痛风患者避开虾头、鱼子、海胆，主食选面类或定食。"],
+    },
+    "caretta": {
+        "title": "[[caretta]]圣诞装饰（Caretta Christmas 2026）",
+        "when": "12月4日（周五）17:00–19:30",
+        "map": "カレッタ汐留",
+        "summary": "今年办的是「Caretta Christmas 2026 〜TRUE COLORS〜」，地点在[[kamehiroba]]：三棵真的冷杉树挂满镜面球，灯串延伸到周围的植物，整个广场是香槟金色调，还有心形镜子拍照点。新闻稿没有提到往年那种大型灯光配音乐表演，规模可能比往年小，所以下面附了替代方案。看完可以上 46 楼免费的 SKY VIEW 看[[tokyobay]]夜景，在 46–47 楼餐厅吃晚饭。",
+        "transit": [
+            "[[yurikamome]] [[daibast]] → [[shiodomest]]，约 15 分钟，车站与[[caretta]]直通，不用出站走路。",
+            "回程：[[caretta]]地下直通[[oedo]][[shiodomest]]，坐往[[monzen]]方向，直达[[morishita]]（约 15 分钟，免换乘）。",
+        ],
+        "taxi": ["上车点：[[caretta]] 1 楼外侧的出租车乘车处，到公寓约 15 分钟。"],
+        "open": ["Caretta Christmas 2026：12 月 1 日–12 月 25 日，7:00–23:00（按大楼开放时间）。", "天气不好时部分内容可能暂停。", "新闻稿没有写灯光表演的场次。"],
+        "check": "✅ 已确认举办（12/1–12/25）",
+        "ticket": (False, ["广场装饰免费参观；46 楼 SKY VIEW 免费。"]),
+        "links": [("Caretta 汐留官网", "https://www.caretta.jp/"), ("Caretta Christmas 2026 新闻稿（PR TIMES）", "https://prtimes.jp/main/html/rd/p/000000002.000195620.html")],
+        "tips": ["广场装饰看 15–20 分钟就够，天冷可以先在楼里的餐厅坐着。"],
+        "alt": [
+            "【就近】[[slplaza]]：从[[caretta]]步行约 5 分钟。往年有蒸汽机车灯光配音乐的表演（17:00–23:00，免费），今年详情请现场确认。",
+            "【就近】[[shiodome]]商务区其他大楼（如 1 区 B 街区）往年也有冬季灯饰，走路几分钟就到。",
+            "【已确认】[[midtown]]圣诞灯饰：11 月 26 日–12 月 25 日 17:00–23:00，免费。从[[shiodomest]]坐[[oedo]]到[[roppongist]]约 10 分钟。也可以移到 12/5 晚上，跟[[hills]]一起看。",
+            "【往年都有】[[nakadori]]的香槟金灯饰（往年 11 月中旬–2 月中旬）：从[[shiodome]]打车约 10 分钟，路很平，适合膝盖不好的家人。",
+        ],
+    },
+    "meijijingu": {
+        "title": "[[meijijingu]]",
+        "when": "12月5日（周六）09:00–10:15",
+        "map": "明治神宮",
+        "summary": "在大片森林中的神社参拜，早上空气最好、人最少。参道是碎石路，从[[harajuku]]口走到[[honden]]约 10–15 分钟，很费膝盖。",
+        "transit": [
+            "[[morishita]] → [[shinjukuline]] → [[shinjukust]]（约 20 分钟）→ [[yamanote]] 2 站到[[harajukust]]，走[[omotesandoguchi]]，过[[jingubashi]]就是[[minamisando]]。",
+            "最省力：从公寓打车约 35–40 分钟，请司机开到[[nishisandoguchi]]，或问司机能否开到[[sankaku]]。这样离[[honden]]近，碎石路能少走不少。",
+        ],
+        "taxi": ["下车点：[[nishisandoguchi]]，或[[sankaku]]（离[[honden]]最近）。", "离开：步行回[[jingubashi]]（[[harajuku]]方向），出去就是[[takeshita]]一带。"],
+        "open": ["从日出开到日落，12 月约 6:40–16:00（每月不同，以官网为准）。"],
+        "check": "✅ 每天开放",
+        "ticket": (False, ["参拜免费。"]),
+        "links": [("明治神宫官网", "https://www.meijijingu.or.jp/")],
+        "tips": ["鞋底要厚、要防滑；膝盖不好的家人可以带登山杖。"],
+    },
+    "harajuku": {
+        "title": "Cat Cafe MOCHA Harajuku、[[takeshita]]、[[yoyogi]]",
+        "when": "12月5日（周六）10:30–15:00",
+        "map": "猫カフェ MOCHA 原宿店",
+        "address": "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F",
+        "summary": "Cat Cafe MOCHA Harajuku 在[[takeshita]]附近大楼的 4 楼，3 岁以上可以进，小学生及以下要家长陪同。之后逛[[takeshita]]，累了就去[[yoyogi]]或[[omotesando]]的咖啡馆坐坐。",
+        "transit": [
+            "[[meijijingu]] → MOCHA：从[[jingubashi]]过马路，步行约 5 分钟。",
+            "注意：[[shinjuku]]和[[shibuyakoendori]]那两家 MOCHA Lounge 只接待 13 岁以上，别走错。",
+            "去[[roppongi]]：打车约 15 分钟最轻松；地铁则从[[meijijingumaest]]坐[[chiyoda]]到[[nogizaka]]，步行到[[hills]]约 15 分钟（不推荐）。",
+        ],
+        "taxi": ["上车点：[[meijidori]]路边，或[[jingubashi]]前。周末[[takeshita]]里面车进不去。"],
+        "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。", "[[takeshita]]商店约 10:00–20:00。"],
+        "check": "✅ 周六开放（周末人多，早点去）",
+        "ticket": (True, ["MOCHA：按 10 分钟计费，平日和周末价格不同，含饮料吧；可加点猫零食喂猫。现场付款。"]),
+        "links": [("Cat Cafe MOCHA Harajuku", "https://catmocha.jp/en/shop/harajuku/"), ("竹下通官网", "https://www.takeshita-street.com/")],
+        "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "周六的[[takeshita]]很挤，老人可以在店里或咖啡馆坐着等。"],
+    },
+    "roppongi": {
+        "title": "[[hills]]、[[cityview]]、[[keyakizaka]]灯饰",
+        "when": "12月5日（周六）15:30–20:00",
+        "map": "六本木ヒルズ",
+        "summary": "16:00 左右上[[cityview]]看日落和[[tokyotower]]，天黑后去[[keyakizaka]]看约 400 米长的蓝白色灯饰（[[tokyotower]]就在灯饰尽头），再逛[[ooyane]]的德式圣诞市集。体力还够的话，步行约 10 分钟到[[midtown]]看圣诞灯饰。",
+        "transit": [
+            "回程：[[roppongist]]坐[[oedo]]（往[[daimon]]、[[ryogoku]]方向）直达[[morishita]]，约 20 分钟，免换乘。",
+            "[[hills]] ↔ [[midtown]]：步行约 10 分钟，或打车 3 分钟。",
+        ],
+        "taxi": ["下车点：[[hills]]的 [[metrohat]] 旁，或[[keyakizaka]]旁的出租车乘车处（Grand Hyatt Tokyo 附近）。"],
+        "open": ["[[cityview]]：约 10:00–22:00（以官网为准）。", "[[keyakizaka]]灯饰：2026 年 11 月 5 日–12 月 25 日，17:00–22:00（已确认，免费）。", "[[plaza66]]灯饰 17:00–24:00；[[mohri]]灯饰 17:00–23:00。", "圣诞市集（[[ooyane]]）：11 月 21 日–12 月 25 日，11:00–21:00。", "[[midtown]]圣诞灯饰：11/26–12/25，17:00–23:00（已确认）。"],
+        "check": "✅ 周六开放",
+        "ticket": (True, ["[[cityview]]需要买票（官网可选日期，约 2,000 日元起）；灯饰免费。"]),
+        "links": [("六本木新城", "https://www.roppongihills.com/"), ("东京城市观景台", "https://tcv.roppongihills.com/"), ("东京中城", "https://www.tokyo-midtown.com/")],
+        "tips": ["这是全程第一个长天，晚上早点回去。", "圣诞市集主要卖德式香肠和热红酒，痛风患者少吃加工肉，别喝酒，可以选热巧克力。", "拍东京塔加灯饰的最佳位置在朝日电视台（テレビ朝日・テレビあさひ）前一带。"],
+    },
+    "eastgarden": {
+        "title": "[[eastgarden]]",
+        "when": "12月6日（周日）09:15–10:45",
+        "map": "皇居東御苑 大手門",
+        "summary": "[[edojo]]本丸遗址，有石墙、[[tenshudai]]和[[ninomaru]]。园区很大，路面多为碎石和缓坡，只走[[otemon]]→[[ninomaru]]这一段就好，[[tenshudai]]的坡道可以跳过。",
+        "transit": [
+            "最省力：从公寓打车约 15 分钟到[[otemon]]。",
+            "地铁：[[morishita]] → [[shinjukuline]]到[[iwamotocho]]，换乘较远，不推荐。",
+            "去[[tokyost]]：从[[otemon]]步行约 10 分钟（经[[marunouchi]]），或打车 5 分钟到[[yaesu]]。",
+        ],
+        "taxi": ["下车点：[[otemon]]前（[[uchibori]]）。", "上车点：[[otemachi]]C13 出口附近的路边。"],
+        "open": ["11 月到 2 月 9:00–16:00（15:30 停止入园）。", "每周一、周五休园；12/28–1/3 休园。"],
+        "check": "✅ 12/6（周日）开放",
+        "ticket": (False, ["免费；入口发入园牌，出园时交还。入口有简单的安检。"]),
+        "links": [("宫内厅：皇居东御苑", "https://www.kunaicho.go.jp/event/higashigyoen/higashigyoen.html")],
+        "tips": ["园内休息处有长椅和洗手间。"],
+    },
+    "tokyostation": {
+        "title": "[[tokyost]]：[[charastreet]]与午饭",
+        "when": "12月6日（周日）11:30–13:30",
+        "map": "東京キャラクターストリート",
+        "summary": "[[ichibangai]]地下 1 楼的[[charastreet]]，集中了 Hello Kitty（[[sanrio]]）、[[pokemon]]、[[ghibli]]等官方商店，小孩会很开心。同一层有拉面街和各种餐厅。",
+        "transit": ["[[otemon]] → [[tokyost]][[yaesu]]：步行约 10–15 分钟，或打车 5 分钟。", "→ [[nihonbashi]]：步行约 10 分钟，或打车 5 分钟。"],
+        "taxi": ["上下车点：[[tokyost]][[yaesu]]出租车乘车处（[[yaesuchuo]]）。"],
+        "open": ["[[charastreet]]：约 10:00–20:30，商店各有不同。"],
+        "check": "✅ 周日营业",
+        "ticket": (False, ["免费逛。"]),
+        "links": [("东京站一番街", "https://www.tokyoeki-1bangai.co.jp/")],
+        "tips": ["吃拉面别喝汤：拉面汤嘌呤和盐分都高。也可以改吃荞麦面或定食。"],
+    },
+    "nihonbashi": {
+        "title": "[[nihonbashi]]与[[mitsukoshi]]",
+        "when": "12月6日（周日）13:30–14:30",
+        "map": "日本橋三越本店",
+        "summary": "看看日本道路的起点[[nihonbashi]]（桥上有麒麟铜像），再逛[[mitsukoshi]]。百货大楼的中庭有[[tennyo]]和圣诞装饰，馆内有电梯和休息椅。",
+        "transit": ["[[tokyost]] → 步行约 10 分钟或打车 5 分钟。地铁[[ginzaline]][[mitsukoshimae]]直通百货。", "→ [[ginza]]：[[ginzaline]][[mitsukoshimae]]到[[ginza]] 3 站；或打车约 7 分钟（下午[[chuodori]]封路，下车点见下页）。"],
+        "taxi": ["下车点：[[mitsukoshi]]正门（中央通り）。"],
+        "open": ["[[mitsukoshi]]：约 10:00–19:00。"],
+        "check": "✅ 周日营业",
+        "ticket": (False, ["免费。"]),
+        "links": [("日本桥三越本店", "https://www.mistore.jp/store/nihombashi.html")],
+        "tips": ["外国游客凭护照可以退税。"],
+    },
+    "ginza": {
+        "title": "[[ginza]][[hokoten]]与[[hakuhinkan]]",
+        "when": "12月6日（周日）14:30–17:30",
+        "map": "博品館TOY PARK 銀座本店",
+        "summary": "周末下午[[chuodori]]封路，变成[[hokoten]]，可以在马路中间散步拍照。带孩子去[[hakuhinkan]]（4 层都是玩具），大人可以逛 Itoya 文具店和各家百货。早点回去休息，第二天去迪士尼。",
+        "transit": ["回程：打车约 15–20 分钟回公寓（最轻松）。", "地铁：[[ginza]]站 → [[hibiya]]到[[ningyocho]]，换乘不方便；建议打车。"],
+        "taxi": ["⚠️ [[hokoten]]期间[[chuodori]]不能停车。上下车点选在[[harumidori]]（[[ginza4]]路口附近）或[[hakuhinkan]]所在的[[ginza8]]一侧。"],
+        "open": ["[[hokoten]]：周六、周日、节假日 12:00–17:00（10–3 月）。", "[[hakuhinkan]]：约 11:00–20:00。"],
+        "check": "✅ 12/6（周日）有[[hokoten]]",
+        "ticket": (False, ["免费。"]),
+        "links": [("博品馆", "https://www.hakuhinkan.co.jp/")],
+        "tips": ["[[hokoten]]路上没有长椅，累了就进百货大楼或咖啡馆坐坐。"],
+    },
+    "disney": {
+        "title": "[[disney]]（圣诞活动期间）",
+        "when": "12月7日（周一）全天",
+        "map": "東京ディズニーランド",
+        "summary": "选周一是因为工作日人比较少，而且这天[[ueno]]的动物园和博物馆都休息。2026 年的迪士尼圣诞活动从 11 月 11 日到 12 月 25 日。园内可以租轮椅给老人用，热门项目加购 Premier Access 减少排队。",
+        "transit": [
+            "推荐：早上从公寓打车约 30 分钟（约 7,000–8,000 日元），四个人分摊很划算。",
+            "地铁：[[morishita]] → [[oedo]] 3 站到[[tsukishima]] → [[yurakucho]]到[[shinkiba]] → [[keiyo]] 2 站到[[maihama]]，约 40 分钟，换乘 2 次。",
+            "回程：烟火后[[maihama]]很挤，可以坐电车（同上，反方向），或在出租车处排队。",
+        ],
+        "taxi": ["上下车点：[[busterminal]]，离入口步行约 3 分钟。"],
+        "open": ["开园时间每天不同，大约 8:00/9:00–21:00，以官网日历为准。"],
+        "check": "✅ 12/7 门票已购买",
+        "ticket": (True, [
+            "✅ 12/7 门票已购买。入园前把电子票加进官方 App，四个人的票绑定在同一个账号。",
+            "下载官方 App：用来买 Premier Access、预约部分表演、查排队时间。",
+            "轮椅：入口附近的婴儿车/轮椅租借处可以租（收费，数量有限，先到先得）。",
+        ]),
+        "links": [("东京迪士尼度假区官网（中文）", "https://www.tokyodisneyresort.jp/")],
+        "tips": ["每 1–2 小时安排坐下休息，看游行、表演都能坐着。", "带保温瓶装水；园内饮食选清淡的，少喝啤酒。"],
+    },
+    "puroland": {
+        "title": "[[puroland]]",
+        "when": "12月8日（周二）10:00–16:30",
+        "map": "サンリオピューロランド",
+        "summary": "全室内的[[sanrio]]主题乐园。迪士尼的第二天来这里，大部分时间坐着看表演和游行（Miracle Gift Parade 等），还有船游项目、和 Hello Kitty 等角色见面，园内有[[sanrio]]主题餐厅。",
+        "transit": [
+            "[[morishita]]坐[[shinjukuline]]往西。如果正好有直通[[sagamihara]]“[[hashimoto]]”方向的列车，可以一路坐到[[tamacenter]]；没有的话在[[chofu]]换乘[[sagamihara]]。约 70–80 分钟，大多能坐着。",
+            "从[[tamacenter]]步行约 5 分钟（[[puroroad]]是缓坡）。",
+            "回程：[[tamacenter]] → [[keioline]]到[[shinjukust]]（约 30–40 分钟），在[[shinjuku]]吃晚饭。",
+        ],
+        "taxi": ["从车站步行很近，一般不用打车；膝盖不适可以在[[tamacenter]]的出租车站打车，约 3 分钟。"],
+        "open": ["平日约 10:00–17:00（每天不同）。", "⚠️ 12 月有不定期休馆日，请在官网“スケジュール”确认 12/8 是否营业。"],
+        "check": "⚠️ 请确认 12/8 营业",
+        "ticket": (True, ["建议官网买指定日期的 Day Passport（成人约 3,900 日元起，3–17 岁儿童约 2,800 日元起，65 岁以上有优惠票，价格随日期浮动）。"]),
+        "links": [("三丽鸥彩虹乐园官网", "https://www.puroland.jp/")],
+        "tips": ["如果 12/8 休馆，可以改到 12/3 或 12/9，再对调当天行程。"],
+    },
+    "shinjuku": {
+        "title": "[[shinjuku]]晚餐（可选：[[tocho]]夜景）",
+        "when": "12月8日（周二）17:30–20:00",
+        "map": "新宿駅",
+        "summary": "从[[puroland]]回来顺路在[[shinjuku]]吃晚饭。车站直连的百货和商场（如 LUMINE、NEWoMan、[[odakyu]]、[[keiodept]]）的餐厅层有大量选择，不用在外面走。体力够的话，可以去免费的[[tocho]]看夜景。",
+        "transit": [
+            "回公寓：[[shinjukust]]坐[[shinjukuline]]直达[[morishita]]，约 20 分钟，免换乘。",
+            "去[[tocho]]：从[[shinjukust]]西口步行约 10 分钟，或坐[[oedo]] 1 站到[[tochomae]]。",
+        ],
+        "taxi": ["上车点：[[shinjukust]]西口出租车乘车处。"],
+        "open": ["[[tocho]]南展望室 9:30–22:00（21:30 停止入场），每月第 1、3 个周二休息；北展望室 9:30–17:30，每月第 2、4 个周一休息。", "12/8 是 12 月的第 2 个周二，南展望室开放。"],
+        "check": "✅ 12/8 南展望室开放（免费）",
+        "ticket": (False, ["免费。"]),
+        "links": [("东京都厅展望室", "https://www.yokoso.metro.tokyo.lg.jp/tenbou/")],
+        "tips": ["[[shinjukust]]很大，跟着[[shinjukuline]]的标志走，记得用电梯。"],
+    },
+    "uenozoo": {
+        "title": "[[uenozoo]]",
+        "when": "12月9日（周三）09:30–12:30",
+        "map": "恩賜上野動物園 表門",
+        "summary": "日本最古老的动物园，有大象、北极熊、大猩猩、长颈鹿等（大熊猫已在 2026 年初回到中国）。园区分东园和西园，中间有坡，可以只逛东园的主要区域。",
+        "transit": [
+            "最省力：从公寓打车约 20 分钟，到[[omotemon]]（正门）下车。",
+            "地铁：[[morishita]] → [[oedo]]到[[uenookachimachi]]（约 10 分钟），步行到[[omotemon]]约 12 分钟，要穿过公园上坡。",
+            "→ [[kahaku]]：从[[omotemon]]步行约 5 分钟。",
+        ],
+        "taxi": ["下车点：[[omotemon]]旁边的[[uenozoomae]]路边（[[uenopark]]内的道路），或[[uenokoenguchi]]。"],
+        "open": ["9:30–17:00（16:00 停止入园）。", "每周一休园；12/29–1/1 休园。"],
+        "check": "✅ 12/9（周三）开放",
+        "ticket": (True, ["成人 600 日元、65 岁以上 300 日元、小学生及以下免费；现场买票即可。"]),
+        "links": [("上野动物园（东京动物园协会）", "https://www.tokyo-zoo.net/ueno/")],
+        "tips": ["东园和西园之间的[[isopbashi]]是平路。园内可以租婴儿车和轮椅。"],
+    },
+    "kahaku": {
+        "title": "[[kahaku]]",
+        "when": "12月9日（周三）13:30–15:30",
+        "map": "国立科学博物館",
+        "summary": "有恐龙化石、[[hachiko]]标本、可以亲身体验的[[chikyukan]]，非常适合 6 岁的孩子。室内都有电梯，可以坐着休息。",
+        "transit": ["从[[uenozoo]]步行约 5 分钟。", "→ [[ameyoko]]：步行约 15 分钟（下坡），或打车 5 分钟到[[uenost]]。"],
+        "taxi": ["上车点：博物馆门前的[[uenopark]]内道路，或[[uenokoenguchi]]。"],
+        "open": ["9:00–17:00（16:30 停止入馆）。", "每周一休馆。"],
+        "check": "✅ 12/9（周三）开放",
+        "ticket": (True, ["常设展：成人约 630 日元；高中生及以下免费；65 岁以上凭护照免费（以官网为准）。现场或网上买票均可。"]),
+        "links": [("国立科学博物馆", "https://www.kahaku.go.jp/")],
+        "tips": ["[[chikyukan]]与[[nihonkan]]之间走地下通道，有电梯。"],
+    },
+    "ameyoko": {
+        "title": "[[ameyoko]]采购",
+        "when": "12月9日（周三）15:45–18:30",
+        "map": "アメ横商店街",
+        "summary": "高架桥下约 400 米的老商店街：零食、药妆、干货、水果，适合最后一天大采购，再在附近吃晚饭。",
+        "transit": ["回程：从[[ameyoko]]南端步行约 5 分钟到[[uenookachimachi]]，坐[[oedo]]直达[[morishita]]（约 10 分钟）。", "也可以打车约 15 分钟。"],
+        "taxi": ["上车点：[[kasugadori]]的[[hirokoji]]一带。"],
+        "open": ["商店大约 10:00–20:00（各店不同）。"],
+        "check": "✅",
+        "ticket": (False, ["免费。"]),
+        "links": [("阿美横町官网", "https://www.ameyoko.net/")],
+        "tips": ["这里很多海鲜摊卖鱼子、海胆，痛风患者别吃，可以给家人带零食回去。", "人多，注意看好孩子和财物。"],
+    },
+    "monzen": {
+        "title": "[[monzen]]：[[fudodo]]与[[tomioka]]",
+        "when": "12月10日（周四）09:00–12:00",
+        "map": "深川不動堂",
+        "summary": "离公寓只有 2 站。[[fudodo]]可以看太鼓伴奏的[[goma]]，[[hondo]]外墙刻满梵字；旁边的[[tomioka]]是[[edo]]最大的八幡宫。参道上有老店可以吃午饭。",
+        "transit": ["[[morishita]] → [[oedo]] 2 站到[[monzenst]]，1 号出口步行约 3 分钟。", "回公寓：同路线返回，或打车约 7 分钟。"],
+        "taxi": ["上下车点：[[eitaidori]]上[[fudodo]]参道口。"],
+        "open": ["[[fudodo]]：约 9:00–18:00；[[goma]]每天 9:00、11:00、13:00、15:00、17:00（以官网为准）。", "[[tomioka]]：全天参拜。"],
+        "check": "✅",
+        "ticket": (False, ["免费参观。"]),
+        "links": [("深川不动堂", "https://fukagawafudou.gr.jp/"), ("富冈八幡宫", "https://www.tomiokahachimangu.or.jp/")],
+        "tips": ["12:15 前回公寓收拾行李，13:00 专车来接。"],
+    },
+    "departure": {
+        "title": "回程：坐专车去[[narita]]",
+        "when": "12月10日（周四）13:00 出发",
+        "map": "成田空港 第1ターミナル",
+        "summary": "NH801 计划 18:20 从[[narita]][[t1]]起飞（ANA 在南翼，请以机票为准）。Booking.com 专车 13:00 到公寓接，车程约 57 分钟，14:00 左右就能到机场，时间很充裕。",
+        "transit": [
+            "13:00 在[[keycorpo]]门口上车（12:50 前把行李搬到楼下）。",
+            "请专车把你们送到[[t1]]出发层（ANA 国际线在南翼）。",
+            "若遇到堵车或专车出问题，备用方案是打车到[[tcat]]（约 10 分钟）转[[limo]]（约 60 分钟）。",
+        ],
+        "taxi": ["上车点：[[keycorpo]]门口。", "下车点：[[narita]][[t1]] 出发层南翼。"],
+        "open": ["Booking.com 专车：12/10 13:00 从公寓出发。"],
+        "check": "✅ 专车已预订",
+        "ticket": (False, ["专车已预订，无需另外买票。"]),
+        "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
+        "tips": ["退房前检查有没有落下充电器和药品。", "退税商品（消耗品）在出境前别拆封。"],
+    },
+}
+
+DAYS = [
+    ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("18:00", "hotel"), ("21:00", "remind:skytree")]),
+    ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree"), ("21:00", "remind:cruise")]),
+    ("12/4", "周五", "[[asakusa]] · 游船 · [[odaiba]] · [[shiodome]]圣诞装饰", [("09:00", "asakusa"), ("13:00", "cruise"), ("14:00", "odaiba"), ("17:00", "caretta")]),
+    ("12/5", "周六", "[[meijijingu]] · [[harajuku]]猫咖 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("15:30", "roppongi")]),
+    ("12/6", "周日", "[[eastgarden]] · [[tokyost]] · [[nihonbashi]] · [[ginza]]", [("09:15", "eastgarden"), ("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza")]),
+    ("12/7", "周一", "[[disney]]", [("08:00", "disney"), ("21:00", "remind:puroland")]),
+    ("12/8", "周二", "[[puroland]] · [[shinjuku]]", [("10:00", "puroland"), ("17:30", "shinjuku")]),
+    ("12/9", "周三", "[[uenozoo]] · [[kahaku]] · [[ameyoko]]", [("09:30", "uenozoo"), ("13:30", "kahaku"), ("15:45", "ameyoko")]),
+    ("12/10", "周四", "[[monzen]] · 回程", [("09:00", "monzen"), ("13:00", "departure")]),
+]
+
+
+# 每页的地点：(名称, 简介, Google 地图搜索词, 可复制地址或None)
+APT = "__APT__"  # 公寓：名称、地址、地图都加密，输入密码后显示
+PLACES = {
+    "arrival": [
+        ("[[narita]][[t1]]", "入境、取行李后，在到达大厅与专车司机会合。", "成田空港 第1ターミナル", None),
+        (APT, "专车直接送到门口。", None, None),
+    ],
+    "hotel": [
+        (APT, "住处。", None, None),
+        ("[[morishita]]", "[[oedo]]和[[shinjukuline]]都在这里，步行几分钟。", "森下駅", None),
+    ],
+    "kiyosumi": [
+        ("[[norakuro]]", "从公寓往南走，第一段散步路线。", "高橋のらくろード", None),
+        ("[[kiyosumigarden]]", "回游式日本庭园，池边有长椅。", "清澄庭園", None),
+        ("[[fukagawaedo]]", "按实物大小重现江户街景，室内、平地。", "深川江戸資料館", None),
+        ("Blue Bottle Coffee", "日本一号店，喝咖啡、吃午饭。", "ブルーボトルコーヒー 清澄白河フラッグシップカフェ", None),
+        ("[[kiyosumist]]", "下午从这里坐[[hanzomon]]去押上。", "清澄白河駅", None),
+    ],
+    "skytree": [
+        ("[[sumidaaq]]", "企鹅和水母，在[[solamachi]] 5–6 楼。", "すみだ水族館", None),
+        ("[[solamachi]]", "商店和餐厅，晚饭可在 6–7 楼吃。", "東京ソラマチ", None),
+        ("[[skytree]][[tembo]]", "16:00 左右上去看日落。", "東京スカイツリー", None),
+    ],
+    "asakusa": [
+        ("[[kaminarimon]]", "早上 9 点前到，人少。", "雷門", None),
+        ("[[nakamise]]", "约 250 米平路，通往本堂。", "仲見世通り", None),
+        ("[[sensoji]][[hondo]]", "本堂旁有无障碍坡道。", "浅草寺", None),
+    ],
+    "cruise": [
+        ("[[asakusapier]]", "[[azumabashi]]旁的乘船处。", "東京都観光汽船 浅草乗船場", None),
+        ("[[odaibapark]]码头", "下船处。", "お台場海浜公園 水上バス乗り場", None),
+    ],
+    "odaiba": [
+        ("[[liberty]]", "可以同时看到[[rainbow]]。", "自由の女神像 お台場", None),
+        ("DiverCity Tokyo Plaza", "[[gundam]]在商场前的广场。", "ダイバーシティ東京 プラザ", None),
+        ("[[daibast]]", "坐[[yurikamome]]去[[shiodome]]。", "台場駅", None),
+    ],
+    "caretta": [
+        ("[[caretta]]", "[[kamehiroba]]的圣诞装饰，46 楼有免费观景台。", "カレッタ汐留", None),
+        ("[[slplaza]]", "替代方案：步行约 5 分钟。", "新橋駅 SL広場", None),
+        ("[[midtown]]", "替代方案：坐[[oedo]]约 10 分钟。", "東京ミッドタウン", None),
+        ("[[nakadori]]", "替代方案：打车约 10 分钟。", "丸の内仲通り", None),
+    ],
+    "meijijingu": [
+        ("[[nishisandoguchi]]", "打车在这里下车，离[[honden]]较近。", "明治神宮 西参道", None),
+        ("[[meijijingu]][[honden]]", "参拜处。", "明治神宮", None),
+        ("[[jingubashi]]", "离开时从这里出去，就是[[harajuku]]。", "神宮橋", None),
+    ],
+    "harajuku": [
+        ("Cat Cafe MOCHA Harajuku", "4 楼，3 岁以上可进。", "猫カフェ MOCHA 原宿店", "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F"),
+        ("[[takeshita]]", "周末很挤，老人可以在店里坐着等。", "竹下通り", None),
+        ("[[yoyogi]]", "累了可以来休息。", "代々木公園", None),
+    ],
+    "roppongi": [
+        ("[[cityview]]", "16:00 左右看日落和[[tokyotower]]。", "東京シティビュー", None),
+        ("[[keyakizaka]]", "17:00–22:00 点灯，蓝白色灯饰。", "六本木けやき坂通り", None),
+        ("[[ooyane]]", "德式圣诞市集。", "六本木ヒルズ 大屋根プラザ", None),
+        ("[[midtown]]", "步行约 10 分钟，也有圣诞灯饰。", "東京ミッドタウン", None),
+        ("[[roppongist]]", "坐[[oedo]]直达[[morishita]]。", "六本木駅", None),
+    ],
+    "eastgarden": [
+        ("[[otemon]]", "入口，打车在此下车。", "皇居東御苑 大手門", None),
+        ("[[ninomaru]]", "园内最平、最好走的一段。", "二の丸庭園", None),
+    ],
+    "tokyostation": [
+        ("[[charastreet]]", "[[ichibangai]]地下 1 楼。", "東京キャラクターストリート", None),
+        ("[[yaesuchuo]]", "出租车乘车处。", "東京駅 八重洲中央口", None),
+    ],
+    "nihonbashi": [
+        ("[[nihonbashi]]", "日本道路的起点，桥上有麒麟铜像。", "日本橋 (橋)", None),
+        ("[[mitsukoshi]]", "中庭有[[tennyo]]和圣诞装饰。", "日本橋三越本店", None),
+    ],
+    "ginza": [
+        ("[[ginza4cross]]", "[[hokoten]]的中心；出租车在[[harumidori]]上下车。", "銀座四丁目交差点", None),
+        ("[[itoya]]", "文具店，大人可以逛逛。", "銀座 伊東屋", None),
+        ("[[hakuhinkan]]", "4 层都是玩具。", "博品館TOY PARK 銀座本店", None),
+    ],
+    "disney": [
+        ("[[busterminal]]", "打车上下车处。", "東京ディズニーランド バスターミナル", None),
+        ("[[disney]]", "入口附近可以租轮椅。", "東京ディズニーランド", None),
+        ("[[maihama]]", "坐电车回程时用。", "舞浜駅", None),
+    ],
+    "puroland": [
+        ("[[tamacenter]]", "下车后步行约 5 分钟。", "京王多摩センター駅", None),
+        ("[[puroland]]", "全室内的三丽鸥主题乐园。", "サンリオピューロランド", None),
+    ],
+    "shinjuku": [
+        ("[[shinjukust]]", "车站直连商场的餐厅层吃晚饭。", "新宿駅", None),
+        ("[[tocho]]", "可选：免费看夜景。", "東京都庁 南展望室", None),
+    ],
+    "uenozoo": [
+        ("[[uenozoo]][[omotemon]]", "正门，打车在附近下车。", "恩賜上野動物園 表門", None),
+    ],
+    "kahaku": [
+        ("[[kahaku]]", "恐龙化石、[[chikyukan]]。", "国立科学博物館", None),
+    ],
+    "ameyoko": [
+        ("[[ameyoko]]", "高架桥下约 400 米的商店街。", "アメ横商店街", None),
+        ("[[uenookachimachi]]", "坐[[oedo]]直达[[morishita]]。", "上野御徒町駅", None),
+    ],
+    "monzen": [
+        ("[[monzenst]]", "1 号出口。", "門前仲町駅", None),
+        ("[[fudodo]]", "可以看[[goma]]。", "深川不動堂", None),
+        ("[[tomioka]]", "就在旁边。", "富岡八幡宮", None),
+    ],
+    "departure": [
+        (APT, "13:00 专车在门口接。", None, None),
+        ("[[narita]][[t1]]", "出发层南翼（ANA）。", "成田空港 第1ターミナル", None),
+    ],
+}
+
+# 前一晚买票提醒：key -> 提醒文字
+REMINDERS = {
+    "skytree": "🎫 买明天的票：[[skytree]][[tembo]] 16:00 左右的时段票（官网）。不买也行，当天 4 楼有当日票。",
+    "cruise": "🎫 买明天的票：在官网查 13:00 左右[[asakusa]]→[[odaiba]]的船有没有空位，有就订；也可以明早到码头再买。",
+    "puroland": "🎫 买明天的票：[[puroland]]官网买 12/8 的 Day Passport（先确认当天营业）。",
+}
+
+# ---------------------------------------------------------------------------
+GA = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>"""
+
+
+def head(title, prefix):
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="东京行程">
+<script>try{{var f=localStorage.getItem("fs");if(f)document.documentElement.style.fontSize=f+"px";}}catch(e){{}}</script>
+<link rel="stylesheet" href="{prefix}style.css">
+{GA}
+</head>
+<body>
+"""
+
+
+def foot(prefix):
+    return f"""<div class="fontctl" role="group" aria-label="字体大小"><button type="button" data-fs="-1" aria-label="字体变小">A−</button><button type="button" data-fs="1" aria-label="字体变大">A+</button></div>
+<footer class="foot">2026 东京亲子行程 · 开放时间和票价以各官网为准</footer>
+<script src="{prefix}js/main.js" data-root="{prefix}"></script>
+</body>
+</html>
+"""
+
+
+def spot_order():
+    order = []
+    for date, wd, theme, items in DAYS:
+        for t, key in items:
+            if key.startswith("remind:"):
+                continue
+            order.append((date, wd, t, key))
+    return order
+
+
+APT_ENC = os.path.join(ROOT, "tools", "apartment.enc.json")
+_APT_BLOB = None
+
+
+def apartment_blob():
+    """公寓资料的加密内容。明文只在仓库外的秘密文件里（环境变量 TOKYO_APT_SECRET 指向）。
+    加密：PBKDF2-SHA256（60 万次）派生 AES-256-GCM 密钥。"""
+    global _APT_BLOB
+    if _APT_BLOB:
+        return _APT_BLOB
+    secret_path = os.environ.get("TOKYO_APT_SECRET")
+    if secret_path and (os.environ.get("TOKYO_APT_REENCRYPT") or not os.path.exists(APT_ENC)):
+        import base64
+        import json
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+        sec = json.load(open(secret_path, encoding="utf-8"))
+        salt, iv, it = os.urandom(16), os.urandom(12), 600000
+        key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=it).derive(sec["password"].encode())
+        data = json.dumps({"name": sec["name"], "address": sec["address"], "map": sec["map"]}, ensure_ascii=False).encode()
+        ct = AESGCM(key).encrypt(iv, data, None)
+        b64 = lambda b: base64.b64encode(b).decode()
+        with open(APT_ENC, "w", encoding="utf-8") as f:
+            json.dump({"salt": b64(salt), "iv": b64(iv), "iter": it, "ct": b64(ct)}, f)
+    with open(APT_ENC, encoding="utf-8") as f:
+        _APT_BLOB = f.read().strip()
+    return _APT_BLOB
+
+
+def build_spot(key, idx, order):
+    s = SPOTS[key]
+    date, wd, t, _ = order[idx]
+    def ul(items):
+        return "<ul>" + "".join(f"<li>{render(i)}</li>" for i in items) + "</ul>"
+
+    need, tnotes = s["ticket"]
+    badge = '<span class="badge buy">需要买票</span>' if need else '<span class="badge free">免费 / 无需买票</span>'
+    links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{render(n)} ↗</a></li>' for n, u in s["links"]) or "<li>—</li>"
+    blocks = []
+    has_apt = False
+    for n, (pname, pdesc, pq, paddr) in enumerate(PLACES[key], 1):
+        if pname == APT:
+            has_apt = True
+            blocks.append(f"""<div class="place apt"><h3><span class="num">{n}</span>🔒 公寓</h3>
+<p>{render(pdesc)}</p>
+<div class="aptbox"><form class="aptform"><input type="password" placeholder="输入密码查看名称和地址" autocomplete="current-password" aria-label="密码"><button type="submit">查看</button></form>
+<p class="apterr" hidden>密码不对，请再试一次。</p></div></div>""")
+            continue
+        q = quote(pq)
+        embed = f"https://maps.google.com/maps?q={q}&hl=zh-CN&z=16&output=embed"
+        nav_url = f"https://www.google.com/maps/dir/?api=1&destination={q}&travelmode=transit"
+        search_url = f"https://www.google.com/maps/search/?api=1&query={q}"
+        addr_html = f'<p class="addr">日文地址：{paddr} <button class="copy" data-copy="{paddr}">复制</button></p>' if paddr else ""
+        blocks.append(f"""<div class="place"><h3><span class="num">{n}</span>{render(pname)}</h3>
+<p>{render(pdesc)}</p>
+<div class="map"><iframe src="{embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(plain(pname))}"></iframe></div>
+{addr_html}<p class="maplinks"><a href="{search_url}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="{nav_url}" target="_blank" rel="noopener">导航到这里</a></p></div>""")
+    places_html = '<section class="card"><h2>📍 地点</h2>' + "".join(blocks) + "</section>"
+    if has_apt:
+        places_html += f'<script type="application/json" id="apt-enc">{apartment_blob()}</script>'
+
+    remind_html = ""
+    for d_date, d_wd, d_theme, d_items in DAYS:
+        keys = [k for _, k in d_items]
+        if key in keys:
+            later = keys[keys.index(key) + 1:]
+            spots_after = [k for k in later if not k.startswith("remind:")]
+            rems = [k.split(":", 1)[1] for k in later if k.startswith("remind:")]
+            if rems and not spots_after:
+                remind_html = '<section class="card remindcard"><h2>🎫 今晚记得买明天的票</h2><ul>' + "".join(
+                    f'<li><a href="{r}.html">{render(REMINDERS[r])}</a></li>' for r in rems) + "</ul></section>"
+    alt_html = ""
+    if s.get("alt"):
+        alt_html = f'<section class="card alt"><h2>🔁 替代方案</h2>{ul(s["alt"])}</section>'
+
+    prev_html = next_html = ""
+    if idx > 0:
+        pk = order[idx - 1][3]
+        prev_html = f'<a class="pn" href="{pk}.html">← {plain(SPOTS[pk]["title"])}</a>'
+    if idx < len(order) - 1:
+        nk = order[idx + 1][3]
+        next_html = f'<a class="pn next" href="{nk}.html">{plain(SPOTS[nk]["title"])} →</a>'
+
+    body = head(plain(s["title"]) + " · 东京亲子行程", "../")
+    body += f"""<header class="top"><a href="../index.html#d{date.replace('/', '-')}" class="back">← 返回行程</a></header>
+<main class="wrap">
+<p class="when">{date}（{wd}）· {s['when'].split('）', 1)[-1] if '）' in s['when'] else s['when']}</p>
+<h1>{render(s['title'])}</h1>
+<p class="lead">{render(s['summary'])}</p>
+{places_html}
+<section class="card"><h2>🚇 换乘指引</h2>{ul(s['transit'])}</section>
+<section class="card"><h2>🚕 出租车上下车点</h2>{ul(s['taxi'])}</section>
+<section class="card"><h2>🕘 开放时间 / 休息日</h2><p class="check">{render(s['check'])}</p>{ul(s['open'])}</section>
+<section class="card"><h2>🎫 门票</h2><p>{badge}</p>{ul(tnotes)}</section>
+<section class="card"><h2>🔗 官网</h2><ul class="links">{links}</ul></section>
+{alt_html}
+{remind_html}
+<section class="card tips"><h2>💡 膝盖 / 痛风 / 亲子提示</h2>{ul(s['tips'])}</section>
+<nav class="prevnext">{prev_html}{next_html}</nav>
+</main>
+"""
+    body += foot("../")
+    return body
+
+
+def build_index(order):
+    out = head("东京亲子行程 2026/12/2–12/10", "")
+    out += render("""<header class="hero">
+<h1>东京亲子行程</h1>
+<p>2026 年 12 月 2 日 – 12 月 10 日 · 两大一小一老</p>
+<div class="facts">
+<div><b>去程</b>NH802 · 12/2 14:30 抵达[[narita]][[t1]] · 专车接机</div>
+<div><b>回程</b>NH801 · 12/10 约 18:20 从[[narita]][[t1]]起飞 · 专车送机</div>
+<div><b>公寓</b><a href="spots/hotel.html">森下站附近</a>（名称和地址在详情页，需密码）</div>
+</div>
+<p id="countdown" class="countdown"></p>
+<div id="install" class="install" hidden>
+<button id="installBtn" type="button" hidden>📲 安装到手机</button>
+<p id="iosHint" hidden>📲 安装：在 Safari 点底部「分享」按钮，再选「添加到主屏幕」。</p>
+</div>
+</header>
+<main class="wrap">
+""")
+    for date, wd, theme, items in DAYS:
+        did = "d" + date.replace("/", "-")
+        out += f'<section class="day" id="{did}" data-date="2026-{int(date.split("/")[0]):02d}-{int(date.split("/")[1]):02d}">'
+        out += f'<h2><span class="date">{date}</span><span class="wd">{wd}</span>{render(theme)}</h2><ol class="items">'
+        for t, key in items:
+            if key.startswith("remind:"):
+                target = key.split(":", 1)[1]
+                out += f'<li class="remind"><a href="spots/{target}.html"><span class="time">{t}</span><span class="name">{render(REMINDERS[target])}</span><span class="arrow">›</span></a></li>'
+                continue
+            s = SPOTS[key]
+            flag = ""
+            if s["check"].startswith("⚠️"):
+                flag = '<span class="warn">需确认</span>'
+            out += f'<li><a href="spots/{key}.html"><span class="time">{t}</span><span class="name">{render(s["title"])}{flag}</span><span class="arrow">›</span></a></li>'
+        out += "</ol></section>"
+    out += render("""
+<section class="card">
+<h2>🎫 门票</h2>
+<ul>
+<li>✅ <a href="spots/disney.html">[[disney]] 12/7 门票</a>（已购买）</li>
+<li>12/2 晚上：<a href="spots/skytree.html">[[skytree]][[tembo]]时段票</a></li>
+<li>12/3 晚上：<a href="spots/cruise.html">[[asakusa]] → [[odaiba]]船票</a></li>
+<li>12/7 晚上：<a href="spots/puroland.html">[[puroland]]门票</a>（营业日请提前确认）</li>
+</ul>
+<p>前一晚 21:00 前买好，买之前看清取消规定。</p>
+</section>
+<section class="card">
+<h2>⚠️ 出发前再确认</h2>
+<ul>
+<li><a href="spots/caretta.html">[[caretta]]今年办的是小型圣诞装饰（12/1–12/25）</a>，没有公布灯光秀；详情页有替代方案</li>
+<li>[[disney]] 12/7 的开园时间</li>
+<li>回程航班起飞时间（以机票为准）</li>
+</ul>
+</section>
+<section class="card">
+<h2>🩺 健康与体力</h2>
+<ul>
+<li><b>痛风：</b>每天喝约 2 升水；少喝啤酒和清酒；避开动物内脏、鮟鱇鱼肝、白子、海胆、鱼子、沙丁鱼、鱼干熬的高汤；吃拉面别喝汤。别嘌呤醇多带几天的量，出发前请医生开好发作时用的急救药。</li>
+<li><b>膝盖：</b>带上护膝和登山杖；车站多走电梯；走路超过 15 分钟就打车（GO / Uber 应用）；每天安排一次坐下休息。</li>
+<li><b>孩子：</b>日本铁路规定 6 岁但还没上小学的孩子可以免费乘车（每名成人可带 2 名）；巴士 6 岁以上买儿童票。</li>
+<li><b>天气：</b>12 月[[tokyo]]约 5–13°C，早晚冷，河边和海边风大。</li>
+<li><b>交通卡：</b>已有 ICOCA、Suica、PASMO 三张实体卡，大人每人一张，在东京的地铁、JR、巴士和便利店都通用，可以在任何车站售票机用现金充值。孩子还没上小学的话，坐电车免费，不需要卡。</li>
+</ul>
+</section>
+</main>
+""")
+    out += foot("")
+    return out
+
+
+def write_pwa(order):
+    import hashlib
+    import json
+    manifest = {
+        "name": "东京亲子行程 2026",
+        "short_name": "东京行程",
+        "description": "2026/12/2–12/10 东京亲子行程",
+        "lang": "zh-CN",
+        "start_url": "./index.html",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#f7f4ef",
+        "theme_color": "#c8102e",
+        "icons": [
+            {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }
+    with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    files = ["./", "index.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
+             "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
+    files += sorted({f"spots/{k}.html" for _, _, _, k in order})
+    h = hashlib.sha1()
+    for fn in files:
+        fp = os.path.join(ROOT, fn)
+        if os.path.isfile(fp):
+            with open(fp, "rb") as fh:
+                h.update(fh.read())
+    version = h.hexdigest()[:10]
+    sw = f"""// 自动生成：tools/build.py
+const CACHE = "tokyo-{version}";
+const FILES = {json.dumps(files, ensure_ascii=False)};
+self.addEventListener("install", (e) => {{
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+}});
+self.addEventListener("activate", (e) => {{
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+}});
+self.addEventListener("fetch", (e) => {{
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  // 先上网取最新；没信号时用缓存
+  e.respondWith(
+    fetch(req).then((res) => {{
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy));
+      return res;
+    }}).catch(() => caches.match(req, {{ ignoreSearch: true }}).then((r) => r || caches.match("index.html")))
+  );
+}});
+"""
+    with open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(sw)
+
+
+def main():
+    order = spot_order()
+    os.makedirs(os.path.join(ROOT, "spots"), exist_ok=True)
+    for i, (_, _, _, key) in enumerate(order):
+        with open(os.path.join(ROOT, "spots", f"{key}.html"), "w", encoding="utf-8") as f:
+            f.write(build_spot(key, i, order))
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_index(order))
+    write_pwa(order)
+    print(f"built index + {len(order)} spot pages")
+
+
+if __name__ == "__main__":
+    main()
