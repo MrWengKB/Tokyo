@@ -112,3 +112,17 @@ ruby.nm { white-space: nowrap; }
 .aptform input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .aptform button { font: inherit; font-weight: 600; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
 .apterr { color: var(--accent); margin: 4px 0 0; }
+/* 出发前清单 */
+.packlink { margin-top: 10px !important; }
+.packlink a { display: inline-block; background: #fff; color: var(--accent); text-decoration: none; font-weight: 700; border-radius: 999px; padding: 6px 16px; }
+.checklist { list-style: none; padding-left: 0 !important; }
+.checklist li { margin: 0; border-top: 1px solid var(--line); }
+.checklist li:first-child { border-top: 0; }
+.checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 2px; cursor: pointer; }
+.checklist input { width: 1.3em; height: 1.3em; margin-top: .3em; flex: none; accent-color: var(--accent); }
+.checklist li.done span { color: var(--muted); text-decoration: line-through; }
+.pack.must h2 { color: var(--accent); }
+.pack.should h2 { color: #b26a00; }
+.pack.nice h2 { color: #1f7a4d; }
+.pack.opt h2 { color: var(--muted); }
+.resetbtn { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 14px; cursor: pointer; }

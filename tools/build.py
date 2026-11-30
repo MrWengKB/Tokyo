@@ -797,6 +797,73 @@ PLACES = {
     ],
 }
 
+
+# 出发前行李清单：(层级, [(id, 文字), ...])
+PACKING = [
+    ("必须带", "must", [
+        ("passport", "护照 ×4（检查有效期）"),
+        ("flight", "机票 / 电子行程单（去程 NH802、回程 NH801）"),
+        ("car", "专车预订确认（Booking.com，去程 15:30 接机，回程 13:00 从公寓出发）"),
+        ("disney", "[[disney]] 12/7 门票（已绑定官方 App）"),
+        ("cash", "日元现金（分开放）"),
+        ("ocbcdebit", "OCBC debit card（已关联 Global Savings Account，日元余额已充值）"),
+        ("ocbc365", "OCBC 365 信用卡（后备）"),
+        ("iccards", "交通卡 ICOCA、Suica、PASMO ×3"),
+        ("phone", "手机和充电线"),
+        ("plug", "转换插头：日本是 A 型两扁脚插座，电压 100V（大部分手机充电器都支持 100–240V）"),
+        ("powerbank", "充电宝（只能随身带上飞机，每人最多 2 个）"),
+        ("data", "手机上网：开通漫游或买好 eSIM"),
+        ("meds", "药物（多带几天的量）"),
+        ("insurance", "旅游保险资料（保单号、紧急联络电话）"),
+        ("aptpw", "记住公寓密码（网站上查看名称和地址要用）"),
+    ]),
+    ("尽量带", "should", [
+        ("coat", "保暖衣物：厚外套、帽子、手套、围巾（12 月约 5–13°C，河边和海边风大）"),
+        ("kidwarm", "孩子的保暖衣物和一套备用衣服"),
+        ("shoes", "好走、防滑的鞋（[[meijijingu]]是碎石路）"),
+        ("knee", "护膝 ×2"),
+        ("stick", "登山杖或手杖（膝盖不好的家人）"),
+        ("bottle", "保温水壶（痛风患者要多喝水）"),
+        ("kairo", "暖暖包（日本便利店也买得到）"),
+        ("towel", "小毛巾或手帕（日本公厕常常没有擦手纸）"),
+        ("coinpurse", "零钱包（日本硬币多）"),
+    ]),
+    ("能带更好", "nice", [
+        ("camera", "黑卡 7、备用电池和充电器（电池随身带上飞机，接点要保护好）"),
+        ("bag", "折叠购物袋（日本商店的塑料袋要收费）"),
+        ("wipes", "湿纸巾、口罩"),
+        ("lipbalm", "润唇膏、护手霜（冬天干燥）"),
+        ("kidfun", "孩子在飞机上和排队时玩的小玩具或绘本"),
+        ("trash", "小垃圾袋（日本街上垃圾桶很少）"),
+    ]),
+    ("可选", "opt", [
+        ("umbrella", "折叠伞"),
+        ("powerbank2", "第二个充电宝（12/4 和 12/7 是长天）"),
+        ("slippers", "室内拖鞋（公寓可能已有）"),
+        ("laundry", "晾衣夹、洗衣袋"),
+        ("snack", "家乡零食（孩子饿时救急）"),
+    ]),
+]
+
+
+def build_packing():
+    out = head("出发前清单 · 东京亲子行程", "")
+    out += """<header class="top"><a href="index.html" class="back">← 返回行程</a></header>
+<main class="wrap">
+<h1>🧳 出发前清单</h1>
+<p class="lead">打勾的记录只保存在这部手机上，不会上传。<span id="packcount"></span></p>
+"""
+    for title, cls, items in PACKING:
+        out += f'<section class="card pack {cls}"><h2>{title}</h2><ul class="checklist">'
+        for iid, text in items:
+            out += f'<li><label><input type="checkbox" data-id="{iid}"><span>{render(text)}</span></label></li>'
+        out += "</ul></section>"
+    out += """<p><button type="button" id="packreset" class="resetbtn">清除所有勾选</button></p>
+</main>
+"""
+    out += foot("")
+    return out
+
 # 前一晚买票提醒：key -> 提醒文字
 REMINDERS = {
     "skytree": "🎫 买明天的票：[[skytree]][[tembo]] 16:00 左右的时段票（官网）。不买也行，当天 4 楼有当日票。",
@@ -968,6 +1035,7 @@ def build_index(order):
 <div><b>公寓</b><a href="spots/hotel.html">森下站附近</a>（名称和地址在详情页，需密码）</div>
 </div>
 <p id="countdown" class="countdown"></p>
+<p class="packlink"><a href="packing.html">🧳 出发前清单</a></p>
 <div id="install" class="install" hidden>
 <button id="installBtn" type="button" hidden>📲 安装到手机</button>
 <p id="iosHint" hidden>📲 安装：在 Safari 点底部「分享」按钮，再选「添加到主屏幕」。</p>
@@ -1012,7 +1080,7 @@ def build_index(order):
 <section class="card">
 <h2>🩺 健康与体力</h2>
 <ul>
-<li><b>痛风：</b>每天喝约 2 升水；少喝啤酒和清酒；避开动物内脏、鮟鱇鱼肝、白子、海胆、鱼子、沙丁鱼、鱼干熬的高汤；吃拉面别喝汤。别嘌呤醇多带几天的量，出发前请医生开好发作时用的急救药。</li>
+<li><b>痛风：</b>每天喝约 2 升水；少喝啤酒和清酒；避开动物内脏、鮟鱇鱼肝、白子、海胆、鱼子、沙丁鱼、鱼干熬的高汤；吃拉面别喝汤。药物多带几天的量。</li>
 <li><b>膝盖：</b>带上护膝和登山杖；车站多走电梯；走路超过 15 分钟就打车（GO / Uber 应用）；每天安排一次坐下休息。</li>
 <li><b>孩子：</b>日本铁路规定 6 岁但还没上小学的孩子可以免费乘车（每名成人可带 2 名）；巴士 6 岁以上买儿童票。</li>
 <li><b>天气：</b>12 月[[tokyo]]约 5–13°C，早晚冷，河边和海边风大。</li>
@@ -1046,7 +1114,7 @@ def write_pwa(order):
     }
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-    files = ["./", "index.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
+    files = ["./", "index.html", "packing.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
              "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
     files += sorted({f"spots/{k}.html" for _, _, _, k in order})
     h = hashlib.sha1()
@@ -1093,6 +1161,8 @@ def main():
             f.write(build_spot(key, i, order))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index(order))
+    with open(os.path.join(ROOT, "packing.html"), "w", encoding="utf-8") as f:
+        f.write(build_packing())
     write_pwa(order)
     print(f"built index + {len(order)} spot pages")
 

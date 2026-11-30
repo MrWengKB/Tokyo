@@ -155,3 +155,36 @@
   try { saved = localStorage.getItem("aptpw"); } catch (e) {}
   if (saved) decrypt(saved).then(show, function () { try { localStorage.removeItem("aptpw"); } catch (e) {} });
 })();
+
+// 出发前清单：勾选只存在本机
+(function () {
+  var boxes = document.querySelectorAll(".checklist input[type=checkbox]");
+  if (!boxes.length) return;
+  var KEY = "packing";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+  var counter = document.getElementById("packcount");
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function count() {
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done++; });
+    if (counter) counter.textContent = "已备好 " + done + " / " + boxes.length + " 项。";
+  }
+  boxes.forEach(function (b) {
+    var id = b.getAttribute("data-id");
+    b.checked = !!state[id];
+    b.closest("li").classList.toggle("done", b.checked);
+    b.addEventListener("change", function () {
+      if (b.checked) state[id] = 1; else delete state[id];
+      b.closest("li").classList.toggle("done", b.checked);
+      save(); count();
+    });
+  });
+  count();
+  var reset = document.getElementById("packreset");
+  if (reset) reset.addEventListener("click", function () {
+    state = {}; save();
+    boxes.forEach(function (b) { b.checked = false; b.closest("li").classList.remove("done"); });
+    count();
+  });
+})();
