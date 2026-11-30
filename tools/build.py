@@ -815,6 +815,7 @@ def head(title, prefix):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>{html.escape(title)}</title>
 <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{prefix}manifest.webmanifest">
