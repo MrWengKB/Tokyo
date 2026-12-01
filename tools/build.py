@@ -984,6 +984,18 @@ NEARBY = [
     ("投币洗衣", "Coin Laundry Pierrot 森下", None, None, 406, "24 小时", "可用信用卡，有中英文菜单。", "コインランドリー ピエロ 江東区森下3-11-12"),
 ]
 
+# 有非红肉及海鲜选择的店（只列有资料的）：zh 名 -> 说明
+NONRED = {
+    "すき家（牛肉饭）": "鸡肉碎盖饭（とりそぼろ丼）、金枪鱼盖饭（まぐろたたき丼）、早餐烤鲑鱼",
+    "松屋（牛肉饭・定食）": "早餐烤鲑鱼；鸡肉为期间限定（「鶏」字菜式）",
+    "Renge 食堂 Toshu（中华定食）": "鸡肉、虾等中华定食",
+    "大众鱼酒场 涩田（海鲜居酒屋，原 Kaito Seafood Bar）": "烤鱼、海鲜盖饭、炸物",
+    "寿司 Bar 小路小路": "寿司",
+    "三代目 Maruten 森下店": "海鲜",
+    "Robou（天妇罗・生鱼片）": "天妇罗、生鱼片",
+    "麺打処いいじま（荞麦面）": "荞麦面、天妇罗",
+}
+
 NEARBY_LL = {"大衆魚酒場 渋田 江東区森下2-17-7": [35.6878837, 139.798953], "らーめん漢 江東区森下2-2-5": [35.6872647, 139.7984919], "セブンイレブン 江東区森下1-10-6": [35.687816999999995, 139.79689109999998], "ローソン 江東区森下1-16-10": [35.6881511, 139.7972658], "ファミリーマート 江東区森下2-17-6": [35.687910800000004, 139.7986856], "ローソン スリーエフ 江東区森下2-23-2": [35.6887754, 139.7983679], "セブンイレブン 江東区森下2-2-2": [35.6868519, 139.79849339999998], "まいばすけっと 森下駅南店": [35.6859914, 139.7982537], "オリンピック 森下店 江東区新大橋1-3-11": [35.6874588, 139.79384729999998], "まいばすけっと 森下万年橋通り店": [35.6857536, 139.7942496], "くすりの福太郎 森下駅前店": [35.6877116, 139.7980738], "すき家 江東区森下2-18-8": [35.68821, 139.7986626], "松屋 森下店 江東区森下2-17-1": [35.68762, 139.798521], "れんげ食堂Toshu 森下店": [35.685556, 139.798689], "Kogane Seimenjo 江東区新大橋3-3-5": [35.6876783, 139.7964269], "興隆菜館 江東区常盤2-12-11": [35.6852156, 139.7983236], "桃華 江東区森下2-17-3": [35.6877936, 139.7984428], "楽楽 江東区森下3-13-2": [35.685513, 139.802653], "Ramen Yoshidaya 江東区常盤2-10-6": [35.6856821, 139.7982874], "居酒屋 ろぼう 江東区新大橋3-9-7": [35.6881103, 139.7955678], "三代目まる天 森下店": [35.6898626, 139.79787], "Kaito Seafood Bar 江東区森下2-17-7": [35.6878837, 139.798953], "杉 江東区森下1-5-7": [35.6867891, 139.7982047], "すしBar 小路小路 江東区森下1-15-1": [35.688496, 139.797426], "三国屋 江東区新大橋2-16-5": [35.689651, 139.794392], "麺打処いいじま 江東区森下3-6-11": [35.687775699999996, 139.8020082], "洋食屋 もりもり 江東区森下1-5-8": [35.686782199999996, 139.7982111], "定食カフェ ラハン 江東区森下2-4-5": [35.6865484, 139.7989378], "モンブラン 森下店": [35.6881975, 139.7990958], "Aoneco 江東区森下1-10-7": [35.687852299999996, 139.79711179999998], "Bistro Chipie 江東区森下1-5-8": [35.6867302, 139.79820469999999], "piquant gonno bakery market 江東区森下1-11-7": [35.6875096, 139.7973388], "Chigaya Bakery 江東区森下3-5-11": [35.6876619, 139.8004159], "Boulangerie MAISON NOBU 江東区森下3-14-1": [35.6857153, 139.80275269999998], "アスランドリー 森下店": [35.6897896, 139.7979341], "LiLLi Wash 江東区菊川1-2-7": [35.6901237, 139.8005197], "コインランドリー ピエロ 江東区森下3-11-12": [35.6856776, 139.8018983]}
 
 
@@ -1006,12 +1018,13 @@ def build_nearby():
     out += render("""<header class="top"><a href="../index.html#d12-2" class="back">← 返回行程</a></header>
 <main class="wrap">
 <h1>🏪 公寓附近的店</h1>
-<p class="lead">以「@SUKIYA@」为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从すき家算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。</p>
+<p class="lead">以「@SUKIYA@」为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从すき家算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。标 🐟 的店有非红肉（鸡肉）及海鲜选择（只标有资料可查的店）。</p>
 <section class="card"><h2>一览</h2><div class="tablewrap"><table class="near"><thead><tr><th>名称</th><th>类型</th><th>距离</th><th>营业时间</th></tr></thead><tbody>
 """)
     out = out.replace("@SUKIYA@", name_html("すき家 森下店", "すき家 森下店", "すきや もりしたてん"))
     for i, (cat, zh, ja, kana, dist, hours, note, q) in enumerate(NEARBY):
-        out += f'<tr><td><a href="#n{i}">{name_html(zh, ja, kana)}</a></td><td>{cat}</td><td>{dist} 米</td><td>{html.escape(hours)}</td></tr>'
+        mark = ' <span class="nr" title="有非红肉及海鲜选择">🐟</span>' if zh in NONRED else ''
+        out += f'<tr><td><a href="#n{i}">{name_html(zh, ja, kana)}</a>{mark}</td><td>{cat}</td><td>{dist} 米</td><td>{html.escape(hours)}</td></tr>'
     out += "</tbody></table></div></section>"
     cur = None
     for i, (cat, zh, ja, kana, dist, hours, note, q) in enumerate(NEARBY):
@@ -1024,7 +1037,7 @@ def build_nearby():
         lat, lng = NEARBY_LL[q]
         ll = f"{lat:.6f},{lng:.6f}"
         out += f"""<div class="place" id="n{i}"><h3>{name_html(zh, ja, kana)}</h3>
-<p>距离约 {dist} 米 · {html.escape(hours)}{('<br>' + render(note)) if note else ''}</p>
+<p>距离约 {dist} 米 · {html.escape(hours)}{('<br>🐟 <b>有非红肉及海鲜选择</b>：' + html.escape(NONRED[zh])) if zh in NONRED else ''}{('<br>' + render(note)) if note else ''}</p>
 <div class="map"><iframe src="https://maps.google.com/maps?q={ll}&hl=zh-CN&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(zh)}"></iframe></div>
 <p class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query={qq}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={qq}&travelmode=walking" target="_blank" rel="noopener">步行导航</a></p></div>"""
     out += "</section>"
