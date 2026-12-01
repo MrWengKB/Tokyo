@@ -1,5 +1,5 @@
 // 自动生成：tools/build.py
-const CACHE = "tokyo-e75143d5ba";
+const CACHE = "tokyo-ba8ca8e5b9";
 const FILES = ["./", "index.html", "packing.html", "spots/nearby.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest", "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "spots/ameyoko.html", "spots/arrival.html", "spots/asakusa.html", "spots/caretta.html", "spots/cruise.html", "spots/departure.html", "spots/disney.html", "spots/eastgarden.html", "spots/ginza.html", "spots/harajuku.html", "spots/hotel.html", "spots/kahaku.html", "spots/kiyosumi.html", "spots/meijijingu.html", "spots/nihonbashi.html", "spots/odaiba.html", "spots/puroland.html", "spots/roppongi.html", "spots/shinjuku.html", "spots/skytree.html", "spots/tokyostation.html", "spots/uenozoo.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
