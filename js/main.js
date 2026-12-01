@@ -127,6 +127,7 @@
         '<dt>服务</dt><dd>' + esc(info.title) + '</dd>' +
         '<dt>预订编号</dt><dd>' + esc(info.booking) + ' <button class="copy" type="button" data-copy="' + esc(info.booking) + '">复制</button></dd>' +
         '<dt>司机</dt><dd>' + esc(info.driver) + '</dd>' +
+        (info.tel ? '<dt>电话</dt><dd><a href="tel:' + esc(info.tel) + '">' + esc(info.phone) + '</a> <button class="copy" type="button" data-copy="' + esc(info.tel) + '">复制</button></dd>' : '') +
         '<dt>车牌</dt><dd>' + esc(info.plate) + '</dd>' +
         '<dt>车辆</dt><dd>' + esc(info.vehicle) + '</dd></dl>' +
         (info.photo ? '<img class="photo" src="' + info.photo + '" alt="专车照片">' : '') +
