@@ -935,6 +935,13 @@ GA = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>"""
 
 
+def asset_ver(rel):
+    """静态文件版本号（内容哈希），避免手机用旧缓存。"""
+    import hashlib
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
 def head(title, prefix):
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -951,7 +958,7 @@ def head(title, prefix):
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="东京行程">
 <script>try{{var f=localStorage.getItem("fs");if(f)document.documentElement.style.fontSize=f+"px";}}catch(e){{}}</script>
-<link rel="stylesheet" href="{prefix}style.css">
+<link rel="stylesheet" href="{prefix}style.css?v={asset_ver('style.css')}">
 {GA}
 </head>
 <body>
@@ -961,7 +968,7 @@ def head(title, prefix):
 def foot(prefix):
     return f"""<div class="fontctl" role="group" aria-label="字体大小"><button type="button" data-fs="-1" aria-label="字体变小">A−</button><button type="button" data-fs="1" aria-label="字体变大">A+</button></div>
 <footer class="foot">2026 东京亲子行程 · 开放时间和票价以各官网为准</footer>
-<script src="{prefix}js/main.js" data-root="{prefix}"></script>
+<script src="{prefix}js/main.js?v={asset_ver('js/main.js')}" data-root="{prefix}"></script>
 </body>
 </html>
 """
