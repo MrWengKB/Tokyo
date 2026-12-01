@@ -211,7 +211,7 @@ KANJI_RUN = re.compile(r"[々一-鿿豈-﫿]+")
 
 # 单字读音（含连浊、促音等变体）。逐字注音时用回溯法对齐整串读音。
 KANJI_READ = {
-    "一": "いち", "丁": "ちょう", "三": "みつ さん", "上": "うえ あげ", "下": "した", "不": "ふ", "世": "せ",
+    "一": "いち", "丁": "ちょう", "三": "みつ さん み", "上": "うえ あげ", "下": "した", "不": "ふ", "世": "せ",
     "両": "りょう", "中": "ちゅう なか", "丸": "まる", "乃": "の", "乗": "じょう の", "二": "に", "交": "こう",
     "京": "きょう けい", "亭": "てい", "人": "にん", "代": "よ たい だい", "仲": "なか", "伊": "い", "像": "ぞう",
     "光": "こう", "八": "や はっ はち", "公": "こう", "六": "ろっ ろく", "内": "うち", "出": "で", "利": "り",
@@ -238,7 +238,7 @@ KANJI_READ = {
     "見": "み", "観": "かん", "調": "ちょう", "護": "ご", "谷": "や", "貨": "か", "資": "し", "賜": "し",
     "越": "こし", "路": "じ ろ", "車": "しゃ", "辺": "べ", "通": "どお とお", "道": "どう", "都": "と",
     "重": "え", "野": "の", "銀": "ぎん", "門": "もん", "隅": "すみ", "雷": "かみなり", "館": "かん", "駅": "えき",
-    "駐": "ちゅう", "高": "たか", "北": "きた", "族": "ぞく", "馬": "ばく ば", "喰": "ろ くろ", "妻": "づま", "吾": "あ", "1": "いち",
+    "駐": "ちゅう", "高": "たか", "北": "きた", "麺": "めん", "打": "うち", "処": "どころ", "福": "ふく", "太": "た", "郎": "ろう", "家": "や", "松": "まつ", "食": "しょく", "杉": "すぎ", "族": "ぞく", "馬": "ばく ば", "喰": "ろ くろ", "妻": "づま", "吾": "あ", "1": "いち",
 }
 KANJI_READ = {k: v.split() for k, v in KANJI_READ.items()}
 # 拆不开的熟字训：整组注音
@@ -393,7 +393,7 @@ SPOTS = {
         "check": "—",
         "ticket": (False, ["无需购票。"]),
         "links": [],
-        "tips": ["附近有便利店、超市，可以多买瓶装水和清淡食物备用。"],
+        "tips": ["附近有便利店、超市，可以多买瓶装水和清淡食物备用。", '附近的店一览：<a href="nearby.html">🏪 公寓附近的便利店、超市、餐厅</a>'],
     },
     "kiyosumi": {
         "title": "散步到[[kiyosumi]]：[[kiyosumigarden]]、[[fukagawaedo]]、Blue Bottle Coffee",
@@ -752,7 +752,7 @@ SPOTS = {
 }
 
 DAYS = [
-    ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("17:00", "hotel"), ("21:00", "remind:skytree")]),
+    ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("17:00", "hotel"), ("", "link:nearby:🏪 公寓附近的便利店、超市、餐厅"), ("21:00", "remind:skytree")]),
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree"), ("21:00", "remind:cruise")]),
     ("12/4", "周五", "[[asakusa]] · 游船 · [[odaiba]] · [[shiodome]]圣诞装饰", [("09:00", "asakusa"), ("13:00", "cruise"), ("14:00", "odaiba"), ("17:00", "caretta")]),
     ("12/5", "周六", "[[uenozoo]] · [[kahaku]] · [[ameyoko]]", [("09:30", "uenozoo"), ("13:30", "kahaku"), ("15:45", "ameyoko")]),
@@ -941,6 +941,95 @@ def build_packing():
     out += foot("")
     return out
 
+
+# 公寓附近（以森下站为中心约 500 米内）的店。资料整理自 Google 地图，营业时间以店家为准。
+# (类别, 中文说明名, 日文名或None, 读音或None, 距离米, 营业时间, 备注, 地图搜索词)
+NEARBY = [
+    ("便利店", "7-Eleven", "セブン-イレブン", None, 20, "24 小时", "离车站最近。", "セブンイレブン 江東区森下1-10-6"),
+    ("便利店", "Lawson", "ローソン", None, 30, "24 小时", "有 ATM。", "ローソン 江東区森下1-16-10"),
+    ("便利店", "FamilyMart", "ファミリーマート", None, 150, "24 小时", "", "ファミリーマート 江東区森下2-17-6"),
+    ("便利店", "Lawson・Three-F", "ローソン・スリーエフ", None, 150, "24 小时", "有 ATM。", "ローソン スリーエフ 江東区森下2-23-2"),
+    ("便利店", "7-Eleven（森下站南）", "セブン-イレブン", None, 190, "24 小时", "", "セブンイレブン 江東区森下2-2-2"),
+    ("超市", "My Basket", "まいばすけっと", None, 250, "7:00–24:00", "小型超市，买水、水果、熟食很方便。", "まいばすけっと 江東区常盤2-9-6"),
+    ("超市", "Olympic 森下店", "オリンピック 森下店", "オリンピック もりしたてん", 290, "10:00–21:45", "较大的超市兼生活用品。", "オリンピック 森下店 江東区新大橋1-3-11"),
+    ("超市", "My Basket（万年桥通）", "まいばすけっと", None, 350, "8:00–23:00", "", "まいばすけっと 江東区常盤1-6-4"),
+    ("药妆店", "Kusuri no Fukutaro", "くすりの福太郎 森下駅前店", "くすりのふくたろう もりしたえきまえてん", 100, "10:00–22:30", "药品、日用品、零食。", "くすりの福太郎 森下駅前店"),
+    ("快餐・定食", "すき家（牛肉饭）", "すき家", "すきや", 150, "4:00–次日 3:00", "平板点餐，有中文和英文。", "すき家 江東区森下2-18-8"),
+    ("快餐・定食", "松屋（牛肉饭・定食）", "松屋", "まつや", 145, "24 小时", "早餐、晚餐都方便。", "松屋 森下店 江東区森下2-17-1"),
+    ("快餐・定食", "Renge 食堂 Toshu（中华定食）", "れんげ食堂Toshu", "れんげしょくどうToshu", 280, "10:30–23:00（周末到 22:30）", "平板点餐，有图片；便宜、上菜快。", "れんげ食堂Toshu 森下店"),
+    ("快餐・定食", "Kogane Seimenjo（面店）", None, None, 60, "11:00–22:00", "", "Kogane Seimenjo 江東区新大橋3-3-5"),
+    ("中华料理", "Koryu", None, None, 320, "11:00–14:30、17:00–23:30（周一休）", "店员会说中文。", "Koryu Restaurant 江東区常盤2-12-11"),
+    ("中华料理", "Touka", None, None, 140, "11:30–13:30、18:00–20:30（周六、周日休）", "小型家庭式中华料理。", "江東区森下2-17-3 中華"),
+    ("拉面", "Ramen Yoshidaya", None, None, 280, "24 小时", "痛风：别喝汤。", "Ramen Yoshidaya 江東区常盤2-10-6"),
+    ("和食・居酒屋", "Robou", None, None, 130, "11:30–13:00、17:30–23:00（周二休；周末只有晚上）", "天妇罗、生鱼片、和牛；座位约 10 个。", "Robou 江東区新大橋3-9-7"),
+    ("和食・居酒屋", "Sandaime Maruten 森下店", None, None, 210, "17:00–23:00（周三休）", "海鲜和东北地方日本酒；晚上较热门，可先打电话订位。", "三代目まる天 森下店"),
+    ("和食・居酒屋", "Kaito Seafood Bar", None, None, 180, "16:00–次日 2:00", "海鲜居酒屋；每人可能收小菜费。", "Kaito Seafood Bar 江東区森下2-17-7"),
+    ("和食・居酒屋", "杉", "杉", "すぎ", 150, "17:00–21:00（周日休）", "老夫妇经营的小居酒屋。", "杉 江東区森下1-5-7"),
+    ("和食・居酒屋", "Sushi Bar Koji Koji", None, None, 60, "18:00–22:00（周三休；周日另有午餐）", "价位较高的寿司店。", "Sushi Bar Koji Koji 江東区森下1-15-1"),
+    ("和食・居酒屋", "三国屋", "三国屋", "みくにや", 300, "11:30–14:00、17:00–22:00（周日休）", "", "三国屋 江東区新大橋2-16-5"),
+    ("和食・居酒屋", "麺打処いいじま（荞麦面）", "麺打処いいじま", "めんうちどころいいじま", 450, "17:30–22:00（周一、周日休）", "", "麺打処いいじま 江東区森下3-6-11"),
+    ("和食・居酒屋", "Morimori", None, None, 170, "11:00–15:00、17:00–22:00（周一休）", "", "Morimori 江東区森下1-5-8"),
+    ("和食・居酒屋", "Rahan", None, None, 240, "12:00–15:00、18:00–22:00（周四休）", "", "Rahan 江東区森下2-4-5"),
+    ("和食・居酒屋", "Mont Blanc 森下", None, None, 190, "11:00–14:30、17:00–21:00（周一、周二、周日休）", "", "Mont Blanc 江東区森下2-19-9"),
+    ("西餐", "Aoneco（意大利菜）", None, None, 20, "17:00–23:30", "", "Aoneco 江東区森下1-10-7"),
+    ("西餐", "Bistro Chipie（法国菜）", None, None, 180, "17:00–23:00（周一休）", "", "Bistro Chipie 江東区森下1-5-8"),
+    ("西餐", "Farm to Me Restaurant", None, None, 430, "11:00–16:00、18:00–22:00（周二、周三休）", "", "Farm to Me 江東区常盤1-4-4"),
+    ("面包・咖啡", "piquant（gonno bakery market）", None, None, 60, "8:00–16:00（周四休）", "早餐买面包很方便。", "piquant gonno bakery market 江東区森下1-11-7"),
+    ("面包・咖啡", "Chigaya Bakery", None, None, 310, "10:00–18:00", "", "Chigaya Bakery 江東区森下3-5-11"),
+    ("面包・咖啡", "iki Roastery & Eatery", None, None, 480, "8:00–17:00（周三休）", "咖啡和早午餐。", "iki Roastery & Eatery 江東区常盤1-4-7"),
+    ("投币洗衣", "Aslaundry 森下店", "アスランドリー 森下店", "アスランドリー もりしたてん", 210, "24 小时", "可洗烘一体，约 50 分钟 1,000 日元。", "アスランドリー 森下店"),
+    ("投币洗衣", "LiLLi Wash", None, None, 330, "24 小时", "", "LiLLi Wash 江東区菊川1-2-7"),
+]
+
+
+def name_html(zh, ja, kana):
+    if not ja or ja == zh:
+        if ja and kana and KANJI_RUN.search(ja):
+            segs = mono_segments(ja, kana)
+            return ruby_html(segs) if segs else ja
+        return html.escape(zh)
+    if kana and KANJI_RUN.search(ja):
+        segs = mono_segments(ja, kana)
+        jp = ruby_html(segs) if segs else f"{ja}・{kana}"
+    else:
+        jp = ja
+    return f'<span class="zh">{html.escape(zh)}</span><span class="jp">（{jp}）</span>'
+
+
+def build_nearby():
+    out = head("公寓附近的店 · 东京亲子行程", "../")
+    out += render("""<header class="top"><a href="../index.html#d12-2" class="back">← 返回行程</a></header>
+<main class="wrap">
+<h1>🏪 公寓附近的店</h1>
+<p class="lead">以[[morishita]]为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从车站算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。</p>
+<section class="card"><h2>一览</h2><div class="tablewrap"><table class="near"><thead><tr><th>名称</th><th>类型</th><th>距离</th><th>营业时间</th></tr></thead><tbody>
+""")
+    for i, (cat, zh, ja, kana, dist, hours, note, q) in enumerate(NEARBY):
+        out += f'<tr><td><a href="#n{i}">{name_html(zh, ja, kana)}</a></td><td>{cat}</td><td>{dist} 米</td><td>{html.escape(hours)}</td></tr>'
+    out += "</tbody></table></div></section>"
+    cur = None
+    for i, (cat, zh, ja, kana, dist, hours, note, q) in enumerate(NEARBY):
+        if cat != cur:
+            if cur is not None:
+                out += "</section>"
+            out += f'<section class="card"><h2>{cat}</h2>'
+            cur = cat
+        qq = quote(q)
+        out += f"""<div class="place" id="n{i}"><h3>{name_html(zh, ja, kana)}</h3>
+<p>距离约 {dist} 米 · {html.escape(hours)}{('<br>' + render(note)) if note else ''}</p>
+<div class="map"><iframe src="https://maps.google.com/maps?q={qq}&hl=zh-CN&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(zh)}"></iframe></div>
+<p class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query={qq}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={qq}&travelmode=walking" target="_blank" rel="noopener">步行导航</a></p></div>"""
+    out += "</section>"
+    out += render("""<section class="card tips"><h2>💡 提示</h2><ul>
+<li>痛风：居酒屋、寿司、海鲜店多生鱼片、海胆、鱼子，少点这些；拉面别喝汤。牛肉饭、定食、中华料理比较容易选。</li>
+<li>很多小店周一或周日休息，出门前在 Google 地图上再确认。</li>
+<li>便利店和超市的熟食、饭团、水果，适合当早餐或宵夜。</li>
+</ul></section>
+</main>
+""")
+    out += foot("../")
+    return out
+
 # 前一晚买票提醒：key -> 提醒文字
 REMINDERS = {
     "skytree": "🎫 买明天的票：[[skytree]][[tembo]] 16:00 左右的时段票（官网）。不买也行，当天 4 楼有当日票。",
@@ -997,7 +1086,7 @@ def spot_order():
     order = []
     for date, wd, theme, items in DAYS:
         for t, key in items:
-            if key.startswith(("remind:", "note:")):
+            if key.startswith(("remind:", "note:", "link:")):
                 continue
             order.append((date, wd, t, key))
     return order
@@ -1085,7 +1174,7 @@ def build_spot(key, idx, order):
         keys = [k for _, k in d_items]
         if key in keys:
             later = keys[keys.index(key) + 1:]
-            spots_after = [k for k in later if not k.startswith(("remind:", "note:"))]
+            spots_after = [k for k in later if not k.startswith(("remind:", "note:", "link:"))]
             rems = [k.split(":", 1)[1] for k in later if k.startswith("remind:")]
             if rems and not spots_after:
                 remind_html = '<section class="card remindcard"><h2>🎫 今晚提醒</h2><ul>' + "".join(
@@ -1150,6 +1239,10 @@ def build_index(order):
         out += f'<section class="day" id="{did}" data-date="2026-{int(date.split("/")[0]):02d}-{int(date.split("/")[1]):02d}">'
         out += f'<h2><span class="date">{date}</span><span class="wd">{wd}</span>{render(theme)}</h2><ol class="items">'
         for t, key in items:
+            if key.startswith("link:"):
+                _, page, label = key.split(":", 2)
+                out += f'<li class="linkrow"><a href="spots/{page}.html"><span class="time">{t}</span><span class="name">{render(label)}</span><span class="arrow">›</span></a></li>'
+                continue
             if key.startswith("note:"):
                 out += f'<li class="note"><div><span class="time">{t}</span><span class="name">{render(key[5:])}</span><span class="arrow" aria-hidden="true"></span></div></li>'
                 continue
@@ -1219,7 +1312,7 @@ def write_pwa(order):
     }
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-    files = ["./", "index.html", "packing.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
+    files = ["./", "index.html", "packing.html", "spots/nearby.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
              "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
     files += sorted({f"spots/{k}.html" for _, _, _, k in order})
     h = hashlib.sha1()
@@ -1268,6 +1361,8 @@ def main():
         f.write(build_index(order))
     with open(os.path.join(ROOT, "packing.html"), "w", encoding="utf-8") as f:
         f.write(build_packing())
+    with open(os.path.join(ROOT, "spots", "nearby.html"), "w", encoding="utf-8") as f:
+        f.write(build_nearby())
     write_pwa(order)
     print(f"built index + {len(order)} spot pages")
 

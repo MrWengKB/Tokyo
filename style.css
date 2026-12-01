@@ -136,3 +136,10 @@ h1 { line-height: 1.6; }
 .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; border-radius: 8px; padding: 0 8px; text-decoration: none; }
 .steps { margin: 0; padding-left: 1.4em; }
 .steps li { margin: 6px 0; }
+/* 附近的店 */
+.tablewrap { overflow-x: auto; }
+table.near { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.near th, table.near td { border-bottom: 1px solid var(--line); padding: 6px 6px; text-align: left; vertical-align: top; }
+table.near th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+table.near td:nth-child(3) { white-space: nowrap; }
+.items li.linkrow a { background: #f2f6fb; }
