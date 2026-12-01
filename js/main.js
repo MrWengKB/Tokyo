@@ -5,17 +5,32 @@
     return s; // YYYY-MM-DD
   }
 
+  function tokyoNow() {
+    // "YYYY-MM-DD HH:MM"（东京时间）
+    return new Date().toLocaleString("sv-SE", { timeZone: "Asia/Tokyo", hour12: false }).slice(0, 16);
+  }
+
   var today = tokyoToday();
   var days = document.querySelectorAll(".day[data-date]");
-  days.forEach(function (d) {
-    var date = d.getAttribute("data-date");
-    if (date === today) {
-      d.classList.add("today");
-      if (!location.hash) d.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (date < today && today <= "2026-12-10") {
-      d.classList.add("past");
-    }
-  });
+  var scrolled = false;
+  // 东京时间每天 23:59 起，当天（及更早）的卡片从主页隐藏；详情页不受影响
+  function refreshDays() {
+    var now = tokyoNow();
+    today = now.slice(0, 10);
+    days.forEach(function (d) {
+      var date = d.getAttribute("data-date");
+      var over = date < today || (date === today && now.slice(11) >= "23:59");
+      d.hidden = over;
+      d.classList.toggle("today", date === today && !over);
+      if (date === today && !over && !scrolled && !location.hash) {
+        scrolled = true;
+        d.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+  refreshDays();
+  setInterval(refreshDays, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshDays(); });
 
   var cd = document.getElementById("countdown");
   if (cd) {
