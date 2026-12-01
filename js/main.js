@@ -90,16 +90,18 @@
   });
 })();
 
-// 公寓资料：输入密码后在本机解密（PBKDF2 + AES-GCM），可记住在这部手机
+// 加密资料（公寓、专车）：输入密码后在本机解密（PBKDF2 + AES-GCM），可记住在这部手机
 (function () {
-  var encEl = document.getElementById("apt-enc");
-  var boxes = document.querySelectorAll(".aptbox");
-  if (!encEl || !boxes.length || !window.crypto || !crypto.subtle) return;
-  var enc = JSON.parse(encEl.textContent);
+  var blobs = {};
+  document.querySelectorAll("script.enc[data-name]").forEach(function (el) {
+    blobs[el.getAttribute("data-name")] = JSON.parse(el.textContent);
+  });
+  var boxes = document.querySelectorAll(".lockbox[data-name]");
+  if (!boxes.length || !window.crypto || !crypto.subtle) return;
   function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
-  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
 
-  function decrypt(pw) {
+  function decrypt(enc, pw) {
     return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"])
       .then(function (base) {
         return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(enc.salt), iterations: enc.iter, hash: "SHA-256" },
@@ -109,24 +111,40 @@
       .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
   }
 
-  function show(info) {
-    var q = encodeURIComponent(info.map);
-    var full = info.address + " " + info.name;
-    boxes.forEach(function (box) {
-      box.innerHTML =
-        '<p><b>' + esc(info.name) + '</b></p>' +
-        '<p class="addr">日文地址：' + esc(full) + ' <button class="copy" type="button">复制</button></p>' +
+  var render = {
+    apt: function (info) {
+      var q = encodeURIComponent(info.map);
+      var full = info.address + " " + info.name;
+      return '<p><b>' + esc(info.name) + '</b></p>' +
+        '<p class="addr">日文地址：' + esc(full) + ' <button class="copy" type="button" data-copy="' + esc(full) + '">复制</button></p>' +
         '<div class="map"><iframe src="https://maps.google.com/maps?q=' + q + '&hl=zh-CN&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：公寓"></iframe></div>' +
         '<p class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">在 Google 地图打开</a> · ' +
         '<a href="https://www.google.com/maps/dir/?api=1&destination=' + q + '&travelmode=transit" target="_blank" rel="noopener">导航到这里</a> · ' +
-        '<a href="#" class="aptlock">锁上</a></p>';
-      var btn = box.querySelector(".copy");
+        '<a href="#" class="relock">锁上</a></p>';
+    },
+    car: function (info) {
+      return '<dl class="cardl">' +
+        '<dt>服务</dt><dd>' + esc(info.title) + '</dd>' +
+        '<dt>预订编号</dt><dd>' + esc(info.booking) + ' <button class="copy" type="button" data-copy="' + esc(info.booking) + '">复制</button></dd>' +
+        '<dt>司机</dt><dd>' + esc(info.driver) + '</dd>' +
+        '<dt>车牌</dt><dd>' + esc(info.plate) + '</dd>' +
+        '<dt>车辆</dt><dd>' + esc(info.vehicle) + '</dd></dl>' +
+        (info.photo ? '<img class="photo" src="' + info.photo + '" alt="专车照片">' : '') +
+        '<p class="maplinks"><a href="#" class="relock">锁上</a></p>';
+    }
+  };
+
+  function wire(box) {
+    box.querySelectorAll(".copy[data-copy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(full).then(function () {
+        var t = btn.getAttribute("data-copy");
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () {
           btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制"; }, 1500);
         }, function () {});
       });
-      box.querySelector(".aptlock").addEventListener("click", function (e) {
+    });
+    box.querySelectorAll(".relock").forEach(function (a) {
+      a.addEventListener("click", function (e) {
         e.preventDefault();
         try { localStorage.removeItem("aptpw"); } catch (err) {}
         location.reload();
@@ -134,17 +152,29 @@
     });
   }
 
+  function unlockAll(pw) {
+    var names = Object.keys(blobs);
+    return Promise.all(names.map(function (n) { return decrypt(blobs[n], pw); })).then(function (infos) {
+      var data = {};
+      names.forEach(function (n, i) { data[n] = infos[i]; });
+      boxes.forEach(function (box) {
+        var n = box.getAttribute("data-name");
+        if (data[n] && render[n]) { box.innerHTML = render[n](data[n]); wire(box); }
+      });
+    });
+  }
+
   boxes.forEach(function (box) {
-    var form = box.querySelector(".aptform");
+    var form = box.querySelector(".unlockform");
+    if (!form) return;
     var err = box.querySelector(".apterr");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var pw = form.querySelector("input").value.trim();
       var b = form.querySelector("button");
       b.disabled = true; b.textContent = "解密中…";
-      decrypt(pw).then(function (info) {
+      unlockAll(pw).then(function () {
         try { localStorage.setItem("aptpw", pw); } catch (x) {}
-        show(info);
       }, function () {
         err.hidden = false; b.disabled = false; b.textContent = "查看";
       });
@@ -153,38 +183,5 @@
 
   var saved = null;
   try { saved = localStorage.getItem("aptpw"); } catch (e) {}
-  if (saved) decrypt(saved).then(show, function () { try { localStorage.removeItem("aptpw"); } catch (e) {} });
-})();
-
-// 出发前清单：勾选只存在本机
-(function () {
-  var boxes = document.querySelectorAll(".checklist input[type=checkbox]");
-  if (!boxes.length) return;
-  var KEY = "packing";
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
-  var counter = document.getElementById("packcount");
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function count() {
-    var done = 0;
-    boxes.forEach(function (b) { if (b.checked) done++; });
-    if (counter) counter.textContent = "已备好 " + done + " / " + boxes.length + " 项。";
-  }
-  boxes.forEach(function (b) {
-    var id = b.getAttribute("data-id");
-    b.checked = !!state[id];
-    b.closest("li").classList.toggle("done", b.checked);
-    b.addEventListener("change", function () {
-      if (b.checked) state[id] = 1; else delete state[id];
-      b.closest("li").classList.toggle("done", b.checked);
-      save(); count();
-    });
-  });
-  count();
-  var reset = document.getElementById("packreset");
-  if (reset) reset.addEventListener("click", function () {
-    state = {}; save();
-    boxes.forEach(function (b) { b.checked = false; b.closest("li").classList.remove("done"); });
-    count();
-  });
+  if (saved) unlockAll(saved).catch(function () { try { localStorage.removeItem("aptpw"); } catch (e) {} });
 })();

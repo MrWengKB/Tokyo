@@ -108,9 +108,9 @@ h1 { line-height: 1.6; }
 .num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8em; font-weight: 700; flex: none; }
 .place .map { padding-top: 56%; }
 /* 公寓（需密码） */
-.aptform { display: flex; gap: 8px; margin: 6px 0; }
-.aptform input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
-.aptform button { font: inherit; font-weight: 600; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+.unlockform { display: flex; gap: 8px; margin: 6px 0; }
+.unlockform input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.unlockform button { font: inherit; font-weight: 600; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
 .apterr { color: var(--accent); margin: 4px 0 0; }
 /* 出发前清单 */
 .packlink { margin-top: 10px !important; }
@@ -129,3 +129,7 @@ h1 { line-height: 1.6; }
 .items li.note > div { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; background: #f5f9f6; }
 .photo { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .note-small { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+
+.cardl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; }
+.cardl dt { color: var(--muted); }
+.cardl dd { margin: 0; font-weight: 600; }

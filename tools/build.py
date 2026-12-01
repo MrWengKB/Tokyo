@@ -359,6 +359,7 @@ SPOTS = {
         ],
         "open": ["Klook 专车：12/2 16:00 接机。"],
         "check": "✅ 专车已预订（Klook，16:00 接机）",
+        "locked": [("car", "专车资料（司机、车牌、车辆）")],
         "image": ("img/klook-meet-n2.jpg", "专车会合地点：[[t1]] 1 楼 北口 N2"),
         "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
         "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
@@ -988,34 +989,44 @@ def spot_order():
     return order
 
 
-APT_ENC = os.path.join(ROOT, "tools", "apartment.enc.json")
-_APT_BLOB = None
+_ENC_CACHE = {}
 
 
-def apartment_blob():
-    """公寓资料的加密内容。明文只在仓库外的秘密文件里（环境变量 TOKYO_APT_SECRET 指向）。
-    加密：PBKDF2-SHA256（60 万次）派生 AES-256-GCM 密钥。"""
-    global _APT_BLOB
-    if _APT_BLOB:
-        return _APT_BLOB
-    secret_path = os.environ.get("TOKYO_APT_SECRET")
-    if secret_path and (os.environ.get("TOKYO_APT_REENCRYPT") or not os.path.exists(APT_ENC)):
+def enc_blob(name):
+    """加密资料（公寓 apartment、专车 car）。明文放在仓库外的目录（环境变量 TOKYO_SECRET_DIR），
+    密码取自其中 apartment.json 的 password。PBKDF2-SHA256（60 万次）派生 AES-256-GCM 密钥。
+    仓库里只存加密结果 tools/<name>.enc.json。"""
+    if name in _ENC_CACHE:
+        return _ENC_CACHE[name]
+    enc_path = os.path.join(ROOT, "tools", f"{name}.enc.json")
+    sdir = os.environ.get("TOKYO_SECRET_DIR")
+    if sdir and (os.environ.get("TOKYO_REENCRYPT") or not os.path.exists(enc_path)):
         import base64
         import json
         from cryptography.hazmat.primitives import hashes
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-        sec = json.load(open(secret_path, encoding="utf-8"))
+        pw = json.load(open(os.path.join(sdir, "apartment.json"), encoding="utf-8"))["password"]
+        sec = json.load(open(os.path.join(sdir, f"{name}.json"), encoding="utf-8"))
+        sec.pop("password", None)
+        if sec.get("photo"):
+            with open(sec["photo"], "rb") as fh:
+                sec["photo"] = "data:image/jpeg;base64," + base64.b64encode(fh.read()).decode()
         salt, iv, it = os.urandom(16), os.urandom(12), 600000
-        key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=it).derive(sec["password"].encode())
-        data = json.dumps({"name": sec["name"], "address": sec["address"], "map": sec["map"]}, ensure_ascii=False).encode()
-        ct = AESGCM(key).encrypt(iv, data, None)
+        key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=it).derive(pw.encode())
+        ct = AESGCM(key).encrypt(iv, json.dumps(sec, ensure_ascii=False).encode(), None)
         b64 = lambda b: base64.b64encode(b).decode()
-        with open(APT_ENC, "w", encoding="utf-8") as f:
+        with open(enc_path, "w", encoding="utf-8") as f:
             json.dump({"salt": b64(salt), "iv": b64(iv), "iter": it, "ct": b64(ct)}, f)
-    with open(APT_ENC, encoding="utf-8") as f:
-        _APT_BLOB = f.read().strip()
-    return _APT_BLOB
+    with open(enc_path, encoding="utf-8") as f:
+        _ENC_CACHE[name] = f.read().strip()
+    return _ENC_CACHE[name]
+
+
+def lock_form(name, hint):
+    return (f'<div class="lockbox" data-name="{name}"><form class="unlockform"><input type="password" placeholder="{hint}" '
+            'autocomplete="current-password" aria-label="密码"><button type="submit">查看</button></form>'
+            '<p class="apterr" hidden>密码不对，请再试一次。</p></div>')
 
 
 def build_spot(key, idx, order):
@@ -1034,8 +1045,7 @@ def build_spot(key, idx, order):
             has_apt = True
             blocks.append(f"""<div class="place apt"><h3><span class="num">{n}</span>🔒 公寓</h3>
 <p>{render(pdesc)}</p>
-<div class="aptbox"><form class="aptform"><input type="password" placeholder="输入密码查看名称和地址" autocomplete="current-password" aria-label="密码"><button type="submit">查看</button></form>
-<p class="apterr" hidden>密码不对，请再试一次。</p></div></div>""")
+{lock_form("apt", "输入密码查看名称和地址")}</div>""")
             continue
         q = quote(pq)
         embed = f"https://maps.google.com/maps?q={q}&hl=zh-CN&z=16&output=embed"
@@ -1051,8 +1061,10 @@ def build_spot(key, idx, order):
         iu, ia = s["image"]
         img_html = f'<section class="card"><h2>🖼️ {render(ia)}</h2><a href="../{iu}" target="_blank" rel="noopener"><img class="photo" src="../{iu}" alt="{html.escape(plain(ia))}" loading="lazy"></a><p class="note-small">点图片可放大。图片来自 Klook。</p></section>'
     places_html = '<section class="card"><h2>📍 地点</h2>' + "".join(blocks) + "</section>"
-    if has_apt:
-        places_html += f'<script type="application/json" id="apt-enc">{apartment_blob()}</script>'
+    used = (["apt"] if has_apt else []) + [n for n, _ in s.get("locked", [])]
+    locked_html = "".join(f'<section class="card"><h2>🔒 {t}</h2>{lock_form(n, "输入密码查看")}</section>' for n, t in s.get("locked", []))
+    places_html = locked_html + places_html + "".join(
+        f'<script type="application/json" class="enc" data-name="{n}">{enc_blob("apartment" if n == "apt" else n)}</script>' for n in used)
 
     remind_html = ""
     for d_date, d_wd, d_theme, d_items in DAYS:
