@@ -202,9 +202,44 @@ def is_kanji_only(key):
     return bool(kana) and bool(KANJI_ONLY.match(word))
 
 
-KANJI_RUN = re.compile(r"[\u3005\u4e00-\u9fff\uf900-\ufaff]+")
+KANJI_RUN = re.compile(r"[々一-鿿豈-﫿]+")
 
-# 含英文字母/数字、无法自动对齐读音的名称，手动指定 (文字, 读音或None)
+# 单字读音（含连浊、促音等变体）。逐字注音时用回溯法对齐整串读音。
+KANJI_READ = {
+    "一": "いち", "丁": "ちょう", "三": "みつ さん", "上": "うえ あげ", "下": "した", "不": "ふ", "世": "せ",
+    "両": "りょう", "中": "ちゅう なか", "丸": "まる", "乃": "の", "乗": "じょう", "二": "に", "交": "こう",
+    "京": "きょう けい", "亭": "てい", "人": "にん", "代": "よ たい だい", "仲": "なか", "伊": "い", "像": "ぞう",
+    "光": "こう", "八": "や はっ はち", "公": "こう", "六": "ろっ ろく", "内": "うち", "出": "で", "利": "り",
+    "前": "まえ ぜん", "動": "どう", "千": "ち せん", "半": "はん", "南": "みなみ", "博": "はく", "原": "はら ばら",
+    "参": "さん", "口": "ぐち くち", "台": "だい", "名": "な", "品": "ひん", "商": "しょう", "営": "えい",
+    "四": "よん", "国": "ごく こく", "園": "えん", "地": "ち", "坂": "ざか さか", "城": "じょう", "堀": "ぼり ほり",
+    "堂": "どう", "場": "じょう ば", "多": "た", "大": "おお だい たい", "天": "てん", "央": "おう", "女": "にょ め",
+    "学": "がく", "守": "しゅ", "実": "じつ", "室": "しつ", "宮": "ぐう", "宿": "じゅく", "富": "とみ", "寺": "じ",
+    "小": "こう こ お しょう", "居": "きょ", "屋": "や", "展": "てん", "山": "やま", "岡": "おか", "岩": "いわ",
+    "島": "しま じま", "崎": "ざき さき", "川": "がわ かわ", "差": "さ", "布": "ふ", "幡": "まん", "庁": "ちょう",
+    "広": "ひろ", "店": "てん", "座": "ざ", "庭": "てい", "形": "ぎょう", "徒": "かち", "御": "お ご ぎょ",
+    "忠": "ちゅう", "急": "きゅう", "恩": "おん", "成": "なり せい", "戸": "ど と", "手": "て", "押": "おし",
+    "拝": "ぱい はい", "摩": "ま", "料": "りょう", "新": "しん", "日": "ひ に にっ", "明": "めい", "春": "はる",
+    "晴": "はる", "月": "つき", "有": "ゆう", "望": "ぼう", "木": "ぎ き", "本": "ほん ぽん もと ぼん", "東": "とう ひがし",
+    "根": "ね", "桟": "さん", "森": "もり", "楽": "らく", "模": "み", "横": "よこ", "橋": "ばし はし", "歩": "ほ",
+    "殿": "でん", "比": "び", "毛": "もう", "水": "みず すい", "永": "えい", "汐": "しお", "江": "え", "汽": "き",
+    "河": "かわ", "治": "じ", "洲": "す", "浅": "あさ せん", "浜": "ひん はま", "海": "かい み", "涼": "りょう",
+    "深": "ふか", "清": "きよ", "渋": "しぶ", "港": "こう", "湾": "わん", "澄": "すみ", "点": "てん", "物": "ぶつ",
+    "犬": "けん", "王": "おう", "球": "きゅう", "田": "だ た", "由": "ゆう", "町": "ちょう まち", "留": "どめ",
+    "番": "ばん", "白": "しら", "百": "ひゃっ ひゃく", "皇": "こう", "目": "め", "相": "さが", "祈": "き",
+    "祷": "とう", "神": "じん がみ かみ", "科": "か", "空": "くう", "立": "りつ", "竹": "たけ", "第": "だい",
+    "箱": "はこ", "線": "せん", "者": "しゃ", "自": "じ", "舞": "まい", "船": "せん", "苑": "えん",
+    "草": "くさ そう", "葉": "よう", "蔵": "ぞう くら", "行": "こう", "街": "がい", "表": "おもて", "西": "にし",
+    "見": "み", "観": "かん", "調": "ちょう", "護": "ご", "谷": "や", "貨": "か", "資": "し", "賜": "し",
+    "越": "こし", "路": "じ ろ", "車": "しゃ", "辺": "べ", "通": "どお とお", "道": "どう", "都": "と",
+    "重": "え", "野": "の", "銀": "ぎん", "門": "もん", "隅": "すみ", "雷": "かみなり", "館": "かん", "駅": "えき",
+    "駐": "ちゅう", "高": "たか", "族": "ぞく", "妻": "づま", "吾": "あ", "1": "いち",
+}
+KANJI_READ = {k: v.split() for k, v in KANJI_READ.items()}
+# 拆不开的熟字训：整组注音
+KANJI_GROUPS = {"代々": "よよ", "吾妻": "あづま", "春日": "かすが", "山手": "やまのて"}
+
+# 含英文字母、无法自动对齐读音的名称，手动指定 (文字, 读音或None)
 RUBY_OVERRIDE = {
     "t1": [("第1", "だいいち"), ("ターミナル", None)],
     "keiyo": [("JR", None), ("京葉線", "けいようせん")],
@@ -214,23 +249,48 @@ RUBY_OVERRIDE = {
 }
 
 
+def mono_segments(text, reading):
+    """逐字对齐：返回 [(文字, 读音或None)]；对不上时返回 None。"""
+    groups = sorted(KANJI_GROUPS, key=len, reverse=True)
+
+    def go(i, j):
+        if i == len(text):
+            return [] if j == len(reading) else None
+        for g in groups:
+            if text.startswith(g, i) and reading.startswith(KANJI_GROUPS[g], j):
+                rest = go(i + len(g), j + len(KANJI_GROUPS[g]))
+                if rest is not None:
+                    return [(g, KANJI_GROUPS[g])] + rest
+        c = text[i]
+        if c in KANJI_READ:
+            for r in KANJI_READ[c]:
+                if reading.startswith(r, j):
+                    rest = go(i + 1, j + len(r))
+                    if rest is not None:
+                        return [(c, r)] + rest
+            return None
+        if j < len(reading) and reading[j] == c:
+            rest = go(i + 1, j + 1)
+            return None if rest is None else [(c, None)] + rest
+        return None
+
+    return go(0, 0)
+
+
 def ruby_segments(key):
-    """把日文名拆成 (文字, 读音) 段：汉字段配读音，其余为 None。"""
-    if key in RUBY_OVERRIDE:
-        return RUBY_OVERRIDE[key]
     zh, ja, kana = NAMES[key]
-    if not ja or not kana:
+    if key in RUBY_OVERRIDE:
+        out = []
+        for t, r in RUBY_OVERRIDE[key]:
+            out += (mono_segments(t, r) or [(t, r)]) if r else [(t, None)]
+        return out
+    word = ja or zh
+    if not kana:
         return None
-    parts = re.split(r"([\u3005\u4e00-\u9fff\uf900-\ufaff]+)", ja)
-    parts = [p for p in parts if p]
-    pattern = ""
-    for p in parts:
-        pattern += "(.+?)" if KANJI_RUN.fullmatch(p) else "(" + re.escape(p) + ")"
-    m = re.fullmatch(pattern, kana)
-    if not m:
-        print("⚠️ 读音无法对齐：", key, ja, kana)
-        return None
-    return [(p, m.group(i + 1) if KANJI_RUN.fullmatch(p) else None) for i, p in enumerate(parts)]
+    segs = mono_segments(word, kana)
+    if segs is None:
+        print("⚠️ 读音无法逐字对齐：", key, word, kana)
+    return segs
 
 
 def ruby_html(segs):
@@ -243,12 +303,12 @@ def ruby_html(segs):
 def fmt_name(key):
     zh, ja, kana = NAMES[key]
     if is_kanji_only(key):
-        # 纯汉字：用日文汉字，平假名作为振り仮名标在上方
+        # 纯汉字：用日文汉字，逐字标注平假名
         word = ja or zh
-        return f'<ruby class="nm">{word}<rt>{kana}</rt></ruby>'
+        segs = ruby_segments(key)
+        return ruby_html(segs) if segs else f'<ruby class="nm">{word}<rt>{kana}</rt></ruby>'
     if ja and ja != zh:
-        has_kanji = bool(KANJI_RUN.search(ja))
-        if has_kanji:
+        if KANJI_RUN.search(ja):
             segs = ruby_segments(key)
             if segs:
                 return f'<span class="zh">{zh}</span><span class="jp">（{ruby_html(segs)}）</span>'

@@ -95,7 +95,7 @@ ruby.nm rt { font-size: .5em; color: var(--muted); font-weight: normal; letter-s
 body { line-height: 1.85; }
 h1 { line-height: 1.6; }
 .day h2 { line-height: 1.8; }
-ruby.nm { white-space: nowrap; }
+
 
 /* 字体大小调整 */
 .fontctl { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20; display: flex; gap: 6px; }
