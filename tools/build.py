@@ -351,7 +351,7 @@ SPOTS = {
         "map": "成田空港 第1ターミナル",
         "summary": "NH802 计划 14:30 抵达[[narita]][[t1]]（ANA 在南翼）。入境、取行李约 1 小时，之后坐已在 Klook 预订的专车直接到公寓，车程约 1 小时（视路况）。",
         "transit": [
-            "📱 落地后马上开机，并确保能上网（漫游或 eSIM），打开 Klook App 的通知。司机会用订单上的电话或平台消息联络你们，告诉你们他在哪里。",
+            "📱 落地后马上开机，并确保能上网（漫游或 eSIM；不能马上用的话，先连机场免费 Wi-Fi，见上方），打开 Klook App 的通知。司机会用订单上的电话或平台消息联络你们，告诉你们他在哪里。",
             "取行李、过海关后，从 1 楼的[[minamiguchi]] S2 出去（ANA 在南翼，比较近；[[kitaguchi]] N2 也可以）。",
             "沿地图上的红色箭头过斑马线，走到[[hireplace]]（P-1 停车场旁）与司机会合。",
             "找不到司机：回复平台消息，或拨打订单上的联络电话。",
@@ -364,6 +364,16 @@ SPOTS = {
         "open": ["Klook 专车：12/2 16:00 接机。"],
         "check": "✅ 专车已预订（Klook，16:00 接机）",
         "locked": [("car", "专车资料（司机、车牌、车辆）")],
+        "extra": [("📶 手机卡不能马上上网？先连机场免费 Wi-Fi", [
+            "打开手机的“设置”→“Wi-Fi”，选择 <b>FreeWiFi-NARITA</b>（也可以选 <b>FreeWiFi-NARITA(2.4G)</b>）。",
+            "连上后会自动弹出连接画面，点“インターネットを利用する”（使用互联网），同意“使用条款和安全”后就能上网。看到 naritanist.net 的页面，就是连接成功。",
+            "如果连接画面没有弹出：打开浏览器，输入 <b>http://jwifi.jp</b>，连接画面就会出现。",
+            "如果打开后显示的是“Japan Wi-Fi auto-connect”网站：表示你已经能上网了（或者正在用手机流量）。",
+            "如果显示错误画面：可能还没连上 Wi-Fi，回到第一步，确认连的是 FreeWiFi-NARITA。",
+            "已连上但不好用：在 Wi-Fi 设置里把 FreeWiFi-NARITA“忽略/删除”，再重新连接一次。",
+            "连上后先用 WhatsApp 告诉司机你们到了，再慢慢设置电话卡。",
+            '详细说明：<a href="https://www.ntt-bp.net/column/blog/2022/07/post-90.html" target="_blank" rel="noopener">NTT-BP 的说明页 ↗</a>',
+        ])],
         "images": [("img/t1-pickup-guide.jpg", "专车上车处：[[t1]]前的[[hireplace]]")],
         "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
         "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
@@ -1060,6 +1070,7 @@ def build_spot(key, idx, order):
 <p>{render(pdesc)}</p>
 <div class="map"><iframe src="{embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(plain(pname))}"></iframe></div>
 {addr_html}<p class="maplinks"><a href="{search_url}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="{nav_url}" target="_blank" rel="noopener">导航到这里</a></p></div>""")
+    extra_html = "".join(f'<section class="card"><h2>{render(t)}</h2><ol class="steps">' + "".join(f"<li>{render(x)}</li>" for x in items) + "</ol></section>" for t, items in s.get("extra", []))
     img_html = ""
     for iu, ia in s.get("images", []):
         img_html += f'<section class="card"><h2>🖼️ {render(ia)}</h2><a href="../{iu}" target="_blank" rel="noopener"><img class="photo" src="../{iu}" alt="{html.escape(plain(ia))}" loading="lazy"></a><p class="note-small">点图片可放大。图片来自 Klook。</p></section>'
@@ -1097,6 +1108,7 @@ def build_spot(key, idx, order):
 <p class="when">{date}（{wd}）· {s['when'].split('）', 1)[-1] if '）' in s['when'] else s['when']}</p>
 <h1>{render(s['title'])}</h1>
 <p class="lead">{render(s['summary'])}</p>
+{extra_html}
 {img_html}
 {places_html}
 <section class="card"><h2>🚇 换乘指引</h2>{ul(s['transit'])}</section>

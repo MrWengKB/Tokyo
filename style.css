@@ -134,3 +134,5 @@ h1 { line-height: 1.6; }
 .cardl dt { color: var(--muted); }
 .cardl dd { margin: 0; font-weight: 600; }
 .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; border-radius: 8px; padding: 0 8px; text-decoration: none; }
+.steps { margin: 0; padding-left: 1.4em; }
+.steps li { margin: 6px 0; }
