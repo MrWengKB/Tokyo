@@ -494,13 +494,13 @@ SPOTS = {
         "alt": [
             "【就近】[[slplaza]]：从[[caretta]]步行约 5 分钟。往年有蒸汽机车灯光配音乐的表演（17:00–23:00，免费），今年详情请现场确认。",
             "【就近】[[shiodome]]商务区其他大楼（如 1 区 B 街区）往年也有冬季灯饰，走路几分钟就到。",
-            "【已确认】[[midtown]]圣诞灯饰：11 月 26 日–12 月 25 日 17:00–23:00，免费。从[[shiodomest]]坐[[oedo]]到[[roppongist]]约 10 分钟。也可以移到 12/5 晚上，跟[[hills]]一起看。",
+            "【已确认】[[midtown]]圣诞灯饰：11 月 26 日–12 月 25 日 17:00–23:00，免费。从[[shiodomest]]坐[[oedo]]到[[roppongist]]约 10 分钟。也可以移到 12/9 晚上，跟[[hills]]一起看。",
             "【往年都有】[[nakadori]]的香槟金灯饰（往年 11 月中旬–2 月中旬）：从[[shiodome]]打车约 10 分钟，路很平，适合膝盖不好的家人。",
         ],
     },
     "meijijingu": {
         "title": "[[meijijingu]]",
-        "when": "12月5日（周六）09:00–10:15",
+        "when": "12月9日（周三）09:00–10:15",
         "map": "明治神宮",
         "summary": "在大片森林中的神社参拜，早上空气最好、人最少。参道是碎石路，从[[harajuku]]口走到[[honden]]约 10–15 分钟，很费膝盖。",
         "transit": [
@@ -516,7 +516,7 @@ SPOTS = {
     },
     "harajuku": {
         "title": "Cat Cafe MOCHA Harajuku、[[takeshita]]、[[yoyogi]]",
-        "when": "12月5日（周六）10:30–15:00",
+        "when": "12月9日（周三）10:30–15:00",
         "map": "猫カフェ MOCHA 原宿店",
         "address": "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F",
         "summary": "Cat Cafe MOCHA Harajuku 在[[takeshita]]附近大楼的 4 楼，3 岁以上可以进，小学生及以下要家长陪同。之后逛[[takeshita]]，累了就去[[yoyogi]]或[[omotesando]]的咖啡馆坐坐。",
@@ -527,14 +527,14 @@ SPOTS = {
         ],
         "taxi": ["上车点：[[meijidori]]路边，或[[jingubashi]]前。周末[[takeshita]]里面车进不去。"],
         "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。", "[[takeshita]]商店约 10:00–20:00。"],
-        "check": "✅ 周六开放（周末人多，早点去）",
+        "check": "✅ 12/9（周三）开放（平日人比周末少）",
         "ticket": (True, ["MOCHA：按 10 分钟计费，平日和周末价格不同，含饮料吧；可加点猫零食喂猫。现场付款。"]),
         "links": [("Cat Cafe MOCHA Harajuku", "https://catmocha.jp/en/shop/harajuku/"), ("竹下通官网", "https://www.takeshita-street.com/")],
-        "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "周六的[[takeshita]]很挤，老人可以在店里或咖啡馆坐着等。"],
+        "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "[[takeshita]]人多时，老人可以在店里或咖啡馆坐着等。"],
     },
     "roppongi": {
         "title": "[[hills]]、[[cityview]]、[[keyakizaka]]灯饰",
-        "when": "12月5日（周六）15:30–20:00",
+        "when": "12月9日（周三）15:30–20:00",
         "map": "六本木ヒルズ",
         "summary": "16:00 左右上[[cityview]]看日落和[[tokyotower]]，天黑后去[[keyakizaka]]看约 400 米长的蓝白色灯饰（[[tokyotower]]就在灯饰尽头），再逛[[ooyane]]的德式圣诞市集。体力还够的话，步行约 10 分钟到[[midtown]]看圣诞灯饰。",
         "transit": [
@@ -543,10 +543,10 @@ SPOTS = {
         ],
         "taxi": ["下车点：[[hills]]的 [[metrohat]] 旁，或[[keyakizaka]]旁的出租车乘车处（Grand Hyatt Tokyo 附近）。"],
         "open": ["[[cityview]]：约 10:00–22:00（以官网为准）。", "[[keyakizaka]]灯饰：2026 年 11 月 5 日–12 月 25 日，17:00–22:00（已确认，免费）。", "[[plaza66]]灯饰 17:00–24:00；[[mohri]]灯饰 17:00–23:00。", "圣诞市集（[[ooyane]]）：11 月 21 日–12 月 25 日，11:00–21:00。", "[[midtown]]圣诞灯饰：11/26–12/25，17:00–23:00（已确认）。"],
-        "check": "✅ 周六开放",
+        "check": "✅ 12/5（周六）开放",
         "ticket": (True, ["[[cityview]]需要买票（官网可选日期，约 2,000 日元起）；灯饰免费。"]),
         "links": [("六本木新城", "https://www.roppongihills.com/"), ("东京城市观景台", "https://tcv.roppongihills.com/"), ("东京中城", "https://www.tokyo-midtown.com/")],
-        "tips": ["这是全程第一个长天，晚上早点回去。", "圣诞市集主要卖德式香肠和热红酒，痛风患者少吃加工肉，别喝酒，可以选热巧克力。", "拍东京塔加灯饰的最佳位置在朝日电视台（テレビ朝日・テレビあさひ）前一带。"],
+        "tips": ["这是最后一晚，第二天上午行程轻松，13:00 才坐专车去机场。", "圣诞市集主要卖德式香肠和热红酒，痛风患者少吃加工肉，别喝酒，可以选热巧克力。", "拍东京塔加灯饰的最佳位置在朝日电视台（テレビ朝日・テレビあさひ）前一带。"],
     },
     "eastgarden": {
         "title": "[[eastgarden]]",
@@ -660,7 +660,7 @@ SPOTS = {
     },
     "uenozoo": {
         "title": "[[uenozoo]]",
-        "when": "12月9日（周三）09:30–12:30",
+        "when": "12月5日（周六）09:30–12:30",
         "map": "恩賜上野動物園 表門",
         "summary": "日本最古老的动物园，有大象、北极熊、大猩猩、长颈鹿等（大熊猫已在 2026 年初回到中国）。园区分东园和西园，中间有坡，可以只逛东园的主要区域。",
         "transit": [
@@ -670,14 +670,14 @@ SPOTS = {
         ],
         "taxi": ["下车点：[[omotemon]]旁边的[[uenozoomae]]路边（[[uenopark]]内的道路），或[[uenokoenguchi]]。"],
         "open": ["9:30–17:00（16:00 停止入园）。", "每周一休园；12/29–1/1 休园。"],
-        "check": "✅ 12/9（周三）开放",
+        "check": "✅ 12/5（周六）开放（周末人多，开园就进去）",
         "ticket": (True, ["成人 600 日元、65 岁以上 300 日元、小学生及以下免费；现场买票即可。"]),
         "links": [("上野动物园（东京动物园协会）", "https://www.tokyo-zoo.net/ueno/")],
         "tips": ["东园和西园之间的[[isopbashi]]是平路。园内可以租婴儿车和轮椅。"],
     },
     "kahaku": {
         "title": "[[kahaku]]",
-        "when": "12月9日（周三）13:30–15:30",
+        "when": "12月5日（周六）13:30–15:30",
         "map": "国立科学博物館",
         "summary": "有恐龙化石、[[hachiko]]标本、可以亲身体验的[[chikyukan]]，非常适合 6 岁的孩子。室内都有电梯，可以坐着休息。",
         "transit": ["从[[uenozoo]]步行约 5 分钟。", "→ [[ameyoko]]：步行约 15 分钟（下坡），或打车 5 分钟到[[uenost]]。"],
@@ -690,9 +690,9 @@ SPOTS = {
     },
     "ameyoko": {
         "title": "[[ameyoko]]采购",
-        "when": "12月9日（周三）15:45–18:30",
+        "when": "12月5日（周六）15:45–18:30",
         "map": "アメ横商店街",
-        "summary": "高架桥下约 400 米的老商店街：零食、药妆、干货、水果，适合最后一天大采购，再在附近吃晚饭。",
+        "summary": "高架桥下约 400 米的老商店街：零食、药妆、干货、水果，适合采购伴手礼，再在附近吃晚饭。周六下午人很多。",
         "transit": ["回程：从[[ameyoko]]南端步行约 5 分钟到[[uenookachimachi]]，坐[[oedo]]直达[[morishita]]（约 10 分钟）。", "也可以打车约 15 分钟。"],
         "taxi": ["上车点：[[kasugadori]]的[[hirokoji]]一带。"],
         "open": ["商店大约 10:00–20:00（各店不同）。"],
@@ -737,11 +737,11 @@ DAYS = [
     ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("18:00", "hotel"), ("21:00", "remind:skytree")]),
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree"), ("21:00", "remind:cruise")]),
     ("12/4", "周五", "[[asakusa]] · 游船 · [[odaiba]] · [[shiodome]]圣诞装饰", [("09:00", "asakusa"), ("13:00", "cruise"), ("14:00", "odaiba"), ("17:00", "caretta")]),
-    ("12/5", "周六", "[[meijijingu]] · [[harajuku]]猫咖 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("15:30", "roppongi")]),
+    ("12/5", "周六", "[[uenozoo]] · [[kahaku]] · [[ameyoko]]", [("09:30", "uenozoo"), ("13:30", "kahaku"), ("15:45", "ameyoko")]),
     ("12/6", "周日", "[[eastgarden]] · [[tokyost]] · [[nihonbashi]] · [[ginza]]", [("09:15", "eastgarden"), ("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza")]),
     ("12/7", "周一", "[[disney]]", [("08:00", "disney"), ("21:00", "remind:puroland")]),
     ("12/8", "周二", "[[puroland]] · [[shinjuku]]", [("10:00", "puroland"), ("17:30", "shinjuku")]),
-    ("12/9", "周三", "[[uenozoo]] · [[kahaku]] · [[ameyoko]]", [("09:30", "uenozoo"), ("13:30", "kahaku"), ("15:45", "ameyoko")]),
+    ("12/9", "周三", "[[meijijingu]] · [[harajuku]]猫咖 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("15:30", "roppongi")]),
     ("12/10", "周四", "[[monzen]] · 回程", [("09:00", "monzen"), ("13:00", "departure")]),
 ]
 
