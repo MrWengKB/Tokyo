@@ -363,7 +363,7 @@ SPOTS = {
     },
     "hotel": {
         "title": "入住公寓",
-        "when": "12月2日（周三）傍晚",
+        "when": "12月2日（周三）约 16:30",
         "summary": "住的是公寓，在[[morishita]]附近。[[morishita]]有[[oedo]]和[[shinjukuline]]两条线，去[[kiyosumi]]、[[roppongi]]、[[ueno]]、[[shinjuku]]都可以一趟直达。",
         "transit": [
             "[[oedo]]：[[kiyosumist]] 1 站、[[monzenst]] 2 站、[[uenookachimachi]]约 10 分钟、[[roppongist]]约 20 分钟。",
@@ -371,7 +371,7 @@ SPOTS = {
             "车站电梯位置请用 Google 地图或站内“エレベーター”标志确认。",
         ],
         "taxi": ["公寓门口可用 GO / Uber 应用叫车。四人一辆普通出租车刚好。"],
-        "open": ["入住/退房时间请看预订确认信。"],
+        "open": ["约 16:30 到达（15:30 专车接机，车程约 57 分钟）。", "入住和退房时间以公寓的预订确认信为准；如果入住时间比到达晚，可以先请公寓帮忙寄放行李。"],
         "check": "—",
         "ticket": (False, ["无需购票。"]),
         "links": [],
@@ -734,7 +734,7 @@ SPOTS = {
 }
 
 DAYS = [
-    ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("18:00", "hotel"), ("21:00", "remind:skytree")]),
+    ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("16:30", "hotel"), ("21:00", "remind:skytree")]),
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree"), ("21:00", "remind:cruise")]),
     ("12/4", "周五", "[[asakusa]] · 游船 · [[odaiba]] · [[shiodome]]圣诞装饰", [("09:00", "asakusa"), ("13:00", "cruise"), ("14:00", "odaiba"), ("17:00", "caretta")]),
     ("12/5", "周六", "[[uenozoo]] · [[kahaku]] · [[ameyoko]]", [("09:30", "uenozoo"), ("13:30", "kahaku"), ("15:45", "ameyoko")]),
