@@ -168,6 +168,9 @@ NAMES = {
     "sankaku": ("参拜者停车场", "参拝者駐車場", "さんぱいしゃちゅうしゃじょう"),
     "honden": ("本殿", None, "ほんでん"),
     "keiseiueno": ("京成上野站", "京成上野駅", "けいせいうえのえき"),
+    "hireplace": ("包车・专车上车处", "ハイヤー乗り場", "ハイヤーのりば"),
+    "minamiguchi": ("南口", None, "みなみぐち"),
+    "kitaguchi": ("北口", None, "きたぐち"),
     "bakuroyokoyama": ("马喰横山站", "馬喰横山駅", "ばくろよこやまえき"),
     "higashinihombashi": ("东日本桥站", "東日本橋駅", "ひがしにほんばしえき"),
     "itoya": ("伊东屋", "伊東屋", "いとうや"),
@@ -348,22 +351,23 @@ SPOTS = {
         "map": "成田空港 第1ターミナル",
         "summary": "NH802 计划 14:30 抵达[[narita]][[t1]]（ANA 在南翼）。入境、取行李约 1 小时，之后坐已在 Klook 预订的专车直接到公寓，车程约 1 小时（视路况）。",
         "transit": [
+            "📱 落地后马上开机，并确保能上网（漫游或 eSIM），打开 Klook App 的通知。司机会用订单上的电话或平台消息联络你们，告诉你们他在哪里。",
+            "取行李、过海关后，从 1 楼的[[minamiguchi]] S2 出去（ANA 在南翼，比较近；[[kitaguchi]] N2 也可以）。",
+            "沿地图上的红色箭头过斑马线，走到[[hireplace]]（P-1 停车场旁）与司机会合。",
+            "找不到司机：回复平台消息，或拨打订单上的联络电话。",
             "Klook 专车 16:00 接机（已登记航班号 NH802，航班提前或延误时司机会跟着调整）。",
-            "会合地点：[[t1]] 1 楼的北口 N2（见上面的照片）。ANA 在南翼到达，出了到达大厅后，往北翼方向走到 1 楼的“北口 N2”出口，旁边有“ターミナル連絡バス（Terminal Shuttle Bus）”的指示牌。",
-            "航班若提前或延误，请及时用预订时留的联络方式通知专车公司。",
-            "目的地已登记为公寓（名称和地址在下方“地点”里，需输入密码查看）。",
         ],
         "taxi": [
-            "上车点：[[t1]] 1 楼 北口 N2。",
+            "上车点：[[t1]]前的[[hireplace]]（从[[minamiguchi]] S2 或[[kitaguchi]] N2 出去，过斑马线）。",
             "下车点：公寓门口（地址需输入密码查看）。",
         ],
         "open": ["Klook 专车：12/2 16:00 接机。"],
         "check": "✅ 专车已预订（Klook，16:00 接机）",
         "locked": [("car", "专车资料（司机、车牌、车辆）")],
-        "image": ("img/klook-meet-n2.jpg", "专车会合地点：[[t1]] 1 楼 北口 N2"),
+        "images": [("img/t1-pickup-guide.jpg", "专车上车处：[[t1]]前的[[hireplace]]"), ("img/klook-meet-n2.jpg", "参考：[[kitaguchi]] N2 出口的样子")],
         "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
         "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
-        "tips": ["机舱里多走动、多喝水，痛风患者避免脱水。", "抵达当晚别排行程，附近吃饭、早点休息。", "交通卡在东京任何车站的售票机都能用现金充值。"],
+        "tips": ["想让孩子坐得更安全，可以先在 Klook 问能不能加增高垫（营业用车法律上不强制儿童座椅）。", "机舱里多走动、多喝水，痛风患者避免脱水。", "抵达当晚别排行程，附近吃饭、早点休息。", "交通卡在东京任何车站的售票机都能用现金充值。"],
     },
     "hotel": {
         "title": "入住公寓",
@@ -754,7 +758,7 @@ DAYS = [
 APT = "__APT__"  # 公寓：名称、地址、地图都加密，输入密码后显示
 PLACES = {
     "arrival": [
-        ("[[narita]][[t1]] 北口 N2", "入境、取行李后，到 1 楼北口 N2 与专车司机会合。", "成田空港 第1ターミナル 北ウイング", None),
+        ("[[narita]][[t1]] [[hireplace]]", "从 1 楼[[minamiguchi]] S2 出去，过斑马线就到。", "成田空港 第1ターミナル", None),
         (APT, "专车直接送到门口。", None, None),
     ],
     "hotel": [
@@ -1057,9 +1061,8 @@ def build_spot(key, idx, order):
 <div class="map"><iframe src="{embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(plain(pname))}"></iframe></div>
 {addr_html}<p class="maplinks"><a href="{search_url}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="{nav_url}" target="_blank" rel="noopener">导航到这里</a></p></div>""")
     img_html = ""
-    if s.get("image"):
-        iu, ia = s["image"]
-        img_html = f'<section class="card"><h2>🖼️ {render(ia)}</h2><a href="../{iu}" target="_blank" rel="noopener"><img class="photo" src="../{iu}" alt="{html.escape(plain(ia))}" loading="lazy"></a><p class="note-small">点图片可放大。图片来自 Klook。</p></section>'
+    for iu, ia in s.get("images", []):
+        img_html += f'<section class="card"><h2>🖼️ {render(ia)}</h2><a href="../{iu}" target="_blank" rel="noopener"><img class="photo" src="../{iu}" alt="{html.escape(plain(ia))}" loading="lazy"></a><p class="note-small">点图片可放大。图片来自 Klook。</p></section>'
     places_html = '<section class="card"><h2>📍 地点</h2>' + "".join(blocks) + "</section>"
     used = (["apt"] if has_apt else []) + [n for n, _ in s.get("locked", [])]
     locked_html = "".join(f'<section class="card"><h2>🔒 {t}</h2>{lock_form(n, "输入密码查看")}</section>' for n, t in s.get("locked", []))
@@ -1205,7 +1208,7 @@ def write_pwa(order):
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     files = ["./", "index.html", "packing.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
-             "img/klook-meet-n2.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
+             "img/klook-meet-n2.jpg", "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
     files += sorted({f"spots/{k}.html" for _, _, _, k in order})
     h = hashlib.sha1()
     for fn in files:
