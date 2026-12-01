@@ -364,7 +364,7 @@ SPOTS = {
         "open": ["Klook 专车：12/2 16:00 接机。"],
         "check": "✅ 专车已预订（Klook，16:00 接机）",
         "locked": [("car", "专车资料（司机、车牌、车辆）")],
-        "images": [("img/t1-pickup-guide.jpg", "专车上车处：[[t1]]前的[[hireplace]]"), ("img/klook-meet-n2.jpg", "参考：[[kitaguchi]] N2 出口的样子")],
+        "images": [("img/t1-pickup-guide.jpg", "专车上车处：[[t1]]前的[[hireplace]]")],
         "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
         "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
         "tips": ["想让孩子坐得更安全，可以先在 Klook 问能不能加增高垫（营业用车法律上不强制儿童座椅）。", "机舱里多走动、多喝水，痛风患者避免脱水。", "抵达当晚别排行程，附近吃饭、早点休息。", "交通卡在东京任何车站的售票机都能用现金充值。"],
@@ -1208,7 +1208,7 @@ def write_pwa(order):
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     files = ["./", "index.html", "packing.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
-             "img/klook-meet-n2.jpg", "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
+             "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
     files += sorted({f"spots/{k}.html" for _, _, _, k in order})
     h = hashlib.sha1()
     for fn in files:

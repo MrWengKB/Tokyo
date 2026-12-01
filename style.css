@@ -133,3 +133,4 @@ h1 { line-height: 1.6; }
 .cardl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; }
 .cardl dt { color: var(--muted); }
 .cardl dd { margin: 0; font-weight: 600; }
+.wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; border-radius: 8px; padding: 0 8px; text-decoration: none; }
