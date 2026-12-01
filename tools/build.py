@@ -1010,6 +1010,7 @@ NEAR_LINKS = {
     "Renge 食堂 Toshu（中华定食）": [("官网", "https://www.toshu.co.jp/renge_toshu/index.html"), ("X", "https://x.com/renge_PR")],
     "三代目 Maruten 森下店": [("官网菜单", "https://www.maruten-3.com/sp/menu/")],
     "定食咖啡馆 Rahan": [("Instagram", "https://www.instagram.com/rahan_morishita/")],
+    "Ramen 汉": [("Instagram", "https://www.instagram.com/ramenkan/")],
     "Mont Blanc 森下店（汉堡排）": [("官网", "https://monburan.co.jp/montblanc-morishita/"), ("LINE", "https://lin.ee/heRPNS9"), ("Instagram", "https://www.instagram.com/monburan_official/")],
     "Chigaya Bakery": [("Instagram", "https://www.instagram.com/chigaya_morishita/")],
     "Boulangerie MAISON NOBU": [("Instagram", "https://www.instagram.com/maison_nobu/")],
