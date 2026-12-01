@@ -349,17 +349,17 @@ SPOTS = {
         "summary": "NH802 计划 14:30 抵达[[narita]][[t1]]（ANA 在南翼）。入境、取行李约 1 小时，之后坐已在 Klook 预订的专车直接到公寓，车程约 1 小时（视路况）。",
         "transit": [
             "Klook 专车 16:00 接机（已登记航班号 NH802，航班提前或延误时司机会跟着调整）。",
-            "入境取完行李后，按 Klook 预订里的接机说明，到约定地点和司机会合（通常在[[t1]]到达大厅，司机举牌等候）。",
+            "会合地点：[[t1]] 1 楼的北口 N2（见上面的照片）。ANA 在南翼到达，出了到达大厅后，往北翼方向走到 1 楼的“北口 N2”出口，旁边有“ターミナル連絡バス（Terminal Shuttle Bus）”的指示牌。",
             "航班若提前或延误，请及时用预订时留的联络方式通知专车公司。",
             "目的地已登记为公寓（名称和地址在下方“地点”里，需输入密码查看）。",
         ],
         "taxi": [
-            "上车点：按专车公司指定的[[t1]]会合点或停车场。",
+            "上车点：[[t1]] 1 楼 北口 N2。",
             "下车点：公寓门口（地址需输入密码查看）。",
         ],
         "open": ["Klook 专车：12/2 16:00 接机。"],
         "check": "✅ 专车已预订（Klook，16:00 接机）",
-        "image": ("https://res.klook.com/image/upload/v1711336783/transfer_admin/hlk1yy3yuzfu63kzlacq.jpg", "Klook 接机会合说明"),
+        "image": ("img/klook-meet-n2.jpg", "专车会合地点：[[t1]] 1 楼 北口 N2"),
         "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
         "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
         "tips": ["机舱里多走动、多喝水，痛风患者避免脱水。", "抵达当晚别排行程，附近吃饭、早点休息。", "交通卡在东京任何车站的售票机都能用现金充值。"],
@@ -753,7 +753,7 @@ DAYS = [
 APT = "__APT__"  # 公寓：名称、地址、地图都加密，输入密码后显示
 PLACES = {
     "arrival": [
-        ("[[narita]][[t1]]", "入境、取行李后，在到达大厅与专车司机会合。", "成田空港 第1ターミナル", None),
+        ("[[narita]][[t1]] 北口 N2", "入境、取行李后，到 1 楼北口 N2 与专车司机会合。", "成田空港 第1ターミナル 北ウイング", None),
         (APT, "专车直接送到门口。", None, None),
     ],
     "hotel": [
@@ -1049,7 +1049,7 @@ def build_spot(key, idx, order):
     img_html = ""
     if s.get("image"):
         iu, ia = s["image"]
-        img_html = f'<section class="card"><h2>🖼️ {ia}</h2><a href="{iu}" target="_blank" rel="noopener"><img class="photo" src="{iu}" alt="{ia}" loading="lazy"></a><p class="note-small">点图片可放大。图片从 Klook 载入，需联网。</p></section>'
+        img_html = f'<section class="card"><h2>🖼️ {render(ia)}</h2><a href="../{iu}" target="_blank" rel="noopener"><img class="photo" src="../{iu}" alt="{html.escape(plain(ia))}" loading="lazy"></a><p class="note-small">点图片可放大。图片来自 Klook。</p></section>'
     places_html = '<section class="card"><h2>📍 地点</h2>' + "".join(blocks) + "</section>"
     if has_apt:
         places_html += f'<script type="application/json" id="apt-enc">{apartment_blob()}</script>'
@@ -1193,7 +1193,7 @@ def write_pwa(order):
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     files = ["./", "index.html", "packing.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest",
-             "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
+             "img/klook-meet-n2.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"]
     files += sorted({f"spots/{k}.html" for _, _, _, k in order})
     h = hashlib.sha1()
     for fn in files:
