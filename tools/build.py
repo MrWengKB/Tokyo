@@ -990,6 +990,7 @@ NONRED = {
     "Renge 食堂 Toshu（中华定食）": "天津饭（蛋）；也常有炸鸡块类定食",
     "麺打処いいじま（荞麦面）": "荞麦面（汤底是鲣鱼高汤）",
     "三代目 Maruten 森下店": "盐烤青森土鸡（シャモロック）、岩手土鸡炸鸡块、日式煎蛋卷（出し巻き玉子），还有不少蔬菜小菜（官网菜单，龟户、森下两店共用）",
+    "定食咖啡馆 Rahan": "午餐有鸡腿肉定食（若鶏もも肉のしょっつる焼き，用秋田鱼露腌的烤鸡）、季节蔬菜日式绿咖喱定食（季節野菜と和風グリーンカレー），也可以加点纳豆、生鸡蛋（店家 Instagram 午餐菜单，菜色会更换）",
     "三国屋（荞麦面）": "午餐套餐有亲子丼（親子丼）、炸鸡块（若鶏唐揚げのおろしポン酢）、南蛮炸鸡（若鶏南蛮唐揚げ），各 950 日元，附荞麦面或乌冬面和小菜",
 }
 
@@ -1007,6 +1008,7 @@ NEAR_LINKS = {
     "松屋（牛肉饭・定食）": [("官网", "https://www.matsuyafoods.co.jp/matsuya/")],
     "Renge 食堂 Toshu（中华定食）": [("官网", "https://www.toshu.co.jp/renge_toshu/index.html"), ("X", "https://x.com/renge_PR")],
     "三代目 Maruten 森下店": [("官网菜单", "https://www.maruten-3.com/sp/menu/")],
+    "定食咖啡馆 Rahan": [("Instagram", "https://www.instagram.com/rahan_morishita/")],
     "Mont Blanc 森下店（汉堡排）": [("官网", "https://monburan.co.jp/montblanc-morishita/"), ("LINE", "https://lin.ee/heRPNS9"), ("Instagram", "https://www.instagram.com/monburan_official/")],
     "Chigaya Bakery": [("Instagram", "https://www.instagram.com/chigaya_morishita/")],
     "Boulangerie MAISON NOBU": [("Instagram", "https://www.instagram.com/maison_nobu/")],
