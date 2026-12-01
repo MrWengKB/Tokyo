@@ -7,6 +7,7 @@ import html
 import os
 import re
 from urllib.parse import quote
+import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GA_ID = "G-LVJJ4GY9FC"
@@ -1293,7 +1294,15 @@ def build_index(order):
 </header>
 <main class="wrap">
 """)
+    # 东京时间过了当天 23:59 的行程，不再写进主页（详情页照常生成）。
+    # TOKYO_NOW=2026-12-05T00:10 可用于测试。
+    now = os.environ.get("TOKYO_NOW")
+    now = (datetime.datetime.fromisoformat(now) if now else
+           datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).replace(tzinfo=None))
     for date, wd, theme, items in DAYS:
+        mm, dd = (int(x) for x in date.split("/"))
+        if now >= datetime.datetime(2026, mm, dd, 23, 59):
+            continue
         did = "d" + date.replace("/", "-")
         out += f'<section class="day" id="{did}" data-date="2026-{int(date.split("/")[0]):02d}-{int(date.split("/")[1]):02d}">'
         out += f'<h2><span class="date">{date}</span><span class="wd">{wd}</span>{render(theme)}</h2><ol class="items">'
