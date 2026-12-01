@@ -991,6 +991,23 @@ NONRED = {
     "麺打処いいじま（荞麦面）": "荞麦面（汤底是鲣鱼高汤）",
 }
 
+# 店家官网 / 社媒：zh 名 -> [(标签, URL)]（只放查得到的）
+NEAR_LINKS = {
+    "FamilyMart": [("官网", "https://www.family.co.jp/")],
+    "Lawson・Three-F": [("官网", "https://www.lawson.co.jp/")],
+    "Lawson": [("官网", "https://www.lawson.co.jp/")],
+    "7-Eleven（森下站南）": [("官网", "https://www.sej.co.jp/")],
+    "7-Eleven": [("官网", "https://www.sej.co.jp/")],
+    "My Basket 森下站南店": [("官网", "https://www.mybasket.co.jp/")],
+    "My Basket 森下万年桥通店": [("官网", "https://www.mybasket.co.jp/")],
+    "Kusuri no Fukutaro": [("官网", "https://www.kusurinofukutaro.co.jp/")],
+    "すき家（牛肉饭）": [("官网", "https://www.sukiya.jp/")],
+    "松屋（牛肉饭・定食）": [("官网", "https://www.matsuyafoods.co.jp/matsuya/")],
+    "Renge 食堂 Toshu（中华定食）": [("官网", "https://www.toshu.co.jp/renge_toshu/index.html"), ("X", "https://x.com/renge_PR")],
+    "Chigaya Bakery": [("Instagram", "https://www.instagram.com/chigaya_morishita/")],
+    "Boulangerie MAISON NOBU": [("Instagram", "https://www.instagram.com/maison_nobu/")],
+}
+
 NEARBY_LL = {"大衆魚酒場 渋田 江東区森下2-17-7": [35.6878837, 139.798953], "らーめん漢 江東区森下2-2-5": [35.6872647, 139.7984919], "セブンイレブン 江東区森下1-10-6": [35.687816999999995, 139.79689109999998], "ローソン 江東区森下1-16-10": [35.6881511, 139.7972658], "ファミリーマート 江東区森下2-17-6": [35.687910800000004, 139.7986856], "ローソン スリーエフ 江東区森下2-23-2": [35.6887754, 139.7983679], "セブンイレブン 江東区森下2-2-2": [35.6868519, 139.79849339999998], "まいばすけっと 森下駅南店": [35.6859914, 139.7982537], "オリンピック 森下店 江東区新大橋1-3-11": [35.6874588, 139.79384729999998], "まいばすけっと 森下万年橋通り店": [35.6857536, 139.7942496], "くすりの福太郎 森下駅前店": [35.6877116, 139.7980738], "すき家 江東区森下2-18-8": [35.68821, 139.7986626], "松屋 森下店 江東区森下2-17-1": [35.68762, 139.798521], "れんげ食堂Toshu 森下店": [35.685556, 139.798689], "Kogane Seimenjo 江東区新大橋3-3-5": [35.6876783, 139.7964269], "興隆菜館 江東区常盤2-12-11": [35.6852156, 139.7983236], "桃華 江東区森下2-17-3": [35.6877936, 139.7984428], "楽楽 江東区森下3-13-2": [35.685513, 139.802653], "Ramen Yoshidaya 江東区常盤2-10-6": [35.6856821, 139.7982874], "居酒屋 ろぼう 江東区新大橋3-9-7": [35.6881103, 139.7955678], "三代目まる天 森下店": [35.6898626, 139.79787], "Kaito Seafood Bar 江東区森下2-17-7": [35.6878837, 139.798953], "杉 江東区森下1-5-7": [35.6867891, 139.7982047], "すしBar 小路小路 江東区森下1-15-1": [35.688496, 139.797426], "三国屋 江東区新大橋2-16-5": [35.689651, 139.794392], "麺打処いいじま 江東区森下3-6-11": [35.687775699999996, 139.8020082], "洋食屋 もりもり 江東区森下1-5-8": [35.686782199999996, 139.7982111], "定食カフェ ラハン 江東区森下2-4-5": [35.6865484, 139.7989378], "モンブラン 森下店": [35.6881975, 139.7990958], "Aoneco 江東区森下1-10-7": [35.687852299999996, 139.79711179999998], "Bistro Chipie 江東区森下1-5-8": [35.6867302, 139.79820469999999], "piquant gonno bakery market 江東区森下1-11-7": [35.6875096, 139.7973388], "Chigaya Bakery 江東区森下3-5-11": [35.6876619, 139.8004159], "Boulangerie MAISON NOBU 江東区森下3-14-1": [35.6857153, 139.80275269999998], "アスランドリー 森下店": [35.6897896, 139.7979341], "LiLLi Wash 江東区菊川1-2-7": [35.6901237, 139.8005197], "コインランドリー ピエロ 江東区森下3-11-12": [35.6856776, 139.8018983]}
 
 
@@ -1034,7 +1051,7 @@ def build_nearby():
         out += f"""<div class="place" id="n{i}"><h3>{name_html(zh, ja, kana)}</h3>
 <p>距离约 {dist} 米 · {html.escape(hours)}{('<br>🐔 <b>确认有非红肉、非海鲜选择</b>：' + html.escape(NONRED[zh])) if zh in NONRED else ''}{('<br>' + render(note)) if note else ''}</p>
 <div class="map"><iframe src="https://maps.google.com/maps?q={ll}&hl=zh-CN&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(zh)}"></iframe></div>
-<p class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query={qq}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={qq}&travelmode=walking" target="_blank" rel="noopener">步行导航</a></p></div>"""
+<p class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query={qq}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={qq}&travelmode=walking" target="_blank" rel="noopener">步行导航</a>{''.join(f' · <a href="{u}" target="_blank" rel="noopener">{l}</a>' for l, u in NEAR_LINKS.get(zh, []))}</p></div>"""
     out += "</section>"
     out += render("""<section class="card tips"><h2>💡 提示</h2><ul>
 <li>痛风：居酒屋、寿司、海鲜店多生鱼片、海胆、鱼子，少点这些；拉面别喝汤。牛肉饭、定食、中华料理比较容易选。</li>
