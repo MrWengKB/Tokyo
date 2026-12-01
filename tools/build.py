@@ -1317,6 +1317,12 @@ def build_index(order):
         out += "</ol></section>"
     out += render("""
 <section class="card">
+<h2>🏪 公寓附近</h2>
+<ul>
+<li><a href="spots/nearby.html">公寓附近的便利店、超市、餐厅</a>（500 米内；🐔 标出有非红肉、非海鲜选择的餐厅）</li>
+</ul>
+</section>
+<section class="card">
 <h2>🎫 门票</h2>
 <ul>
 <li>✅ <a href="spots/disney.html">[[disney]] 12/7 门票</a>（已购买）</li>
