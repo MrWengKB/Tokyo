@@ -1001,9 +1001,10 @@ def build_nearby():
     out += render("""<header class="top"><a href="../index.html#d12-2" class="back">← 返回行程</a></header>
 <main class="wrap">
 <h1>🏪 公寓附近的店</h1>
-<p class="lead">以すき家（すきや）森下店（もりしたてん）为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从すき家算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。</p>
+<p class="lead">以「@SUKIYA@」为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从すき家算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。</p>
 <section class="card"><h2>一览</h2><div class="tablewrap"><table class="near"><thead><tr><th>名称</th><th>类型</th><th>距离</th><th>营业时间</th></tr></thead><tbody>
 """)
+    out = out.replace("@SUKIYA@", name_html("すき家 森下店", "すき家 森下店", "すきや もりしたてん"))
     for i, (cat, zh, ja, kana, dist, hours, note, q) in enumerate(NEARBY):
         out += f'<tr><td><a href="#n{i}">{name_html(zh, ja, kana)}</a></td><td>{cat}</td><td>{dist} 米</td><td>{html.escape(hours)}</td></tr>'
     out += "</tbody></table></div></section>"
