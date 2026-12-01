@@ -28,8 +28,17 @@
       }
     });
   }
+  // 定时到下一个东京 23:59（东京固定 UTC+9，没有夏令时）
+  function scheduleNext() {
+    var nowMs = Date.now();
+    var t = new Date(nowMs + 9 * 3600000);           // 以 UTC 字段表示东京时间
+    var next = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 23, 59) - 9 * 3600000;
+    if (next <= nowMs) next += 86400000;
+    setTimeout(function () { refreshDays(); scheduleNext(); }, next - nowMs + 500);
+  }
   refreshDays();
-  setInterval(refreshDays, 30000);
+  scheduleNext();
+  // 手机休眠时定时器可能延后，回到页面时再检查一次
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshDays(); });
 
   var cd = document.getElementById("countdown");
