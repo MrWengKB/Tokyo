@@ -742,7 +742,7 @@ DAYS = [
     ("12/7", "周一", "[[disney]]", [("08:00", "disney"), ("21:00", "remind:puroland")]),
     ("12/8", "周二", "[[puroland]] · [[shinjuku]]", [("10:00", "puroland"), ("17:30", "shinjuku")]),
     ("12/9", "周三", "[[meijijingu]] · [[harajuku]]猫咖 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("15:30", "roppongi")]),
-    ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李，不安排活动。12:50 前把行李搬到楼下。"), ("13:00", "departure")]),
+    ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李（12:50 前把行李搬到楼下）"), ("13:00", "departure")]),
 ]
 
 
@@ -1108,7 +1108,7 @@ def build_index(order):
         out += f'<h2><span class="date">{date}</span><span class="wd">{wd}</span>{render(theme)}</h2><ol class="items">'
         for t, key in items:
             if key.startswith("note:"):
-                out += f'<li class="note"><div><span class="time">{t}</span><span class="name">{render(key[5:])}</span></div></li>'
+                out += f'<li class="note"><div><span class="time">{t}</span><span class="name">{render(key[5:])}</span><span class="arrow" aria-hidden="true"></span></div></li>'
                 continue
             if key.startswith("remind:"):
                 target = key.split(":", 1)[1]

@@ -49,11 +49,11 @@ h1 .jp, h2 .jp { font-size: 1em; }
 .day.past { opacity: .6; }
 .items { list-style: none; margin: 0; padding: 0; }
 .items li + li { border-top: 1px solid var(--line); }
-.items a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--ink); }
+.items a { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; color: var(--ink); }
 .items a:hover { background: #fdfbf8; text-decoration: none; }
 .time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; min-width: 3em; }
 .name { flex: 1; }
-.arrow { color: var(--muted); font-size: 1.4rem; }
+.arrow { color: var(--muted); font-size: 1.4rem; width: .6em; flex: none; align-self: center; }
 .warn { display: inline-block; margin-left: 6px; font-size: .72rem; background: #fff3e0; color: var(--warn); border-radius: 6px; padding: 0 6px; vertical-align: 2px; }
 
 /* 详情页 */
@@ -126,4 +126,4 @@ h1 { line-height: 1.6; }
 .pack.nice h2 { color: #1f7a4d; }
 .pack.opt h2 { color: var(--muted); }
 .resetbtn { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
-.items li.note > div { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #f5f9f6; }
+.items li.note > div { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; background: #f5f9f6; }
