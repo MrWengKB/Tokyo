@@ -1122,9 +1122,9 @@ def build_index(order):
 <h2>🎫 门票</h2>
 <ul>
 <li>✅ <a href="spots/disney.html">[[disney]] 12/7 门票</a>（已购买）</li>
-<li>12/2 晚上：<a href="spots/skytree.html">[[skytree]][[tembo]]时段票</a></li>
-<li>12/3 晚上：<a href="spots/cruise.html">[[asakusa]] → [[odaiba]]船票</a></li>
-<li>12/7 晚上：<a href="spots/puroland.html">[[puroland]]门票</a>（营业日请提前确认）</li>
+<li><a href="spots/skytree.html">[[skytree]][[tembo]] 12/3 时段票</a>（12/2 晚上买）</li>
+<li><a href="spots/cruise.html">[[asakusa]] → [[odaiba]] 12/4 船票</a>（12/3 晚上买）</li>
+<li><a href="spots/puroland.html">[[puroland]] 12/8 门票</a>（12/7 晚上买，营业日请提前确认）</li>
 </ul>
 <p>前一晚 21:00 前买好，买之前看清取消规定。</p>
 </section>
