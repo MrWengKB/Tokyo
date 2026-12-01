@@ -359,6 +359,7 @@ SPOTS = {
         ],
         "open": ["Klook 专车：12/2 16:00 接机。"],
         "check": "✅ 专车已预订（Klook，16:00 接机）",
+        "image": ("https://res.klook.com/image/upload/v1711336783/transfer_admin/hlk1yy3yuzfu63kzlacq.jpg", "Klook 接机会合说明"),
         "ticket": (False, ["专车已预订，无需另外买票。", "备用（万一专车出问题）：[[limo]]到[[tcat]]（成人 3,100 日元，儿童半价），再打车约 10 分钟到公寓。"]),
         "links": [("成田机场官网", "https://www.narita-airport.jp/"), ("利木津巴士（备用）", "https://www.limousinebus.co.jp/")],
         "tips": ["机舱里多走动、多喝水，痛风患者避免脱水。", "抵达当晚别排行程，附近吃饭、早点休息。", "交通卡在东京任何车站的售票机都能用现金充值。"],
@@ -1045,6 +1046,10 @@ def build_spot(key, idx, order):
 <p>{render(pdesc)}</p>
 <div class="map"><iframe src="{embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(plain(pname))}"></iframe></div>
 {addr_html}<p class="maplinks"><a href="{search_url}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="{nav_url}" target="_blank" rel="noopener">导航到这里</a></p></div>""")
+    img_html = ""
+    if s.get("image"):
+        iu, ia = s["image"]
+        img_html = f'<section class="card"><h2>🖼️ {ia}</h2><a href="{iu}" target="_blank" rel="noopener"><img class="photo" src="{iu}" alt="{ia}" loading="lazy"></a><p class="note-small">点图片可放大。图片从 Klook 载入，需联网。</p></section>'
     places_html = '<section class="card"><h2>📍 地点</h2>' + "".join(blocks) + "</section>"
     if has_apt:
         places_html += f'<script type="application/json" id="apt-enc">{apartment_blob()}</script>'
@@ -1077,6 +1082,7 @@ def build_spot(key, idx, order):
 <p class="when">{date}（{wd}）· {s['when'].split('）', 1)[-1] if '）' in s['when'] else s['when']}</p>
 <h1>{render(s['title'])}</h1>
 <p class="lead">{render(s['summary'])}</p>
+{img_html}
 {places_html}
 <section class="card"><h2>🚇 换乘指引</h2>{ul(s['transit'])}</section>
 <section class="card"><h2>🚕 出租车上下车点</h2>{ul(s['taxi'])}</section>
