@@ -977,7 +977,7 @@ NEARBY = [
     ("和食・居酒屋", "三国屋（荞麦面）", "そば処 三国屋", "そばどころ みくにや", 418, "11:30–14:00、17:00–22:00（周日休）", "", "三国屋 江東区新大橋2-16-5"),
     ("西餐", "Mont Blanc 森下店（汉堡排）", "モンブラン 森下店", "モンブラン もりしたてん", 39, "11:00–14:30、17:00–21:00（周一、周二、周日休；遇公众假期照常营业，次日补休）", "1979 年创业的老字号洋食店，招牌是厚汉堡排，中午常排队。", "モンブラン 森下店"),
     ("西餐", "Aoneco（意大利菜）", None, None, 146, "17:00–23:30", "", "Aoneco 江東区森下1-10-7"),
-    ("西餐", "Bistro Chipie（法国菜）", None, None, 170, "17:00–23:00（周一休）", "", "Bistro Chipie 江東区森下1-5-8"),
+    ("西餐", "Bistro Chipie（法国菜）", None, None, 170, "17:00–24:00（周一休）", "", "Bistro Chipie 江東区森下1-5-8"),
     ("面包・咖啡", "piquant（gonno bakery market）", None, None, 143, "8:00–16:00（周四休）", "早餐买面包很方便。", "piquant gonno bakery market 江東区森下1-11-7"),
     ("面包・咖啡", "Chigaya Bakery", None, None, 170, "10:00–18:00", "", "Chigaya Bakery 江東区森下3-5-11"),
     ("面包・咖啡", "Boulangerie MAISON NOBU", None, None, 462, "9:00–18:00（周一至周三休）", "", "Boulangerie MAISON NOBU 江東区森下3-14-1"),
@@ -998,6 +998,7 @@ NONRED = {
     "桃华": "炸鸡块（鶏の唐揚げ）550 日元、香辣葱酱炸鸡（鶏唐揚げピリ辛ネギソース）730 日元、糖醋炸鸡（鶏唐揚げ甘酢あん）730 日元",
     "Kogane 制面所 森下店（讃岐乌冬）": "鸡肉天妇罗（鶏天）、釜玉乌冬（拌生蛋）、温泉蛋乌冬（温玉ぶっかけ）、卤蛋天妇罗、蔬菜天妇罗（野菜かき揚げ、なんきん）、甜豆皮（おあげさん）",
     "Aoneco（意大利菜）": "披萨（玛格丽特、四种奶酪）、番茄意面（ポモドーロ）、蔬菜沙拉、番茄奶酪（カプレーゼ）、奶酪拼盘、薯条等；另有烤鸭胸。痛风：鸡肝酱（鶏白レバーのペースト）嘌呤很高，别点。菜单按季节更换",
+    "Bistro Chipie（法国菜）": "芥末烤鸡配奶油酱（大山鶏のマスタード焼き）1,350 日元；沙拉、胡萝卜丝沙拉、腌菜、三种薯类冻（お芋のテリーヌ）、奶酪拼盘",
     "三国屋（荞麦面）": "午餐套餐有亲子丼（親子丼）、炸鸡块（若鶏唐揚げのおろしポン酢）、南蛮炸鸡（若鶏南蛮唐揚げ），各 950 日元，附荞麦面或乌冬面和小菜",
 }
 
@@ -1018,6 +1019,7 @@ NEAR_LINKS = {
     "定食咖啡馆 Rahan": [("Instagram", "https://www.instagram.com/rahan_morishita/")],
     "Ramen 汉": [("Instagram", "https://www.instagram.com/ramenkan/")],
     "Kogane 制面所 森下店（讃岐乌冬）": [("官网菜单", "https://www.koganeseimensyo.com/meal.html")],
+    "Bistro Chipie（法国菜）": [("官网", "https://bistro-chipie.com/"), ("Instagram", "https://www.instagram.com/bistro_chipie/")],
     "Mont Blanc 森下店（汉堡排）": [("官网", "https://monburan.co.jp/montblanc-morishita/"), ("LINE", "https://lin.ee/heRPNS9"), ("Instagram", "https://www.instagram.com/monburan_official/")],
     "Chigaya Bakery": [("Instagram", "https://www.instagram.com/chigaya_morishita/")],
     "Boulangerie MAISON NOBU": [("Instagram", "https://www.instagram.com/maison_nobu/")],
