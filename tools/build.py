@@ -987,8 +987,7 @@ NEARBY = [
 # 有非红肉、非海鲜选择的店（只列有资料的）：zh 名 -> 说明
 NONRED = {
     "すき家（牛肉饭）": "鸡肉碎盖饭（とりそぼろ丼），也有儿童版",
-    "松屋（牛肉饭・定食）": "鸡肉菜为期间限定（看菜名有没有「鶏」字）",
-    "Renge 食堂 Toshu（中华定食）": "鸡肉类中华菜（如炸鸡块）",
+    "Renge 食堂 Toshu（中华定食）": "天津饭（蛋）；也常有炸鸡块类定食",
     "麺打処いいじま（荞麦面）": "荞麦面（汤底是鲣鱼高汤）",
 }
 
@@ -1014,12 +1013,12 @@ def build_nearby():
     out += render("""<header class="top"><a href="../index.html#d12-2" class="back">← 返回行程</a></header>
 <main class="wrap">
 <h1>🏪 公寓附近的店</h1>
-<p class="lead">以「@SUKIYA@」为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从すき家算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。标 🐔 的店有不是红肉、也不是海鲜的选择，例如鸡肉（只标有资料可查的店）。</p>
+<p class="lead">以「@SUKIYA@」为中心，约 500 米内的便利店、超市、药妆店、餐厅和投币洗衣店。距离是从すき家算起的直线距离，营业时间以店家为准（资料整理自 Google 地图）。标 🐔 的店已确认有不是红肉、也不是海鲜的选择（例如鸡肉、蛋）；没有标的店不代表没有，只是还没有资料。</p>
 <section class="card"><h2>一览</h2><div class="tablewrap"><table class="near"><thead><tr><th>名称</th><th>类型</th><th>距离</th><th>营业时间</th></tr></thead><tbody>
 """)
     out = out.replace("@SUKIYA@", name_html("すき家 森下店", "すき家 森下店", "すきや もりしたてん"))
     for i, (cat, zh, ja, kana, dist, hours, note, q) in enumerate(NEARBY):
-        mark = ' <span class="nr" title="有非红肉、非海鲜选择">🐔</span>' if zh in NONRED else ''
+        mark = ' <span class="nr" title="确认有非红肉、非海鲜选择">🐔</span>' if zh in NONRED else ''
         out += f'<tr><td><a href="#n{i}">{name_html(zh, ja, kana)}</a>{mark}</td><td>{cat}</td><td>{dist} 米</td><td>{html.escape(hours)}</td></tr>'
     out += "</tbody></table></div></section>"
     cur = None
@@ -1033,7 +1032,7 @@ def build_nearby():
         lat, lng = NEARBY_LL[q]
         ll = f"{lat:.6f},{lng:.6f}"
         out += f"""<div class="place" id="n{i}"><h3>{name_html(zh, ja, kana)}</h3>
-<p>距离约 {dist} 米 · {html.escape(hours)}{('<br>🐔 <b>有非红肉、非海鲜选择</b>：' + html.escape(NONRED[zh])) if zh in NONRED else ''}{('<br>' + render(note)) if note else ''}</p>
+<p>距离约 {dist} 米 · {html.escape(hours)}{('<br>🐔 <b>确认有非红肉、非海鲜选择</b>：' + html.escape(NONRED[zh])) if zh in NONRED else ''}{('<br>' + render(note)) if note else ''}</p>
 <div class="map"><iframe src="https://maps.google.com/maps?q={ll}&hl=zh-CN&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="地图：{html.escape(zh)}"></iframe></div>
 <p class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query={qq}" target="_blank" rel="noopener">在 Google 地图打开</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={qq}&travelmode=walking" target="_blank" rel="noopener">步行导航</a></p></div>"""
     out += "</section>"
