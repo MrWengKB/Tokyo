@@ -129,7 +129,12 @@
         '<dt>司机</dt><dd>' + esc(info.driver) + '</dd>' +
         (info.tel ? '<dt>联络</dt><dd><a class="wa" href="https://wa.me/' + esc(String(info.tel).replace(/\D/g, '')) + '" target="_blank" rel="noopener">WhatsApp</a> ' + esc(info.phone) + ' <button class="copy" type="button" data-copy="' + esc(info.tel) + '">复制</button></dd>' : '') +
         '<dt>车牌</dt><dd>' + esc(info.plate) + '</dd>' +
-        '<dt>车辆</dt><dd>' + esc(info.vehicle) + '</dd></dl>' +
+        '<dt>车辆</dt><dd>' + esc(info.vehicle) + '</dd>' +
+        (info.operator ? '<dt>营运公司</dt><dd>' + esc(info.operator) + '</dd>' : '') +
+        (info.op_tel ? '<dt>公司电话</dt><dd>' + esc(info.op_phone) + ' <button class="copy" type="button" data-copy="' + esc(info.op_tel) + '">复制</button></dd>' : '') +
+        (info.op_email ? '<dt>公司邮箱</dt><dd><a href="mailto:' + esc(info.op_email) + '">' + esc(info.op_email) + '</a></dd>' : '') +
+        (info.wechat ? '<dt>微信</dt><dd>' + esc(info.wechat) + ' <button class="copy" type="button" data-copy="' + esc(info.wechat) + '">复制</button></dd>' : '') +
+        '</dl>' +
         (info.photo ? '<img class="photo" src="' + info.photo + '" alt="专车照片">' : '') +
         '<p class="maplinks"><a href="#" class="relock">锁上</a></p>';
     }
