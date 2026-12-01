@@ -546,7 +546,7 @@ SPOTS = {
         "check": "✅ 12/5（周六）开放",
         "ticket": (True, ["[[cityview]]需要买票（官网可选日期，约 2,000 日元起）；灯饰免费。"]),
         "links": [("六本木新城", "https://www.roppongihills.com/"), ("东京城市观景台", "https://tcv.roppongihills.com/"), ("东京中城", "https://www.tokyo-midtown.com/")],
-        "tips": ["这是最后一晚，第二天上午行程轻松，13:00 才坐专车去机场。", "圣诞市集主要卖德式香肠和热红酒，痛风患者少吃加工肉，别喝酒，可以选热巧克力。", "拍东京塔加灯饰的最佳位置在朝日电视台（テレビ朝日・テレビあさひ）前一带。"],
+        "tips": ["这是最后一晚，第二天上午只在公寓收拾行李，13:00 专车来接。", "圣诞市集主要卖德式香肠和热红酒，痛风患者少吃加工肉，别喝酒，可以选热巧克力。", "拍东京塔加灯饰的最佳位置在朝日电视台（テレビ朝日・テレビあさひ）前一带。"],
     },
     "eastgarden": {
         "title": "[[eastgarden]]",
@@ -742,7 +742,7 @@ DAYS = [
     ("12/7", "周一", "[[disney]]", [("08:00", "disney"), ("21:00", "remind:puroland")]),
     ("12/8", "周二", "[[puroland]] · [[shinjuku]]", [("10:00", "puroland"), ("17:30", "shinjuku")]),
     ("12/9", "周三", "[[meijijingu]] · [[harajuku]]猫咖 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("15:30", "roppongi")]),
-    ("12/10", "周四", "[[monzen]] · 回程", [("09:00", "monzen"), ("13:00", "departure")]),
+    ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李，不安排活动。12:50 前把行李搬到楼下。"), ("13:00", "departure")]),
 ]
 
 
@@ -971,7 +971,7 @@ def spot_order():
     order = []
     for date, wd, theme, items in DAYS:
         for t, key in items:
-            if key.startswith("remind:"):
+            if key.startswith(("remind:", "note:")):
                 continue
             order.append((date, wd, t, key))
     return order
@@ -1044,7 +1044,7 @@ def build_spot(key, idx, order):
         keys = [k for _, k in d_items]
         if key in keys:
             later = keys[keys.index(key) + 1:]
-            spots_after = [k for k in later if not k.startswith("remind:")]
+            spots_after = [k for k in later if not k.startswith(("remind:", "note:"))]
             rems = [k.split(":", 1)[1] for k in later if k.startswith("remind:")]
             if rems and not spots_after:
                 remind_html = '<section class="card remindcard"><h2>🎫 今晚记得买明天的票</h2><ul>' + "".join(
@@ -1107,6 +1107,9 @@ def build_index(order):
         out += f'<section class="day" id="{did}" data-date="2026-{int(date.split("/")[0]):02d}-{int(date.split("/")[1]):02d}">'
         out += f'<h2><span class="date">{date}</span><span class="wd">{wd}</span>{render(theme)}</h2><ol class="items">'
         for t, key in items:
+            if key.startswith("note:"):
+                out += f'<li class="note"><div><span class="time">{t}</span><span class="name">{render(key[5:])}</span></div></li>'
+                continue
             if key.startswith("remind:"):
                 target = key.split(":", 1)[1]
                 out += f'<li class="remind"><a href="spots/{target}.html"><span class="time">{t}</span><span class="name">{render(REMINDERS[target])}</span><span class="arrow">›</span></a></li>'
