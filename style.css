@@ -143,3 +143,5 @@ table.near th, table.near td { border-bottom: 1px solid var(--line); padding: 6p
 table.near th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 table.near td:nth-child(3) { white-space: nowrap; }
 .items li.linkrow a { background: #f2f6fb; }
+.items li.orrow > div { padding: 10px 16px; background: #fffaf1; border-top: 1px dashed #f0c98a; font-weight: 700; }
+.items li.orrow .or { display: inline-block; font-size: .75rem; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 6px; margin-right: 8px; vertical-align: 2px; }

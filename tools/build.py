@@ -111,6 +111,22 @@ NAMES = {
     "kahaku": ("国立科学博物馆", "国立科学博物館", "こくりつかがくはくぶつかん"),
     "ameyoko": ("阿美横町", "アメ横", "アメよこ"),
     "rikugien": ("六义园", "六義園", "りくぎえん"),
+    "yokohama": ("横滨", "横浜", "よこはま"),
+    "shinkansen": ("东海道新干线", "東海道新幹線", "とうかいどうしんかんせん"),
+    "shinyokohama": ("新横滨站", "新横浜駅", "しんよこはまえき"),
+    "blueline": ("横滨地铁蓝线", "横浜市営地下鉄ブルーライン", "よこはましえいちかてつブルーライン"),
+    "sakuragicho": ("樱木町站", "桜木町駅", "さくらぎちょうえき"),
+    "aircabin": ("横滨空中缆车", "YOKOHAMA AIR CABIN", None),
+    "ungapark": ("运河公园站", "運河パーク駅", "うんがパークえき"),
+    "akarenga": ("横滨红砖仓库", "横浜赤レンガ倉庫", "よこはまあかレンガそうこ"),
+    "akaikutsu": ("红鞋观光巴士", "あかいくつ", None),
+    "yamashitapark": ("山下公园", "山下公園", "やましたこうえん"),
+    "hikawamaru": ("冰川丸", "氷川丸", "ひかわまる"),
+    "marinetower": ("横滨海洋塔", "横浜マリンタワー", "よこはまマリンタワー"),
+    "chukagai": ("横滨中华街", "横浜中華街", "よこはまちゅうかがい"),
+    "ishikawacho": ("石川町站", "石川町駅", "いしかわちょうえき"),
+    "keihintohoku": ("JR京滨东北线", "JR京浜東北線", "ジェイアールけいひんとうほくせん"),
+    "tokaidoline": ("JR东海道线", "JR東海道線", "ジェイアールとうかいどうせん"),
     "rikugienshomon": ("六义园正门", "六義園 正門", "りくぎえん せいもん"),
     "komagomest": ("驹込站", "駒込駅", "こまごめえき"),
     "okachimachist": ("御徒町站", "御徒町駅", "おかちまちえき"),
@@ -261,6 +277,19 @@ RUBY_OVERRIDE = {
     "yamanote": [("JR", None), ("山手線", "やまのてせん")],
     "slplaza": [("新橋駅前", "しんばしえきまえ"), ("SL", None), ("広場", "ひろば")],
     "hakuhinkan": [("博品館", "はくひんかん"), ("TOY PARK", None)],
+    "yokohama": [("横浜", "よこはま")],
+    "shinkansen": [("東海道新幹線", "とうかいどうしんかんせん")],
+    "shinyokohama": [("新横浜駅", "しんよこはまえき")],
+    "blueline": [("横浜市営地下鉄", "よこはましえいちかてつ"), ("ブルーライン", None)],
+    "sakuragicho": [("桜木町駅", "さくらぎちょうえき")],
+    "ungapark": [("運河", "うんが"), ("パーク", None), ("駅", "えき")],
+    "akarenga": [("横浜", "よこはま"), ("赤", "あか"), ("レンガ", None), ("倉庫", "そうこ")],
+    "hikawamaru": [("氷川丸", "ひかわまる")],
+    "marinetower": [("横浜", "よこはま"), ("マリンタワー", None)],
+    "chukagai": [("横浜中華街", "よこはまちゅうかがい")],
+    "ishikawacho": [("石川町駅", "いしかわちょうえき")],
+    "keihintohoku": [("JR", None), ("京浜東北線", "けいひんとうほくせん")],
+    "tokaidoline": [("JR", None), ("東海道線", "とうかいどうせん")],
 }
 
 
@@ -757,6 +786,94 @@ SPOTS = {
             "如果想看夜间点灯：17:00 出园后在附近吃晚饭，18:00 再进去。傍晚很冷，给老人和孩子多穿一件。",
         ],
     },
+    "shinkansen": {
+        "title": "坐新干线去[[yokohama]]",
+        "when": "12月6日（周日）09:30–11:00",
+        "map": "東京駅 東海道新幹線 中央乗換口",
+        "summary": "这是 12/6 的另一个选择，和原行程二选一，前一晚再决定。让孩子坐一次新干线：[[tokyost]]到[[shinyokohama]]只要约 20 分钟，再换地铁直达[[sakuragicho]]，从那里开始逛港口。只坐 2 段车、不用跑太多路，对膝盖也比较友好。",
+        "transit": [
+            "公寓 → [[tokyost]]：打车约 15 分钟，在[[yaesu]]下车，新干线检票口就在[[yaesu]]这一侧。",
+            "[[tokyost]] → [[shinyokohama]]：[[shinkansen]]的所有列车（のぞみ・ひかり・こだま）都停，约 20 分钟。[[tokyost]]是始发站，排队就有座。",
+            "[[shinyokohama]] → [[sakuragicho]]：跟着蓝色标志换乘[[blueline]]（往湘南台方向），不用换车，约 15 分钟。也可以打车约 20 分钟。",
+            "说明：只为去[[yokohama]]的话，坐JR普通电车更直接；坐新干线主要是让孩子体验一次。",
+        ],
+        "taxi": ["下车点：[[tokyost]][[yaesu]]出租车乘车处一带。", "[[shinyokohama]]也可以直接打车去[[sakuragicho]]。"],
+        "open": ["新干线班次很多，每隔几分钟一班，不用预约。"],
+        "check": "✅ 不用订票，当天在售票机买自由席",
+        "ticket": (True, [
+            "自由席：[[tokyost]] → [[shinyokohama]]成人 1,380 日元（已含车费）。指定席约 2,800 日元起。",
+            "6 岁、还没上小学的孩子免费，和大人坐同一排即可。",
+            "在[[tokyost]]的新干线售票机买票，可以选中文。地铁用交通卡刷卡。",
+        ]),
+        "links": [("横滨一日游参考行程（横滨观光官网）", "https://www.yokohamajapan.com/cn/tour-itineraries/detail.php?id=43")],
+        "tips": [
+            "自由席车厢在站台地上有标示（のぞみ 一般是 1–3 号车），在那里排队。",
+            "新干线和地铁站都有电梯，不用爬楼梯。只背小包，不用带行李。",
+        ],
+    },
+    "minatomirai": {
+        "title": "[[aircabin]] · [[akarenga]]",
+        "when": "12月6日（周日）11:00–13:30",
+        "map": "YOKOHAMA AIR CABIN 桜木町駅",
+        "summary": "在[[sakuragicho]]站前坐城市缆车，约 5 分钟飞过运河到[[ungapark]]，可以俯瞰整个港未来，孩子会很喜欢。车厢全部无障碍，坐着就行。下车后步行约 7 分钟到[[akarenga]]：100 多年历史的红砖仓库，里面有餐厅、咖啡馆和杂货店，适合在这里吃午饭。",
+        "transit": [
+            "[[sakuragicho]]东口出来，步行约 1 分钟就是缆车站。",
+            "[[ungapark]] → [[akarenga]]：步行约 7 分钟，平路。",
+            "→ [[yamashitapark]]：坐[[akaikutsu]]（周日约 15 分钟一班），或打车约 5 分钟。沿海边走约 15–20 分钟，也是平路，膝盖不舒服就坐车。",
+        ],
+        "taxi": ["上车点：[[akarenga]]前的广场旁边。"],
+        "open": ["缆车：10:00–22:00，不用预约；大风天可能停运。", "[[akarenga]]：1 号馆 10:00–19:00，2 号馆 11:00–20:00（餐厅时间各有不同）。"],
+        "check": "✅ 周日营业",
+        "ticket": (True, [
+            "缆车单程：成人 1,000 日元，儿童（3 岁到小学生）500 日元，6 岁孩子要买儿童票。在站内窗口或售票机买。",
+            "[[akarenga]]免费进入。",
+            "[[akaikutsu]]：成人 220 日元，儿童 110 日元，上车时刷交通卡。",
+        ]),
+        "links": [("横滨空中缆车介绍（横滨观光官网）", "https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=127"), ("红鞋观光巴士（横滨市交通局）", "https://www.city.yokohama.lg.jp/kotsu/bus/norikata/akaikutsu.html?lang=zh")],
+        "tips": [
+            "周日中午餐厅要排队，最好 11:30 前进去吃。",
+            "痛风：避开海鲜饭、生蚝、虾蟹，选意面、汉堡肉、咖喱等。",
+        ],
+    },
+    "yamashita": {
+        "title": "[[yamashitapark]] · [[marinetower]]（可选）",
+        "when": "12月6日（周日）13:45–15:15",
+        "map": "山下公園",
+        "summary": "沿着海边的平路公园，可以看船、喂鸽子、坐长椅休息，旁边停着一艘老客船[[hikawamaru]]。体力还够的话，可以过马路上[[marinetower]]：106 米高的观景台，天气好时能看到富士山。",
+        "transit": [
+            "从[[akarenga]]：坐[[akaikutsu]]或打车约 5 分钟。",
+            "→ [[chukagai]]：从[[marinetower]]步行约 5 分钟。",
+        ],
+        "taxi": ["上下车点：[[marinetower]]前的路边（[[yamashitapark]]对面）。"],
+        "open": ["[[yamashitapark]]：全天开放。", "[[marinetower]]：日间票 10:00 起，17:30 最后入场；每月有维护休馆日，去之前看一下官网。"],
+        "check": "✅ 公园全天开放；海洋塔请看当天是否休馆",
+        "ticket": (True, [
+            "[[yamashitapark]]免费。",
+            "[[marinetower]]（可选）：周末成人 1,200 日元，小学生和中学生 600 日元；未上学儿童的票价以官网为准。",
+        ]),
+        "links": [("横滨海洋塔官网", "https://marinetower.yokohama/")],
+        "tips": ["海边风大，下午会变冷，给老人和孩子多穿一件。", "公园里长椅很多，走一段就坐下歇一会儿。"],
+    },
+    "chinatown": {
+        "title": "[[chukagai]]：逛街和晚饭",
+        "when": "12月6日（周日）15:15–17:30",
+        "map": "横浜中華街",
+        "summary": "日本最大的中华街，有 600 多家中华料理店和杂货店，还有色彩鲜艳的关帝庙和妈祖庙。可以边走边吃肉包、小笼包、糖炒栗子，再早点吃晚饭回东京。",
+        "transit": [
+            "回公寓（最省力）：打车约 25 分钟到[[shinyokohama]]，坐新干线回[[tokyost]]（约 20 分钟），再打车约 15 分钟回公寓。",
+            "回公寓（不坐新干线）：从中华街西门步行约 5 分钟到[[ishikawacho]]，坐[[keihintohoku]]往大宫方向，不用换车直达[[tokyost]]（约 45 分钟，能坐着）；想快一点就在横滨站换[[tokaidoline]]（约 25 分钟）。到[[tokyost]]后打车约 15 分钟回公寓。",
+        ],
+        "taxi": ["中华街里面路窄、人多，不好打车，到外面的大马路（[[yamashitapark]]那一侧）上车。"],
+        "open": ["各店不同，大多约 11:00–21:00。"],
+        "check": "✅ 周日营业（下午人最多）",
+        "ticket": (False, ["免费逛。"]),
+        "links": [("横滨中华街官网", "https://www.chinatown.or.jp/")],
+        "tips": [
+            "痛风：避开海鲜、蟹黄小笼包、鱼翅、动物内脏和浓汤；选肉包、蔬菜、炒饭、炒面。",
+            "周日下午人很多，牵好孩子，看好财物。",
+            "早点吃晚饭，18:00 前出发回东京，晚上能早点休息，第二天是迪士尼。",
+        ],
+    },
     "monzen": {
         "title": "[[monzen]]：[[fudodo]]与[[tomioka]]",
         "when": "12月10日（周四）09:00–12:00",
@@ -803,6 +920,11 @@ DAYS = [
 
 
 # 每页的地点：(名称, 简介, Google 地图搜索词, 可复制地址或None)
+# 二选一的备选行程：首页在原行程下面显示“或者”
+ALT_DAYS = {
+    "12/6": ("坐新干线去[[yokohama]]一日游", [("09:30", "shinkansen"), ("11:00", "minatomirai"), ("13:45", "yamashita"), ("15:15", "chinatown")]),
+}
+
 APT = "__APT__"  # 公寓：名称、地址、地图都加密，输入密码后显示
 PLACES = {
     "arrival": [
@@ -905,6 +1027,23 @@ PLACES = {
     "rikugien": [
         ("[[rikugienshomon]]", "入口和售票处，打车在这里下车。", "六義園 正門", None),
         ("[[komagomest]]", "坐电车来回用，南口步行约 7 分钟。", "駒込駅", None),
+    ],
+    "shinkansen": [
+        ("[[tokyost]][[yaesu]]", "打车在这里下车，进站坐新干线。", "東京駅 八重洲中央口", None),
+        ("[[shinyokohama]]", "换乘[[blueline]]。", "新横浜駅", None),
+        ("[[sakuragicho]]", "东口出来就是缆车站。", "桜木町駅", None),
+    ],
+    "minatomirai": [
+        ("[[aircabin]]乘车处（[[sakuragicho]]前）", "在站前坐缆车。", "YOKOHAMA AIR CABIN 桜木町駅", None),
+        ("[[akarenga]]", "午饭和逛街。", "横浜赤レンガ倉庫", None),
+    ],
+    "yamashita": [
+        ("[[yamashitapark]]", "海边平路公园。", "山下公園", None),
+        ("[[marinetower]]", "可选：观景台。", "横浜マリンタワー", None),
+    ],
+    "chinatown": [
+        ("[[chukagai]]", "逛街和晚饭。", "横浜中華街", None),
+        ("[[ishikawacho]]", "不坐新干线时从这里回东京。", "石川町駅", None),
     ],
     "monzen": [
         ("[[monzenst]]", "1 号出口。", "門前仲町駅", None),
@@ -1190,6 +1329,8 @@ def spot_order():
             if key.startswith(("remind:", "note:", "link:")):
                 continue
             order.append((date, wd, t, key))
+        for t, key in ALT_DAYS.get(date, (None, []))[1]:
+            order.append((date, wd, t, key))
     return order
 
 
@@ -1347,7 +1488,14 @@ def build_index(order):
         did = "d" + date.replace("/", "-")
         out += f'<section class="day" id="{did}" data-date="2026-{int(date.split("/")[0]):02d}-{int(date.split("/")[1]):02d}">'
         out += f'<h2><span class="date">{date}</span><span class="wd">{wd}</span>{render(theme)}</h2><ol class="items">'
-        for t, key in items:
+        rows = list(items)
+        if date in ALT_DAYS:
+            rows.append(("", "or:" + ALT_DAYS[date][0]))
+            rows += ALT_DAYS[date][1]
+        for t, key in rows:
+            if key.startswith("or:"):
+                out += f'<li class="orrow"><div><span class="or">或者</span>{render(key[3:])}</div></li>'
+                continue
             if key.startswith("link:"):
                 _, page, label = key.split(":", 2)
                 out += f'<li class="linkrow"><a href="spots/{page}.html"><span class="time">{t}</span><span class="name">{render(label)}</span><span class="arrow">›</span></a></li>'
@@ -1386,6 +1534,7 @@ def build_index(order):
 <h2>⚠️ 出发前再确认</h2>
 <ul>
 <li><a href="spots/caretta.html">[[caretta]]今年办的是小型圣诞装饰（12/1–12/25）</a>，没有公布灯光秀；详情页有替代方案</li>
+<li>12/6 走原行程，还是<a href="spots/shinkansen.html">坐新干线去[[yokohama]]</a>（12/5 晚上决定）</li>
 <li>[[disney]] 12/7 的开园时间</li>
 <li>回程航班起飞时间（以机票为准）</li>
 </ul>
