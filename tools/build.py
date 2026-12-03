@@ -551,7 +551,7 @@ SPOTS = {
         "alt": [
             "【就近】[[slplaza]]：从[[caretta]]步行约 5 分钟。往年有蒸汽机车灯光配音乐的表演（17:00–23:00，免费），今年详情请现场确认。",
             "【就近】[[shiodome]]商务区其他大楼（如 1 区 B 街区）往年也有冬季灯饰，走路几分钟就到。",
-            "【已确认】[[midtown]]圣诞灯饰：11 月 26 日–12 月 25 日 17:00–23:00，免费。从[[shiodomest]]坐[[oedo]]到[[roppongist]]约 10 分钟。也可以移到 12/9 晚上，跟[[hills]]一起看。",
+            "【已确认】[[midtown]]圣诞灯饰：11 月 26 日–12 月 25 日 17:00–23:00，免费。从[[shiodomest]]坐[[oedo]]到[[roppongist]]约 10 分钟。",
             "【往年都有】[[nakadori]]的香槟金灯饰（往年 11 月中旬–2 月中旬）：从[[shiodome]]打车约 10 分钟，路很平，适合膝盖不好的家人。",
         ],
     },
@@ -616,20 +616,19 @@ SPOTS = {
         ],
     },
     "roppongi": {
-        "title": "[[hills]]、[[cityview]]、[[keyakizaka]]灯饰",
-        "when": "12月9日（周三）15:30–20:00",
+        "title": "[[hills]]、[[cityview]]",
+        "when": "12月9日（周三）15:30–17:00",
         "map": "六本木ヒルズ",
-        "summary": "16:00 左右上[[cityview]]看日落和[[tokyotower]]，天黑后去[[keyakizaka]]看约 400 米长的蓝白色灯饰（[[tokyotower]]就在灯饰尽头），再逛[[ooyane]]的德式圣诞市集。体力还够的话，步行约 10 分钟到[[midtown]]看圣诞灯饰。",
+        "summary": "上[[cityview]]看[[tokyotower]]和整个[[tokyo]]，[[tokyo]] 12 月初大约 16:30 日落，15:30 上去正好能看到日落。看完就回公寓，不等天黑后的灯饰：第二天 10:00 前要退房，今晚早点回去吃饭、收拾行李。",
         "transit": [
-            "回程：[[roppongist]]坐[[oedo]]（往[[daimon]]、[[ryogoku]]方向）直达[[morishita]]，约 20 分钟，免换乘。",
-            "[[hills]] ↔ [[midtown]]：步行约 10 分钟，或打车 3 分钟。",
+            "回程：[[roppongist]]坐[[oedo]]（往[[daimon]]、[[ryogoku]]方向）直达[[morishita]]，约 20 分钟，免换乘。也可以打车约 25 分钟。",
         ],
-        "taxi": ["下车点：[[hills]]的 [[metrohat]] 旁，或[[keyakizaka]]旁的出租车乘车处（Grand Hyatt Tokyo 附近）。"],
-        "open": ["[[cityview]]：约 10:00–22:00（以官网为准）。", "[[keyakizaka]]灯饰：2026 年 11 月 5 日–12 月 25 日，17:00–22:00（已确认，免费）。", "[[plaza66]]灯饰 17:00–24:00；[[mohri]]灯饰 17:00–23:00。", "圣诞市集（[[ooyane]]）：11 月 21 日–12 月 25 日，11:00–21:00。", "[[midtown]]圣诞灯饰：11/26–12/25，17:00–23:00（已确认）。"],
+        "taxi": ["下车点：[[hills]]的 [[metrohat]] 旁。"],
+        "open": ["[[cityview]]：约 10:00–22:00（以官网为准）。"],
         "check": "✅ 12/9（周三）开放",
-        "ticket": (True, ["[[cityview]]需要买票（官网可选日期，约 2,000 日元起）；灯饰免费。"]),
-        "links": [("六本木新城", "https://www.roppongihills.com/"), ("东京城市观景台", "https://tcv.roppongihills.com/"), ("东京中城", "https://www.tokyo-midtown.com/")],
-        "tips": ["这是最后一晚，第二天上午只在公寓收拾行李，10:00 前退房。", "圣诞市集主要卖德式香肠和热红酒，痛风患者少吃加工肉，别喝酒，可以选热巧克力。", "拍东京塔加灯饰的最佳位置在朝日电视台（テレビ朝日・テレビあさひ）前一带。"],
+        "ticket": (True, ["[[cityview]]需要买票（官网可选日期，约 2,000 日元起）。"]),
+        "links": [("六本木新城", "https://www.roppongihills.com/"), ("东京城市观景台", "https://tcv.roppongihills.com/")],
+        "tips": ["这是最后一晚：17:00 左右离开，回[[morishita]]附近吃晚饭，然后开始收拾行李。", "观景台里有长椅，可以坐着等日落。"],
     },
     "eastgarden": {
         "title": "[[eastgarden]]",
@@ -945,7 +944,7 @@ DAYS = [
         ("09:30", "same:shinkansen"), ("11:00", "same:minatomirai"), ("13:45", "same:yamashita"), ("15:15", "same:chinatown"),
         ("21:00", "remind:departure"),
     ]),
-    ("12/9", "周三", "[[meijijingu]] · [[harajuku]]猫咖与三丽鸥咖啡 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("12:00", "sanriocafe"), ("15:30", "roppongi")]),
+    ("12/9", "周三", "[[meijijingu]] · [[harajuku]]猫咖与三丽鸥咖啡 · [[roppongi]] · 收拾行李", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("12:00", "sanriocafe"), ("15:30", "roppongi"), ("17:30", "note:回公寓附近吃晚饭，开始收拾行李")]),
     ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李（10:00 前退房）"), ("10:00", "departure")]),
 ]
 
@@ -1012,10 +1011,7 @@ PLACES = {
         ("SANRIO CAFE 原宿店", "Sanrio 原宿店 3 楼。", "SANRIO CAFE 原宿店", "東京都渋谷区神宮前1-16-4"),
     ],
     "roppongi": [
-        ("[[cityview]]", "16:00 左右看日落和[[tokyotower]]。", "東京シティビュー", None),
-        ("[[keyakizaka]]", "17:00–22:00 点灯，蓝白色灯饰。", "六本木けやき坂通り", None),
-        ("[[ooyane]]", "德式圣诞市集。", "六本木ヒルズ 大屋根プラザ", None),
-        ("[[midtown]]", "步行约 10 分钟，也有圣诞灯饰。", "東京ミッドタウン", None),
+        ("[[cityview]]", "15:30 左右上去，看日落和[[tokyotower]]。", "東京シティビュー", None),
         ("[[roppongist]]", "坐[[oedo]]直达[[morishita]]。", "六本木駅", None),
     ],
     "eastgarden": [
