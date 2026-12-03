@@ -518,26 +518,28 @@ SPOTS = {
         "tips": ["12 月河上风很大，上甲板请穿厚外套、戴帽子。", "船上有座位和洗手间。"],
     },
     "odaiba": {
-        "title": "[[odaiba]]：海滨公园与[[gundam]]",
-        "when": "12月4日（周五）14:00–16:45",
+        "title": "[[odaiba]]：海滨公园、[[gundam]]与晚饭",
+        "when": "12月4日（周五）14:00–19:00",
         "map": "ダイバーシティ東京 プラザ",
-        "summary": "下船后在[[odaibapark]]看看[[liberty]]和[[rainbow]]。再坐[[yurikamome]] 1 站（或打车）到 DiverCity Tokyo Plaza，看[[gundam]]，商场里可以休息。",
+        "summary": "下船后在[[odaibapark]]看看[[liberty]]和[[rainbow]]。再坐[[yurikamome]] 1 站（或打车）到 DiverCity Tokyo Plaza，看[[gundam]]，商场里可以休息。晚饭就在 DiverCity 或旁边的商场里吃，吃完直接回公寓。",
         "transit": [
             "[[odaibapark]] → DiverCity Tokyo Plaza：步行约 15 分钟；膝盖不舒服就坐[[yurikamome]]从[[odaibaparkst]]到[[daibast]]，1 站。",
-            "去下一站：在[[daibast]]坐[[yurikamome]]往[[shinbashi]]方向，到[[shiodomest]]下车（约 15 分钟），直通[[caretta]]。",
+            "回公寓（最省力）：打车约 20–25 分钟，在 DiverCity 2 楼出租车乘车处上车。",
+            "回公寓（电车）：[[daibast]]坐[[yurikamome]]往[[shinbashi]]方向到[[shiodomest]]（约 15 分钟），换[[oedo]]往[[monzen]]方向直达[[morishita]]（约 15 分钟）。",
+            "（可选）还想去[[caretta]]看圣诞装饰：同样坐到[[shiodomest]]，车站直通[[caretta]]，看完再坐[[oedo]]回公寓。",
         ],
         "taxi": ["上车点：DiverCity Tokyo Plaza 2 楼巴士/出租车乘车处。"],
         "open": ["DiverCity Tokyo Plaza：商店 10:00–21:00。", "[[gundam]]：免费观看，白天与晚上有变身/灯光演出，场次以官网为准。"],
         "check": "✅ 12/4（周五）开放",
         "ticket": (False, ["免费参观；[[yurikamome]]用交通卡刷卡乘车。"]),
         "links": [("DiverCity Tokyo Plaza", "https://mitsui-shopping-park.com/divercity-tokyo/")],
-        "tips": ["这一带海鲜餐厅多，痛风患者避开虾头、鱼子、海胆，主食选面类或定食。"],
+        "tips": ["这一带海鲜餐厅多，痛风患者避开虾头、鱼子、海胆，主食选面类或定食。", "晚饭早点吃（17:30 左右），吃完就回去休息。"],
     },
     "caretta": {
-        "title": "[[caretta]]圣诞装饰（Caretta Christmas 2026）",
-        "when": "12月4日（周五）17:00–19:30",
+        "title": "（可选）[[caretta]]圣诞装饰",
+        "when": "12月4日（周五）可选：吃完晚饭还有体力再来",
         "map": "カレッタ汐留",
-        "summary": "今年办的是「Caretta Christmas 2026 〜TRUE COLORS〜」，地点在[[kamehiroba]]：三棵真的冷杉树挂满镜面球，灯串延伸到周围的植物，整个广场是香槟金色调，还有心形镜子拍照点。新闻稿没有提到往年那种大型灯光配音乐表演，规模可能比往年小，所以下面附了替代方案。看完可以上 46 楼免费的 SKY VIEW 看[[tokyobay]]夜景，在 46–47 楼餐厅吃晚饭。",
+        "summary": "可选：计划是在[[odaiba]]吃完晚饭就回公寓，还有体力才来这里。今年办的是「Caretta Christmas 2026 〜TRUE COLORS〜」，地点在[[kamehiroba]]：三棵真的冷杉树挂满镜面球，灯串延伸到周围的植物，整个广场是香槟金色调，还有心形镜子拍照点。新闻稿没有提到往年那种大型灯光配音乐表演，规模可能比往年小，所以下面附了替代方案。看完可以上 46 楼免费的 SKY VIEW 看[[tokyobay]]夜景。",
         "transit": [
             "[[yurikamome]] [[daibast]] → [[shiodomest]]，约 15 分钟，车站与[[caretta]]直通，不用出站走路。",
             "回程：[[caretta]]地下直通[[oedo]][[shiodomest]]，坐往[[monzen]]方向，直达[[morishita]]（约 15 分钟，免换乘）。",
@@ -933,7 +935,7 @@ SPOTS = {
 DAYS = [
     ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("17:00", "hotel"), ("", "link:nearby:🏪 公寓附近的便利店、超市、餐厅"), ("21:00", "remind:skytree")]),
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree"), ("21:00", "remind:cruise")]),
-    ("12/4", "周五", "[[asakusa]] · 游船 · [[odaiba]] · [[shiodome]]圣诞装饰", [("09:00", "asakusa"), ("13:00", "cruise"), ("14:00", "odaiba"), ("17:00", "caretta")]),
+    ("12/4", "周五", "[[asakusa]] · 游船 · [[odaiba]]与晚饭", [("09:00", "asakusa"), ("13:00", "cruise"), ("14:00", "odaiba"), ("可选", "caretta")]),
     ("12/5", "周六", "[[uenozoo]] · [[rikugien]]", [("09:30", "uenozoo"), ("14:00", "rikugien")]),
     ("12/6", "周日", "[[eastgarden]] · [[tokyost]] · [[nihonbashi]] · [[ginza]]", [("09:15", "eastgarden"), ("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza"), ("21:00", "remind:sanriocafe")]),
     ("12/7", "周一", "[[disney]]", [("08:00", "disney")]),
@@ -1571,7 +1573,6 @@ def build_index(order):
 <section class="card">
 <h2>⚠️ 出发前再确认</h2>
 <ul>
-<li><a href="spots/caretta.html">[[caretta]]今年办的是小型圣诞装饰（12/1–12/25）</a>，没有公布灯光秀；详情页有替代方案</li>
 <li>12/6 走原行程，还是<a href="spots/shinkansen.html">坐新干线去[[yokohama]]</a>（12/5 晚上决定；12/8 走另一个）</li>
 <li>[[disney]] 12/7 的开园时间</li>
 <li>回程航班起飞时间（以机票为准）</li>
