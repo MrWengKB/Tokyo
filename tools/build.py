@@ -507,43 +507,43 @@ SPOTS = {
     },
     "kinokuniya": {
         "title": "[[kinokuniya]]",
-        "when": "12月5日（周六）可选：10:00 开门",
+        "when": "12月9日（周三）可选：10:00 开门",
         "map": "紀伊國屋書店 新宿本店",
         "summary": "[[tokyo]]最有名的大型综合书店，地下 1 楼到 8 楼都是书。1 楼是新书、杂志和外文书（有免税柜台），4 楼艺术书，6 楼是童书和绘本，适合孩子。从公寓坐[[shinjukuline]]一趟车就到，不用换乘，适合灵活安排的这一天。",
         "transit": [
             "公寓 → [[morishita]]坐[[shinjukuline]]往新宿方向，直达[[shinjukusanchome]]（约 20 分钟，免换乘），B7 出口地下直通书店。",
             "回公寓：同路线返回。",
-            "也可以放在 12/9 下午：吃完 SANRIO CAFE 后从原宿打车约 10 分钟过来，再打车约 20 分钟去[[roppongi]]。",
+            "也可以放在 12/5 下午：吃完 SANRIO CAFE 后从原宿打车约 10 分钟过来，再打车约 20 分钟去[[roppongi]]。",
         ],
         "taxi": ["下车点：书店门口的新宿通り路边，离[[shinjukust]]东口步行约 3 分钟。"],
         "open": ["10:00–21:00，全年无休。"],
-        "check": "✅ 12/5（周六）营业",
+        "check": "✅ 12/9（周三）营业",
         "ticket": (False, ["免费逛；外文书和部分商品可以凭护照免税。"]),
         "links": [("纪伊国屋书店门店信息", "https://store.kinokuniya.co.jp/store/")],
         "tips": ["店里有电梯，楼层多，先定好要看的楼层再上去，少走路。", "午饭可以在地下 1 楼直通的地下街，或[[shinjukusanchome]]一带吃。"],
     },
     "cruise": {
         "title": "坐船：[[asakusa]] → [[odaiba]]",
-        "when": "12月5日（周六）可选：约 13:00 开船",
+        "when": "12月9日（周三）可选：约 13:00 开船",
         "map": "浅草 水上バス乗り場",
         "summary": "从[[asakusapier]]坐水上巴士到[[odaiba]]，约 55 分钟。沿[[sumidagawa]]穿过十几座桥，最后经过[[rainbow]]，全程坐着就能看风景。",
         "transit": [
             "从公寓：打车约 15 分钟到[[asakusapier]]；或[[oedo]] 2 站到[[kuramae]]，步行约 10 分钟。",
             "乘船处：[[azumabashi]]下游侧的[[asakusapier]]（台東区花川戸1-1-1），从[[asakusast]]（[[ginzaline]]）步行约 1 分钟。",
             "选项 A：[[tokyocruise]]（TOKYO CRUISE）的[[hotaluna]]或[[emeraldas]]，直达[[odaibapark]]。每天只有 1–2 班，船也有定期检修日，请先在官网查班次并预约。",
-            "选项 B：[[mizube]]的[[aocruise]]，2026 年 10 月 17 日起复航，主要在周三到周日运营，周六可以坐。",
+            "选项 B：[[mizube]]的[[aocruise]]，2026 年 10 月 17 日起复航，主要在周三到周日运营，周三可以坐。",
             "如果两家都没有合适的班次：坐[[tokyocruise]]的[[sumidaline]]到[[hinode]]，再转往[[odaiba]]的船。",
         ],
         "taxi": ["在[[odaibapark]]码头下船，台场景点之间步行或坐[[yurikamome]]即可。"],
         "open": ["[[tokyocruise]]：每天运营，但各船有检修日，以官网“本日运航状况”为准。", "[[mizube]]：主要周三到周日运营。"],
-        "check": "可选：周六有船，但班次少，要坐的话先预约",
+        "check": "可选：周三有船，但班次少，要坐的话先预约",
         "ticket": (True, ["需要买票，建议官网预约。参考价：[[asakusa]]→[[odaibapark]]成人约 2,000 日元，儿童半价（以官网为准）。"]),
         "links": [("TOKYO CRUISE（东京都观光汽船）", "https://www.suijobus.co.jp/"), ("东京水边线", "https://www.tokyo-park.or.jp/water/waterbus/")],
         "tips": ["12 月河上风很大，上甲板请穿厚外套、戴帽子。", "船上有座位和洗手间。"],
     },
     "odaiba": {
         "title": "[[odaiba]]：海滨公园、[[gundam]]与晚饭",
-        "when": "12月5日（周六）可选：14:00–19:00",
+        "when": "12月9日（周三）可选：14:00–19:00",
         "map": "ダイバーシティ東京 プラザ",
         "summary": "下船后在[[odaibapark]]看看[[liberty]]和[[rainbow]]。再坐[[yurikamome]] 1 站（或打车）到 DiverCity Tokyo Plaza，看[[gundam]]，商场里可以休息。晚饭就在 DiverCity 或旁边的商场里吃，吃完直接回公寓。",
         "transit": [
@@ -554,14 +554,14 @@ SPOTS = {
         ],
         "taxi": ["上车点：DiverCity Tokyo Plaza 2 楼巴士/出租车乘车处。"],
         "open": ["DiverCity Tokyo Plaza：商店 10:00–21:00。", "[[gundam]]：免费观看，白天与晚上有变身/灯光演出，场次以官网为准。"],
-        "check": "✅ 12/5（周六）开放",
+        "check": "✅ 12/9（周三）开放",
         "ticket": (False, ["免费参观；[[yurikamome]]用交通卡刷卡乘车。"]),
         "links": [("DiverCity Tokyo Plaza", "https://mitsui-shopping-park.com/divercity-tokyo/")],
         "tips": ["这一带海鲜餐厅多，痛风患者避开虾头、鱼子、海胆，主食选面类或定食。", "晚饭早点吃（17:30 左右），吃完就回去休息。"],
     },
     "caretta": {
         "title": "（可选）[[caretta]]圣诞装饰",
-        "when": "12月5日（周六）可选：吃完晚饭还有体力再来",
+        "when": "12月9日（周三）可选：吃完晚饭还有体力再来",
         "map": "カレッタ汐留",
         "summary": "可选：计划是在[[odaiba]]吃完晚饭就回公寓，还有体力才来这里。今年办的是「Caretta Christmas 2026 〜TRUE COLORS〜」，地点在[[kamehiroba]]：三棵真的冷杉树挂满镜面球，灯串延伸到周围的植物，整个广场是香槟金色调，还有心形镜子拍照点。新闻稿没有提到往年那种大型灯光配音乐表演，规模可能比往年小，所以下面附了替代方案。看完可以上 46 楼免费的 SKY VIEW 看[[tokyobay]]夜景。",
         "transit": [
@@ -583,7 +583,7 @@ SPOTS = {
     },
     "meijijingu": {
         "title": "[[meijijingu]]",
-        "when": "12月9日（周三）09:00–10:15",
+        "when": "12月5日（周六）09:00–10:15",
         "map": "明治神宮",
         "summary": "在大片森林中的神社参拜，早上空气最好、人最少。参道是碎石路，从[[harajuku]]口走到[[honden]]约 10–15 分钟，很费膝盖。",
         "transit": [
@@ -599,7 +599,7 @@ SPOTS = {
     },
     "harajuku": {
         "title": "Cat Cafe MOCHA Harajuku、[[takeshita]]、[[yoyogi]]",
-        "when": "12月9日（周三）10:30–12:00、13:30–15:00",
+        "when": "12月5日（周六）10:30–12:00、13:30–15:00",
         "map": "猫カフェ MOCHA 原宿店",
         "address": "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F",
         "summary": "Cat Cafe MOCHA Harajuku 在[[takeshita]]附近大楼的 4 楼，3 岁以上可以进，小学生及以下要家长陪同。12:00 去旁边的 SANRIO CAFE 吃午饭，饭后再慢慢逛[[takeshita]]，累了就去[[yoyogi]]或[[omotesando]]的咖啡馆坐坐。",
@@ -611,14 +611,14 @@ SPOTS = {
         ],
         "taxi": ["上车点：[[meijidori]]路边，或[[jingubashi]]前。周末[[takeshita]]里面车进不去。"],
         "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。", "[[takeshita]]商店约 10:00–20:00。"],
-        "check": "✅ 12/9（周三）开放（平日人比周末少）",
+        "check": "✅ 12/5（周六）开放（周末人多）",
         "ticket": (True, ["MOCHA：按 10 分钟计费，平日和周末价格不同，含饮料吧；可加点猫零食喂猫。现场付款。"]),
         "links": [("Cat Cafe MOCHA Harajuku", "https://catmocha.jp/en/shop/harajuku/"), ("竹下通官网", "https://www.takeshita-street.com/")],
         "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "[[takeshita]]人多时，老人可以在店里或咖啡馆坐着等。"],
     },
     "sanriocafe": {
         "title": "SANRIO CAFE 原宿店：午饭",
-        "when": "12月9日（周三）12:00–13:30",
+        "when": "12月5日（周六）12:00–13:30",
         "map": "SANRIO CAFE 原宿店",
         "summary": "[[takeshita]]上的 Sanrio 原宿店 3 楼。菜单都是三丽鸥角色造型，例如 Hello Kitty 汉堡、肉桂狗蛋糕卷和角色饮品；12/1–12/25 有圣诞限定菜单。1 楼卖周边，2 楼可以做贴布装饰，吃完可以顺便逛。",
         "transit": [
@@ -628,11 +628,11 @@ SPOTS = {
         ],
         "taxi": ["[[takeshita]]里面车进不去，到[[meijidori]]路边上下车。"],
         "open": ["11:00 开门；关门时间是 19:00 或 20:00，各处写法不同，以官网为准。"],
-        "check": "✅ 12/9（周三）营业，建议订位",
+        "check": "✅ 12/5（周六）营业，周末一定要订位",
         "ticket": (False, [
             "不用门票，按点的东西付钱。单品约 300–2,500 日元，每人至少点 1 样。",
             "订位：在 TableCheck 预约，每人加 800 日元座位费（小孩也算），4 人共 3,200 日元；用餐 90 分钟，迟到 15 分钟就会被取消。",
-            "不订位：直接去排自由席，人多时领号码牌。平日 11:00 一开门就去最稳，可以把猫咖挪到饭后。",
+            "不订位：直接去排自由席，人多时领号码牌。周末人多，没订到的话 11:00 一开门就去排，可以把猫咖挪到饭后。",
             "4 人派对套餐（每人 5,000 日元）和圣诞下午茶（每人 7,000 日元）只能网上预约，至少提前 2 天。",
         ]),
         "links": [("SANRIO CAFE 原宿店预约（TableCheck）", "https://www.tablecheck.com/shops/sanriocafe-harajuku/reserve")],
@@ -643,18 +643,18 @@ SPOTS = {
     },
     "roppongi": {
         "title": "[[hills]]、[[cityview]]",
-        "when": "12月9日（周三）15:30–17:00",
+        "when": "12月5日（周六）15:30–17:00",
         "map": "六本木ヒルズ",
-        "summary": "上[[cityview]]看[[tokyotower]]和整个[[tokyo]]，[[tokyo]] 12 月初大约 16:30 日落，15:30 上去正好能看到日落。看完就回公寓，不等天黑后的灯饰：第二天 10:00 前要退房，今晚早点回去吃饭、收拾行李。",
+        "summary": "上[[cityview]]看[[tokyotower]]和整个[[tokyo]]，[[tokyo]] 12 月初大约 16:30 日落，15:30 上去正好能看到日落。看完就回公寓附近吃晚饭，早点休息。",
         "transit": [
             "回程：[[roppongist]]坐[[oedo]]（往[[daimon]]、[[ryogoku]]方向）直达[[morishita]]，约 20 分钟，免换乘。也可以打车约 25 分钟。",
         ],
         "taxi": ["下车点：[[hills]]的 [[metrohat]] 旁。"],
         "open": ["[[cityview]]：约 10:00–22:00（以官网为准）。"],
-        "check": "✅ 12/9（周三）开放",
+        "check": "✅ 12/5（周六）开放",
         "ticket": (True, ["[[cityview]]需要买票（官网可选日期，约 2,000 日元起）。"]),
         "links": [("六本木新城", "https://www.roppongihills.com/"), ("东京城市观景台", "https://tcv.roppongihills.com/")],
-        "tips": ["这是最后一晚：17:00 左右离开，回[[morishita]]附近吃晚饭，然后开始收拾行李。", "观景台里有长椅，可以坐着等日落。"],
+        "tips": ["17:00 左右离开，回[[morishita]]附近吃晚饭。", "观景台里有长椅，可以坐着等日落。"],
     },
     "eastgarden": {
         "title": "[[eastgarden]]",
@@ -678,7 +678,7 @@ SPOTS = {
         "when": "12月6日（周日）11:30–13:30",
         "map": "東京キャラクターストリート",
         "summary": "[[ichibangai]]地下 1 楼的[[charastreet]]，集中了 Hello Kitty（[[sanrio]]）、[[pokemon]]、[[ghibli]]等官方商店，小孩会很开心。同一层有拉面街和各种餐厅。",
-        "transit": ["[[otemon]] → [[tokyost]][[yaesu]]：步行约 10–15 分钟，或打车 5 分钟。", "→ [[nihonbashi]]：步行约 10 分钟，或打车 5 分钟。"],
+        "transit": ["从公寓：打车约 15 分钟到[[tokyost]][[yaesu]]。", "→ [[nihonbashi]]：步行约 10 分钟，或打车 5 分钟。"],
         "taxi": ["上下车点：[[tokyost]][[yaesu]]出租车乘车处（[[yaesuchuo]]）。"],
         "open": ["[[charastreet]]：约 10:00–20:30，商店各有不同。"],
         "check": "✅ 每天营业",
@@ -707,10 +707,10 @@ SPOTS = {
         "transit": ["回程：打车约 15–20 分钟回公寓（最轻松）。", "地铁：[[ginza]]站 → [[hibiya]]到[[ningyocho]]，换乘不方便；建议打车。"],
         "taxi": ["⚠️ [[hokoten]]期间[[chuodori]]不能停车。上下车点选在[[harumidori]]（[[ginza4]]路口附近）或[[hakuhinkan]]所在的[[ginza8]]一侧。"],
         "open": ["[[hokoten]]：周六、周日、节假日 12:00–17:00（10–3 月）。", "[[hakuhinkan]]：约 11:00–20:00。", "[[tsutaya]]：10:30–21:00（不定期休息）。"],
-        "check": "✅ 12/6（周日）有[[hokoten]]；12/8（周二）没有",
+        "check": "✅ 12/6（周日）有[[hokoten]]",
         "ticket": (False, ["免费。"]),
         "links": [("博品馆", "https://www.hakuhinkan.co.jp/"), ("银座茑屋书店介绍（るるぶ）", "https://rurubu.jp/andmore/spot/80111941")],
-        "tips": ["[[hokoten]]路上没有长椅，累了就进百货大楼或咖啡馆坐坐。", "[[hakuhinkan]]（[[ginza8]]）到 GINZA SIX 步行约 5 分钟，平路；GINZA SIX 里坐电梯上 6 楼。", "如果改在 12/8（周二）：平日不封路，没有[[hokoten]]，在人行道上逛[[hakuhinkan]]和百货就好，打车可以直接停在门口。"],
+        "tips": ["[[hokoten]]路上没有长椅，累了就进百货大楼或咖啡馆坐坐。", "[[hakuhinkan]]（[[ginza8]]）到 GINZA SIX 步行约 5 分钟，平路；GINZA SIX 里坐电梯上 6 楼。"],
     },
     "disney": {
         "title": "[[disney]]（圣诞活动期间）",
@@ -837,9 +837,9 @@ SPOTS = {
     },
     "shinkansen": {
         "title": "坐新干线去[[yokohama]]",
-        "when": "12月6日（周日）09:30–11:00",
+        "when": "12月8日（周二）09:30–11:00",
         "map": "東京駅 東海道新幹線 中央乗換口",
-        "summary": "12/6 和 12/8 二选一：12/6 走原行程，12/8 就来[[yokohama]]；反过来也可以。让孩子坐一次新干线：[[tokyost]]到[[shinyokohama]]只要约 20 分钟，再换地铁直达[[sakuragicho]]，从那里开始逛港口。只坐 2 段车、不用跑太多路，对膝盖也比较友好。",
+        "summary": "让孩子坐一次新干线：[[tokyost]]到[[shinyokohama]]只要约 20 分钟，再换地铁直达[[sakuragicho]]，从那里开始逛港口。只坐 2 段车、不用跑太多路，对膝盖也比较友好。",
         "transit": [
             "公寓 → [[tokyost]]：打车约 15 分钟，在[[yaesu]]下车，新干线检票口就在[[yaesu]]这一侧。",
             "[[tokyost]] → [[shinyokohama]]：[[shinkansen]]的所有列车（のぞみ・ひかり・こだま）都停，约 20 分钟。[[tokyost]]是始发站，排队就有座。",
@@ -862,7 +862,7 @@ SPOTS = {
     },
     "minatomirai": {
         "title": "[[aircabin]] · [[akarenga]]",
-        "when": "12月6日（周日）11:00–13:30",
+        "when": "12月8日（周二）11:00–13:30",
         "map": "YOKOHAMA AIR CABIN 桜木町駅",
         "summary": "在[[sakuragicho]]站前坐城市缆车，约 5 分钟飞过运河到[[ungapark]]，可以俯瞰整个港未来，孩子会很喜欢。车厢全部无障碍，坐着就行。下车后步行约 7 分钟到[[akarenga]]：100 多年历史的红砖仓库，里面有餐厅、咖啡馆和杂货店，适合在这里吃午饭。",
         "transit": [
@@ -886,7 +886,7 @@ SPOTS = {
     },
     "yamashita": {
         "title": "[[yamashitapark]] · [[marinetower]]（可选）",
-        "when": "12月6日（周日）13:45–15:15",
+        "when": "12月8日（周二）13:45–15:15",
         "map": "山下公園",
         "summary": "沿着海边的平路公园，可以看船、喂鸽子、坐长椅休息，旁边停着一艘老客船[[hikawamaru]]。体力还够的话，可以过马路上[[marinetower]]：106 米高的观景台，天气好时能看到富士山。",
         "transit": [
@@ -905,7 +905,7 @@ SPOTS = {
     },
     "chinatown": {
         "title": "[[chukagai]]：逛街和晚饭",
-        "when": "12月6日（周日）15:15–17:30",
+        "when": "12月8日（周二）15:15–17:30",
         "map": "横浜中華街",
         "summary": "日本最大的中华街，有 600 多家中华料理店和杂货店，还有色彩鲜艳的关帝庙和妈祖庙。可以边走边吃肉包、小笼包、糖炒栗子，再早点吃晚饭回东京。",
         "transit": [
@@ -958,27 +958,19 @@ SPOTS = {
 DAYS = [
     ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("17:00", "hotel"), ("", "link:nearby:🏪 公寓附近的便利店、超市、餐厅"), ("21:00", "remind:skytree")]),
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree")]),
-    ("12/4", "周五", "[[asakusa]] · [[rikugien]] · [[ueno]]", [("09:00", "asakusa"), ("11:30", "rikugien"), ("13:15", "note:[[uenost]]吃午饭，逛上野丸井（OIOI）商场"), ("回程", "note:从丸井步行约 5 分钟到[[uenookachimachi]]，坐[[oedo]]直达[[morishita]]（约 10 分钟）；或打车约 20 分钟")]),
-    ("12/5", "周六", "灵活安排", [("", "note:当天再决定：可以坐电车直达新宿逛纪伊国屋书店，或去 12/4 没去成的游船和台场"), ("可选", "kinokuniya"), ("可选", "cruise"), ("可选", "odaiba"), ("可选", "caretta")]),
-    ("12/6", "周日", "[[eastgarden]] · [[tokyost]] · [[nihonbashi]] · [[ginza]]", [("09:15", "eastgarden"), ("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza"), ("21:00", "remind:sanriocafe")]),
+    ("12/4", "周五", "[[asakusa]] · [[rikugien]] · [[ueno]]", [("09:00", "asakusa"), ("11:30", "rikugien"), ("13:15", "note:[[uenost]]吃午饭，逛上野丸井（OIOI）商场"), ("回程", "note:从丸井步行约 5 分钟到[[uenookachimachi]]，坐[[oedo]]直达[[morishita]]（约 10 分钟）；或打车约 20 分钟"), ("21:00", "remind:sanriocafe")]),
+    ("12/5", "周六", "[[meijijingu]] · [[harajuku]]猫咖与三丽鸥咖啡 · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("12:00", "sanriocafe"), ("15:30", "roppongi"), ("17:30", "note:回公寓附近吃晚饭，早点休息")]),
+    ("12/6", "周日", "[[tokyost]] · [[nihonbashi]] · [[ginza]]", [("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza")]),
     ("12/7", "周一", "[[disney]]", [("08:00", "disney")]),
-    ("12/8", "周二", "12/6 没选的那个方案", [
-        ("", "opt:如果|12/6 去了[[yokohama]]：今天走原行程"),
-        ("09:15", "same:eastgarden"), ("11:30", "same:tokyostation"), ("13:30", "same:nihonbashi"), ("14:30", "same:ginza"),
-        ("", "opt:如果|12/6 走了原行程：今天坐新干线去[[yokohama]]"),
-        ("09:30", "same:shinkansen"), ("11:00", "same:minatomirai"), ("13:45", "same:yamashita"), ("15:15", "same:chinatown"),
-        ("21:00", "remind:departure"),
-    ]),
-    ("12/9", "周三", "[[meijijingu]] · [[harajuku]]猫咖与三丽鸥咖啡 · [[roppongi]] · 收拾行李", [("09:00", "meijijingu"), ("10:30", "harajuku"), ("12:00", "sanriocafe"), ("15:30", "roppongi"), ("17:30", "note:回公寓附近吃晚饭，开始收拾行李")]),
+    ("12/8", "周二", "坐新干线去[[yokohama]]一日游", [("09:30", "shinkansen"), ("11:00", "minatomirai"), ("13:45", "yamashita"), ("15:15", "chinatown"), ("21:00", "remind:departure")]),
+    ("12/9", "周三", "灵活安排 · 收拾行李", [("", "note:当天再决定：可以坐电车直达新宿逛纪伊国屋书店，或坐船去台场"), ("可选", "kinokuniya"), ("可选", "cruise"), ("可选", "odaiba"), ("可选", "caretta"), ("17:30", "note:回公寓附近吃晚饭，开始收拾行李")]),
     ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李（10:00 前退房）"), ("10:00", "departure")]),
 ]
 
 
 # 每页的地点：(名称, 简介, Google 地图搜索词, 可复制地址或None)
 # 二选一的备选行程：首页在原行程下面显示“或者”
-ALT_DAYS = {
-    "12/6": ("坐新干线去[[yokohama]]一日游", [("09:30", "shinkansen"), ("11:00", "minatomirai"), ("13:45", "yamashita"), ("15:15", "chinatown")]),
-}
+ALT_DAYS = {}
 
 APT = "__APT__"  # 公寓：名称、地址、地图都加密，输入密码后显示
 PLACES = {
@@ -1335,7 +1327,7 @@ REMINDERS = {
     "skytree": "🎫 买明天的票：[[skytree]][[tembo]] 16:00 左右的时段票（官网）。不买也行，当天 4 楼有当日票。",
     "cruise": "🎫 买明天的票：在官网查 13:00 左右[[asakusa]]→[[odaiba]]的船有没有空位，有就订；也可以明早到码头再买。",
     "departure": "🚕 考虑预订 12/10 专车（公寓 → [[narita]]，10:00 退房后出发），或决定改坐巴士、电车。",
-    "sanriocafe": "🍰 在 TableCheck 订 12/9（周三）12:00 SANRIO CAFE 原宿店 4 人的位子（每人座位费 800 日元）。",
+    "sanriocafe": "🍰 在 TableCheck 订 12/5（周六）12:00 SANRIO CAFE 原宿店 4 人的位子（每人座位费 800 日元）。",
 }
 
 # ---------------------------------------------------------------------------
@@ -1594,14 +1586,13 @@ def build_index(order):
 <li>✅ <a href="spots/disney.html">[[disney]] 12/7 门票</a>（已购买）</li>
 <li><a href="spots/skytree.html">[[skytree]][[tembo]] 12/3 时段票</a>（12/2 晚上买）</li>
 <li><a href="spots/cruise.html">[[asakusa]] → [[odaiba]] 12/4 船票</a>（12/3 晚上买）</li>
-<li><a href="spots/sanriocafe.html">SANRIO CAFE 原宿店 12/9 午饭订位</a>（建议 12/6 晚上订）</li>
+<li><a href="spots/sanriocafe.html">SANRIO CAFE 原宿店 12/5 午饭订位</a>（12/4 晚上订）</li>
 </ul>
 <p>前一晚 21:00 前买好，买之前看清取消规定。</p>
 </section>
 <section class="card">
 <h2>⚠️ 出发前再确认</h2>
 <ul>
-<li>12/6 走原行程，还是<a href="spots/shinkansen.html">坐新干线去[[yokohama]]</a>（12/5 晚上决定；12/8 走另一个）</li>
 <li>[[disney]] 12/7 的开园时间</li>
 <li>回程航班起飞时间（以机票为准）</li>
 </ul>
