@@ -597,22 +597,22 @@ SPOTS = {
         "tips": ["鞋底要厚、要防滑；膝盖不好的家人可以带登山杖。"],
     },
     "harajuku": {
-        "title": "Cat Cafe MOCHA Harajuku、[[takeshita]]、[[yoyogi]]",
+        "title": "Cat Cafe MOCHA Harajuku",
         "when": "12月9日（周三）12:30–15:00",
         "map": "猫カフェ MOCHA 原宿店",
         "address": "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F",
-        "summary": "Cat Cafe MOCHA Harajuku 在[[takeshita]]附近大楼的 4 楼，3 岁以上可以进，小学生及以下要家长陪同。在旁边的 SANRIO CAFE 吃完午饭再过来，然后慢慢逛[[takeshita]]，累了就去[[yoyogi]]或[[omotesando]]的咖啡馆坐坐。",
+        "summary": "Cat Cafe MOCHA Harajuku 在[[takeshita]]附近大楼的 4 楼，3 岁以上可以进，小学生及以下要家长陪同。在旁边的 SANRIO CAFE 吃完午饭再过来，累了就去[[yoyogi]]或[[omotesando]]的咖啡馆坐坐。",
         "transit": [
             "SANRIO CAFE → MOCHA：都在[[takeshita]]一带，步行约 3 分钟。",
             "注意：[[shinjuku]]和[[shibuyakoendori]]那两家 MOCHA Lounge 只接待 13 岁以上，别走错。",
             "→ [[kinokuniya]]：打车约 10 分钟；或从[[harajukust]]坐[[yamanote]] 2 站到[[shinjukust]]，东口步行约 3 分钟。",
         ],
         "taxi": ["上车点：[[meijidori]]路边，或[[jingubashi]]前。周末[[takeshita]]里面车进不去。"],
-        "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。", "[[takeshita]]商店约 10:00–20:00。"],
+        "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。"],
         "check": "✅ 12/9（周三）开放（平日人比周末少）",
         "ticket": (True, ["MOCHA：按 10 分钟计费，平日和周末价格不同，含饮料吧；可加点猫零食喂猫。现场付款。"]),
-        "links": [("Cat Cafe MOCHA Harajuku", "https://catmocha.jp/en/shop/harajuku/"), ("竹下通官网", "https://www.takeshita-street.com/")],
-        "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "[[takeshita]]人多时，老人可以在店里或咖啡馆坐着等。"],
+        "links": [("Cat Cafe MOCHA Harajuku", "https://catmocha.jp/en/shop/harajuku/")],
+        "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "原宿一带人多时，老人可以在店里或咖啡馆坐着等。"],
     },
     "sanriocafe": {
         "title": "SANRIO CAFE 原宿店：午饭",
@@ -1023,7 +1023,6 @@ PLACES = {
     ],
     "harajuku": [
         ("Cat Cafe MOCHA Harajuku", "4 楼，3 岁以上可进。", "猫カフェ MOCHA 原宿店", "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F"),
-        ("[[takeshita]]", "周末很挤，老人可以在店里坐着等。", "竹下通り", None),
         ("[[yoyogi]]", "累了可以来休息。", "代々木公園", None),
     ],
     "sanriocafe": [
