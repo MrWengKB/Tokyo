@@ -599,40 +599,39 @@ SPOTS = {
     },
     "harajuku": {
         "title": "Cat Cafe MOCHA Harajuku、[[takeshita]]、[[yoyogi]]",
-        "when": "12月5日（周六）12:30–15:00",
+        "when": "12月9日（周三）12:30–15:00",
         "map": "猫カフェ MOCHA 原宿店",
         "address": "東京都渋谷区神宮前1-14-25 クロスアベニュー原宿 4F",
         "summary": "Cat Cafe MOCHA Harajuku 在[[takeshita]]附近大楼的 4 楼，3 岁以上可以进，小学生及以下要家长陪同。在旁边的 SANRIO CAFE 吃完午饭再过来，然后慢慢逛[[takeshita]]，累了就去[[yoyogi]]或[[omotesando]]的咖啡馆坐坐。",
         "transit": [
             "SANRIO CAFE → MOCHA：都在[[takeshita]]一带，步行约 3 分钟。",
             "注意：[[shinjuku]]和[[shibuyakoendori]]那两家 MOCHA Lounge 只接待 13 岁以上，别走错。",
-            "去[[roppongi]]：打车约 15 分钟最轻松；地铁则从[[meijijingumaest]]坐[[chiyoda]]到[[nogizaka]]，步行到[[hills]]约 15 分钟（不推荐）。",
+            "回公寓：打车约 35–40 分钟最轻松；或从[[harajukust]]坐[[yamanote]] 2 站到[[shinjukust]]，换[[shinjukuline]]直达[[morishita]]。",
         ],
         "taxi": ["上车点：[[meijidori]]路边，或[[jingubashi]]前。周末[[takeshita]]里面车进不去。"],
         "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。", "[[takeshita]]商店约 10:00–20:00。"],
-        "check": "✅ 12/5（周六）开放（周末人多）",
+        "check": "✅ 12/9（周三）开放（平日人比周末少）",
         "ticket": (True, ["MOCHA：按 10 分钟计费，平日和周末价格不同，含饮料吧；可加点猫零食喂猫。现场付款。"]),
         "links": [("Cat Cafe MOCHA Harajuku", "https://catmocha.jp/en/shop/harajuku/"), ("竹下通官网", "https://www.takeshita-street.com/")],
         "tips": ["进店要洗手、消毒；别追猫、不能抱猫，提前跟孩子讲好规则。", "[[takeshita]]人多时，老人可以在店里或咖啡馆坐着等。"],
     },
     "sanriocafe": {
         "title": "SANRIO CAFE 原宿店：午饭",
-        "when": "12月5日（周六）10:45 排队，11:00–12:30 午饭",
+        "when": "12月9日（周三）11:00–12:30",
         "map": "SANRIO CAFE 原宿店",
         "summary": "[[takeshita]]上的 Sanrio 原宿店 3 楼。菜单都是三丽鸥角色造型，例如 Hello Kitty 汉堡、肉桂狗蛋糕卷和角色饮品；12/1–12/25 有圣诞限定菜单。1 楼卖周边，2 楼可以做贴布装饰，吃完可以顺便逛。",
         "transit": [
-            "从[[meijijingu]]：出[[jingubashi]]过马路，步行约 5 分钟。",
+            "从公寓：[[morishita]]坐[[shinjukuline]]到[[shinjukust]]（约 20 分钟），换[[yamanote]] 2 站到[[harajukust]]；或打车约 35–40 分钟，在[[meijidori]]路边下车。",
             "从 JR 原宿站[[takeshita]]口步行约 2–3 分钟。",
             "→ Cat Cafe MOCHA：步行约 3 分钟。",
         ],
         "taxi": ["[[takeshita]]里面车进不去，到[[meijidori]]路边上下车。"],
         "open": ["11:00 开门；关门时间是 19:00 或 20:00，各处写法不同，以官网为准。"],
-        "check": "✅ 12/5（周六）营业；网上订不到（TableCheck 只接受 12/6 以后），开门前去排自由席",
+        "check": "✅ 12/9（周三）营业，建议订位",
         "ticket": (False, [
             "不用门票，按点的东西付钱。单品约 300–2,500 日元，每人至少点 1 样。",
-            "12/5 网上订不到：TableCheck 只接受 12/6（周日）以后的预约。",
-            "订位（12/6 以后才能订）：在 TableCheck 预约，每人加 800 日元座位费（小孩也算），4 人共 3,200 日元；用餐 90 分钟，迟到 15 分钟就会被取消。",
-            "不订位：直接去排自由席，人多时领号码牌。12/5 是周六，人多：10:45 左右到，11:00 一开门就进；人多时领号码牌，等的时候可以先去旁边逛逛。",
+            "订位：在 TableCheck 预约，每人加 800 日元座位费（小孩也算），4 人共 3,200 日元；用餐 90 分钟，迟到 15 分钟就会被取消。",
+            "不订位：直接去排自由席，人多时领号码牌。平日 11:00 一开门就去最稳。",
             "4 人派对套餐（每人 5,000 日元）和圣诞下午茶（每人 7,000 日元）只能网上预约，至少提前 2 天。",
         ]),
         "links": [("SANRIO CAFE 原宿店预约（TableCheck）", "https://www.tablecheck.com/shops/sanriocafe-harajuku/reserve")],
@@ -959,11 +958,11 @@ DAYS = [
     ("12/2", "周三", "抵达[[tokyo]]", [("14:30", "arrival"), ("17:00", "hotel"), ("", "link:nearby:🏪 公寓附近的便利店、超市、餐厅"), ("21:00", "remind:skytree")]),
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree")]),
     ("12/4", "周五", "[[asakusa]] · [[rikugien]] · [[ueno]]", [("09:00", "asakusa"), ("11:30", "rikugien"), ("13:15", "note:[[uenost]]吃午饭，逛上野丸井（OIOI）商场"), ("回程", "note:从丸井步行约 5 分钟到[[uenookachimachi]]，坐[[oedo]]直达[[morishita]]（约 10 分钟）；或打车约 20 分钟")]),
-    ("12/5", "周六", "[[meijijingu]] · [[harajuku]]猫咖与三丽鸥咖啡 · [[roppongi]]", [("09:00", "meijijingu"), ("10:45", "sanriocafe"), ("12:30", "harajuku"), ("15:30", "roppongi"), ("17:30", "note:回公寓附近吃晚饭，早点休息")]),
+    ("12/5", "周六", "[[meijijingu]] · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "note:在[[harajuku]]、[[omotesando]]一带吃午饭、慢慢逛，累了就找咖啡馆坐坐"), ("15:30", "roppongi"), ("17:30", "note:回公寓附近吃晚饭，早点休息")]),
     ("12/6", "周日", "[[tokyost]] · [[nihonbashi]] · [[ginza]]", [("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza")]),
     ("12/7", "周一", "[[disney]]", [("08:00", "disney")]),
     ("12/8", "周二", "坐新干线去[[yokohama]]一日游", [("09:30", "shinkansen"), ("11:00", "minatomirai"), ("13:45", "yamashita"), ("15:15", "chinatown"), ("21:00", "remind:departure")]),
-    ("12/9", "周三", "灵活安排 · 收拾行李", [("", "note:当天再决定：可以坐电车直达新宿逛纪伊国屋书店，或坐船去台场"), ("可选", "kinokuniya"), ("可选", "cruise"), ("可选", "odaiba"), ("可选", "caretta"), ("17:30", "note:回公寓附近吃晚饭，开始收拾行李")]),
+    ("12/9", "周三", "[[harajuku]]猫咖与三丽鸥咖啡 · 收拾行李", [("11:00", "sanriocafe"), ("12:30", "harajuku"), ("下午", "note:回公寓休息、收拾行李，晚饭在公寓附近吃")]),
     ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李（10:00 前退房）"), ("10:00", "departure")]),
 ]
 
@@ -1327,7 +1326,7 @@ REMINDERS = {
     "skytree": "🎫 买明天的票：[[skytree]][[tembo]] 16:00 左右的时段票（官网）。不买也行，当天 4 楼有当日票。",
     "cruise": "🎫 买明天的票：在官网查 13:00 左右[[asakusa]]→[[odaiba]]的船有没有空位，有就订；也可以明早到码头再买。",
     "departure": "🚕 考虑预订 12/10 专车（公寓 → [[narita]]，10:00 退房后出发），或决定改坐巴士、电车。",
-    "sanriocafe": "🍰 在 TableCheck 订 12/5（周六）12:00 SANRIO CAFE 原宿店 4 人的位子（每人座位费 800 日元）。",
+    "sanriocafe": "🍰 在 TableCheck 订 12/9（周三）11:00 SANRIO CAFE 原宿店 4 人的位子（每人座位费 800 日元）。",
 }
 
 # ---------------------------------------------------------------------------
@@ -1585,8 +1584,7 @@ def build_index(order):
 <ul>
 <li>✅ <a href="spots/disney.html">[[disney]] 12/7 门票</a>（已购买）</li>
 <li><a href="spots/skytree.html">[[skytree]][[tembo]] 12/3 时段票</a>（12/2 晚上买）</li>
-<li><a href="spots/cruise.html">[[asakusa]] → [[odaiba]] 12/4 船票</a>（12/3 晚上买）</li>
-<li><a href="spots/sanriocafe.html">SANRIO CAFE 原宿店 12/5 午饭</a>（网上订不到，11:00 开门前去排队）</li>
+<li><a href="spots/sanriocafe.html">SANRIO CAFE 原宿店 12/9 11:00 午饭订位</a>（现在就能在 TableCheck 订）</li>
 </ul>
 <p>前一晚 21:00 前买好，买之前看清取消规定。</p>
 </section>
