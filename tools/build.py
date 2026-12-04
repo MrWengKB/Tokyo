@@ -507,13 +507,12 @@ SPOTS = {
     },
     "kinokuniya": {
         "title": "[[kinokuniya]]",
-        "when": "12月9日（周三）可选：10:00 开门",
+        "when": "12月9日（周三）15:00–17:00",
         "map": "紀伊國屋書店 新宿本店",
-        "summary": "[[tokyo]]最有名的大型综合书店，地下 1 楼到 8 楼都是书。1 楼是新书、杂志和外文书（有免税柜台），4 楼艺术书，6 楼是童书和绘本，适合孩子。从公寓坐[[shinjukuline]]一趟车就到，不用换乘，适合灵活安排的这一天。",
+        "summary": "[[tokyo]]最有名的大型综合书店，地下 1 楼到 8 楼都是书。1 楼是新书、杂志和外文书（有免税柜台），4 楼艺术书，6 楼是童书和绘本，适合孩子。逛完从书店地下直接进[[shinjukusanchome]]，坐[[shinjukuline]]一趟车回公寓，不用换乘。",
         "transit": [
-            "公寓 → [[morishita]]坐[[shinjukuline]]往新宿方向，直达[[shinjukusanchome]]（约 20 分钟，免换乘），B7 出口地下直通书店。",
-            "回公寓：同路线返回。",
-            "也可以放在 12/5 下午：吃完 SANRIO CAFE 后从原宿打车约 10 分钟过来，再打车约 20 分钟去[[roppongi]]。",
+            "从原宿过来：打车约 10 分钟最轻松；或从[[harajukust]]坐[[yamanote]] 2 站到[[shinjukust]]，东口步行约 3 分钟。",
+            "回公寓：[[shinjukusanchome]] B7 出口地下直通书店，坐[[shinjukuline]]往本八幡方向，直达[[morishita]]（约 20 分钟，免换乘）。",
         ],
         "taxi": ["下车点：书店门口的新宿通り路边，离[[shinjukust]]东口步行约 3 分钟。"],
         "open": ["10:00–21:00，全年无休。"],
@@ -606,7 +605,7 @@ SPOTS = {
         "transit": [
             "SANRIO CAFE → MOCHA：都在[[takeshita]]一带，步行约 3 分钟。",
             "注意：[[shinjuku]]和[[shibuyakoendori]]那两家 MOCHA Lounge 只接待 13 岁以上，别走错。",
-            "回公寓：打车约 35–40 分钟最轻松；或从[[harajukust]]坐[[yamanote]] 2 站到[[shinjukust]]，换[[shinjukuline]]直达[[morishita]]。",
+            "→ [[kinokuniya]]：打车约 10 分钟；或从[[harajukust]]坐[[yamanote]] 2 站到[[shinjukust]]，东口步行约 3 分钟。",
         ],
         "taxi": ["上车点：[[meijidori]]路边，或[[jingubashi]]前。周末[[takeshita]]里面车进不去。"],
         "open": ["MOCHA Harajuku：约 10:00–20:00，全年无休，不用预约（以官网为准）。", "[[takeshita]]商店约 10:00–20:00。"],
@@ -962,7 +961,7 @@ DAYS = [
     ("12/6", "周日", "[[tokyost]] · [[nihonbashi]] · [[ginza]]", [("11:30", "tokyostation"), ("13:30", "nihonbashi"), ("14:30", "ginza")]),
     ("12/7", "周一", "[[disney]]", [("08:00", "disney")]),
     ("12/8", "周二", "坐新干线去[[yokohama]]一日游", [("09:30", "shinkansen"), ("11:00", "minatomirai"), ("13:45", "yamashita"), ("15:15", "chinatown"), ("21:00", "remind:departure")]),
-    ("12/9", "周三", "[[harajuku]]猫咖与三丽鸥咖啡 · 收拾行李", [("11:00", "sanriocafe"), ("12:30", "harajuku"), ("下午", "note:回公寓休息、收拾行李，晚饭在公寓附近吃")]),
+    ("12/9", "周三", "[[harajuku]]猫咖与三丽鸥咖啡 · [[kinokuniya]] · 收拾行李", [("11:00", "sanriocafe"), ("12:30", "harajuku"), ("15:00", "kinokuniya"), ("17:00", "note:坐[[shinjukuline]]直达[[morishita]]回公寓，收拾行李，晚饭在公寓附近吃")]),
     ("12/10", "周四", "收拾行李 · 回程", [("上午", "note:在公寓收拾行李（10:00 前退房）"), ("10:00", "departure")]),
 ]
 
