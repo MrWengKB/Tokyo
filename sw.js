@@ -1,6 +1,6 @@
 // 自动生成：tools/build.py
-const CACHE = "tokyo-a4bd45eccc";
-const FILES = ["./", "index.html", "packing.html", "spots/nearby.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest", "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "spots/arrival.html", "spots/asakusa.html", "spots/chinatown.html", "spots/departure.html", "spots/disney.html", "spots/ginza.html", "spots/harajuku.html", "spots/hotel.html", "spots/kinokuniya.html", "spots/kiyosumi.html", "spots/meijijingu.html", "spots/minatomirai.html", "spots/rikugien.html", "spots/roppongi.html", "spots/sanriocafe.html", "spots/shinkansen.html", "spots/skytree.html", "spots/yamashita.html"];
+const CACHE = "tokyo-9fe46b95be";
+const FILES = ["./", "index.html", "packing.html", "spots/nearby.html", "style.css", "js/main.js", "favicon.svg", "manifest.webmanifest", "img/t1-pickup-guide.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "spots/arrival.html", "spots/asakusa.html", "spots/chinatown.html", "spots/departure.html", "spots/disney.html", "spots/ginzasix.html", "spots/hakuhinkan.html", "spots/harajuku.html", "spots/hotel.html", "spots/itoya.html", "spots/kinokuniya.html", "spots/kiyosumi.html", "spots/meijijingu.html", "spots/minatomirai.html", "spots/rikugien.html", "spots/roppongi.html", "spots/sanriocafe.html", "spots/shinkansen.html", "spots/skytree.html", "spots/yamashita.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
