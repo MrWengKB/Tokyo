@@ -1096,7 +1096,6 @@ PLACES = {
     "ginzasix": [
         ("[[tsutaya]]", "GINZA SIX 6 楼，有咖啡馆。", "銀座 蔦屋書店", "東京都中央区銀座6-10-1 GINZA SIX 6F"),
         ("GINZA SIX 屋顶庭园", "电梯按「R」，7:00–23:00，免费。", "GINZA SIX ガーデン", None),
-        ("[[ginza4cross]]", "[[hokoten]]的中心；出租车在[[harumidori]]上下车。", "銀座四丁目交差点", None),
     ],
     "hakuhinkan": [
         ("[[hakuhinkan]]", "4 层都是玩具。", "博品館TOY PARK 銀座本店", None),
