@@ -704,12 +704,13 @@ SPOTS = {
     },
     "itoya": {
         "title": "[[itoya]]文具店",
-        "when": "12月6日（周日）10:00–11:00",
+        "when": "12月6日（周日）10:00 起",
         "map": "銀座 伊東屋",
-        "summary": "银座的老牌文具店，一栋楼好几层，从笔、纸到卡片、包装都有，大人小孩都能逛。10:00 开门就到，人少好逛。逛完沿[[chuodori]]往南走去 GINZA SIX。",
+        "summary": "银座的老牌文具店，一栋楼好几层，从笔、纸到卡片、包装都有，大人小孩都能逛。10:00 开门就到，人少好逛。逛完沿[[chuodori]]往南慢慢走去 GINZA SIX，路上看到想逛的商场就随时进去，不用赶时间。",
         "transit": [
             "去程：[[morishita]]坐[[oedo]]（往[[monzen]]方向）3 站到[[tsukishima]]，换[[yurakucho]]（往池袋方向）2 站到[[ginza1st]]，出站就是[[itoya]]一带。",
             "→ GINZA SIX：沿[[chuodori]]往南步行约 10 分钟，平路。",
+            "🛍️ 顺路可以逛：松屋银座（三丁目）、银座三越（四丁目路口）、和光（四丁目路口，钟楼那栋）、UNIQLO 银座店（六丁目，GINZA SIX 斜对面，12 层都是 UNIQLO）。百货公司里有电梯、洗手间和休息椅，正好当中途休息点。",
         ],
         "taxi": ["上下车点：[[chuodori]]上午还能停车（12:00 起封路）；之后改在[[harumidori]]（[[ginza4]]路口附近）。"],
         "open": ["[[itoya]]：10:00 开门。"],
@@ -720,7 +721,7 @@ SPOTS = {
     },
     "ginzasix": {
         "title": "GINZA SIX：[[tsutaya]]与午饭",
-        "when": "12月6日（周日）11:00–14:30",
+        "when": "12月6日（周日）中午左右",
         "map": "GINZA SIX",
         "summary": "6 楼的[[tsutaya]]以艺术、设计和日本文化的书为主，店里有咖啡馆可以坐下休息。午饭在 GINZA SIX 的餐厅楼层吃（11:00 起营业）。12:00 起[[chuodori]]封路变成[[hokoten]]，从 GINZA SIX 出来就可以在马路中间散步拍照。",
         "transit": [
@@ -740,7 +741,7 @@ SPOTS = {
     },
     "hakuhinkan": {
         "title": "[[hakuhinkan]]",
-        "when": "12月6日（周日）14:30 起",
+        "when": "12月6日（周日）下午",
         "map": "博品館TOY PARK 銀座本店",
         "summary": "[[ginza8]]的老牌玩具店，4 层都是玩具，适合带孩子慢慢逛。逛完就回公寓，第二天去迪士尼，早点休息。",
         "transit": [
@@ -1002,7 +1003,7 @@ DAYS = [
     ("12/3", "周四", "[[kiyosumi]] · [[skytree]]", [("09:15", "kiyosumi"), ("13:30", "skytree")]),
     ("12/4", "周五", "[[asakusa]] · [[rikugien]] · [[ueno]]", [("09:00", "asakusa"), ("11:30", "rikugien"), ("13:15", "note:[[uenost]]吃午饭，逛上野丸井（OIOI）商场"), ("回程", "note:从丸井步行约 5 分钟到[[uenookachimachi]]，坐[[oedo]]直达[[morishita]]（约 10 分钟）；或打车约 20 分钟")]),
     ("12/5", "周六", "[[meijijingu]] · [[roppongi]]", [("09:00", "meijijingu"), ("10:30", "note:在[[harajuku]]、[[omotesando]]一带吃午饭、慢慢逛，累了就找咖啡馆坐坐"), ("15:30", "roppongi"), ("17:30", "note:回公寓附近吃晚饭，早点休息")]),
-    ("12/6", "周日", "[[ginza]]", [("10:00", "itoya"), ("11:00", "ginzasix"), ("14:30", "hakuhinkan")]),
+    ("12/6", "周日", "[[ginza]]", [("10:00", "itoya"), ("中午", "ginzasix"), ("下午", "hakuhinkan")]),
     ("12/7", "周一", "[[disney]]", [("08:00", "disney")]),
     ("12/8", "周二", "坐新干线去[[yokohama]]一日游", [("09:30", "shinkansen"), ("11:00", "minatomirai"), ("13:45", "yamashita"), ("15:15", "chinatown"), ("21:00", "remind:departure")]),
     ("12/9", "周三", "[[harajuku]]猫咖与三丽鸥咖啡 · [[kinokuniya]] · 收拾行李", [("11:00", "sanriocafe"), ("12:30", "harajuku"), ("15:00", "kinokuniya"), ("17:00", "note:坐[[shinjukuline]]直达[[morishita]]回公寓，收拾行李，晚饭在公寓附近吃")]),
